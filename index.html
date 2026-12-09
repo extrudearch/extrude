@@ -1868,13 +1868,13 @@ const CRS=[
   pts:['جلسات مباشرة تفاعلية، مو تسجيلات','ريفيت وD5 رندر في دفعة واحدة','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','شهادة حضور'],
   pen:['Live interactive sessions, not recordings','Revit and D5 Render in one cohort','The full recorded course included free','Lifetime access to the recordings','Attendance certificate']},
  {id:'d5-pro',img:'img/h/081.webp',
-  ar:'كورس الرندر الواقعي',en:'Photorealistic Rendering Course',
-  sub:'إظهار معماري واقعي بـD5 Render، وتحسين اللقطة بالذكاء الاصطناعي عبر Higgsfield — إضاءة وخامات وكاميرا وإخراج نهائي',
-  sen:'Photorealistic architectural visualization in D5 Render, with AI finishing in Higgsfield — lighting, materials, camera and final output',
-  start:'2027-01-08',days:5,h:'18:00',h2:'20:00',
-  price:129,lv:'متخصص',lven:'Specialist',soft:['D5 Render','Higgsfield'],lg:['d5','higgsfield'],reg:'https://t.me/habeeb_studio',
-  pts:['رندر تقليدي وذكاء اصطناعي في كورس واحد','يبدأ بعد كورس الريفيت مباشرة','جلسات مباشرة تفاعلية','إضاءة وخامات وكاميرا وإخراج نهائي','وصول للتسجيلات مدى الحياة'],
-  pen:['Classic rendering and AI in one course','Starts right after the Revit course','Live interactive sessions','Lighting, materials, camera and final output','Lifetime access to the recordings']},
+  ar:'كورس الرندر الاحترافي — من الصفر إلى الاحتراف',en:'Professional Rendering — Zero to Pro',
+  sub:'إخراج ورندر المشاريع المعمارية بـD5 Render وأدوات الذكاء الاصطناعي — إعداد المشهد والخامات والإضاءة، وصولًا لصور وفيديوهات واقعية جاهزة لبورتفوليوك',
+  sen:'Render and present architectural projects with D5 Render and AI tools — scene setup, materials and lighting, through to photorealistic images and videos ready for your portfolio',
+  start:'2027-01-08',days:6,h:'18:30',h2:'20:00',
+  price:129,lv:'من الصفر',lven:'Beginner to pro',soft:['D5 Render','Higgsfield'],lg:['d5','higgsfield'],reg:'https://tally.so/r/Pdev1Q',
+  pts:['رندر تقليدي وذكاء اصطناعي في كورس واحد','يبدأ بعد كورس الريفيت مباشرة','رندرات خارجية وداخلية، صور وفيديو','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','المقاعد محدودة'],
+  pen:['Classic rendering and AI in one course','Starts right after the Revit course','Exterior and interior renders, stills and video','The full recorded course included free','Lifetime access to the recordings','Limited seats']},
  {id:'ai-arch',img:'img/h/132.webp',
   ar:'كورس الذكاء الاصطناعي للمعماريين',en:'AI for Architects',
   sub:'كيف تستخدم الذكاء الاصطناعي فعليًا في كل مرحلة من مشروعك',sen:'How to actually use AI at every stage of your project',
@@ -1894,9 +1894,12 @@ const CDAY=['الأحد','الاثنين','الثلاثاء','الأربعاء',
 const CDAYE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const CORD=['open','last','soon','run','tba','done'];
 function cD(str,add){const p=str.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+(add||0)))}
+const cMin=t=>{const x=String(t).split(':');return (+x[0])*60+(+(x[1]||0))};
+const cDur=c=>cMin(c.h2)-cMin(c.h);
+const cHrs=c=>{const m=cDur(c)*c.days;return m%60?(m/60).toFixed(1).replace(/\.0$/,''):String(m/60)};
 function cStart(c){return c.start?new Date(c.start+'T'+c.h+':00+03:00'):null}
 function cEnd(c){const a=cStart(c);if(!a)return null;
-  return new Date(a.getTime()+(c.days-1)*864e5+(parseInt(c.h2)-parseInt(c.h))*36e5)}
+  return new Date(a.getTime()+(c.days-1)*864e5+cDur(c)*6e4)}
 function cStat(c){
   const a=cStart(c);if(!a)return'tba';
   const now=Date.now();
@@ -1951,7 +1954,7 @@ const CICO={open:'<svg viewBox="0 0 24 24"><path d="M10 9l5 3-5 3z"/><circle cx=
  done:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg>'};
 const CLOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
 function cMeta(c){
-  const tot=c.start?c.days*(parseInt(c.h2)-parseInt(c.h)):0;
+  const tot=c.start?cHrs(c):0;
   return `<dl class="cmt">
    <div><dt>${T('التاريخ')}</dt><dd>${esc(cRange(c))}</dd></div>
    <div><dt>${T('المدة')}</dt><dd>${c.start?esc(cNum(c.days)+' '+T('أيام')):'—'}</dd></div>
@@ -1959,7 +1962,7 @@ function cMeta(c){
    <div><dt>${T('إجمالي التدريب')}</dt><dd>${tot?esc(cNum(tot)+' '+T('ساعة')):'—'}</dd></div>
   </dl>`;}
 function cRow(c){
-  const tot=c.start?c.days*(parseInt(c.h2)-parseInt(c.h)):0;
+  const tot=c.start?cHrs(c):0;
   const lv=LANG==='en'?c.lven:c.lv;
   return `<div class="crw">
    ${tot?`<span>${IC2.clock}${esc(cNum(tot)+' '+T('ساعة'))}</span>`:''}
