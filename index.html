@@ -105,6 +105,9 @@ html[dir=ltr] .hero3 .hbg img{object-position:72% 62%}
 html[dir=ltr] .hero3::after{background:linear-gradient(to bottom,rgba(8,9,11,.30),rgba(8,9,11,.42) 55%,rgba(8,9,11,.86)),
  linear-gradient(to right,rgba(8,9,11,.88) 8%,rgba(8,9,11,.55) 45%,rgba(8,9,11,0) 85%)}
 .h3in{max-width:1240px;margin:0 auto;padding:clamp(46px,6vw,80px) max(5vw,20px) clamp(28px,3.4vw,40px)}
+.hkick{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;font-size:clamp(14px,1.5vw,16.5px);font-weight:700;color:#fff;letter-spacing:-.01em;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hkick::before{content:"";width:24px;height:2px;border-radius:2px;background:currentColor;opacity:.7;flex:none}
+.fsig{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 .hero3 h1{margin:0;max-width:17ch;font-size:clamp(31px,5vw,54px);font-weight:800;line-height:1.14;letter-spacing:-.02em;color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .hero3 .hsub{margin:16px 0 0;max-width:48ch;font-size:clamp(15.5px,1.6vw,18px);line-height:1.7;color:rgba(255,255,255,.8);text-shadow:0 1px 14px rgba(0,0,0,.5)}
 .hs3{display:flex;align-items:center;gap:12px;margin-top:28px;max-width:620px;height:58px;padding:0 20px;border-radius:var(--r3);
@@ -142,6 +145,10 @@ html[dir=ltr] .hero3::after{background:linear-gradient(to bottom,rgba(8,9,11,.30
  .nav.sc{box-shadow:0 1px 18px rgba(0,0,0,.06)}
  [data-theme=dark] .nav.sc,html:not([data-theme=light]) .nav.sc{box-shadow:0 1px 20px rgba(0,0,0,.5)}
  .hero2 h1,.hero2>p,.hero2 .hs2,.hero2 .hline,.hero2 .qa{animation:hin .6s cubic-bezier(.22,.61,.36,1) both}
+ .h3in>*{animation:hin .6s cubic-bezier(.22,.61,.36,1) both}
+ .h3in>*:nth-child(2){animation-delay:.07s}.h3in>*:nth-child(3){animation-delay:.14s}
+ .h3in>*:nth-child(4){animation-delay:.21s}.h3in>*:nth-child(5){animation-delay:.28s}
+ .h3in>*:nth-child(n+6){animation-delay:.34s}
  .hero2>p{animation-delay:.06s}.hero2 .hs2{animation-delay:.12s}
  .hero2 .hline{animation-delay:.18s}.hero2 .qa{animation-delay:.24s}
  @keyframes hin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -1099,7 +1106,7 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
  <a href="#kit" data-m="kit"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L5 16v3h3l4.3-4.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg>الأدوات</a>
  <a href="#favorites" data-m="favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</a>
 </nav>
-<footer class="ft2"><div class="wrap"><div class="fbrand"><a class="wm" href="#home" aria-label="EXTRUDE"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></a><p id="closing">EXTRUDE — مكتبة برومتات وموارد للمعماريين. البرومتات مكتوبة بالإنجليزية للصق مباشرة، والشرح بالعربي.</p></div><nav><a href="#library">المكتبة</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#flows">مسارات العمل</a><a href="#start">ابدأ هنا</a><a href="#about">عن المكتبة</a><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a></nav></div></footer>
+<footer class="ft2"><div class="wrap"><div class="fbrand"><a class="wm" href="#home" aria-label="EXTRUDE"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></a><p class="fsig">اكسترود يحلّك الموضوع</p><p id="closing">EXTRUDE — مكتبة برومتات وموارد للمعماريين. البرومتات مكتوبة بالإنجليزية للصق مباشرة، والشرح بالعربي.</p></div><nav><a href="#library">المكتبة</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#flows">مسارات العمل</a><a href="#start">ابدأ هنا</a><a href="#about">عن المكتبة</a><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a></nav></div></footer>
 <div class="rbar" id="rbar" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2159,6 +2166,7 @@ function showHome(){
    <section class="hero3">
     <div class="hbg"><img src="img/h/115.webp" alt="" fetchpriority="high" decoding="async" width="1344" height="756"></div>
     <div class="h3in">
+     <span class="hkick">اكسترود يحلّك الموضوع</span>
      <h1>برومت جاهز لكل مرحلة في مشروعك</h1>
      <p class="hsub">من تحليل الموقع إلى الرندر والكميات ولوحات العرض. انسخ البرومت، املأ قيم مشروعك، واشتغل.</p>
      <label class="hs3"><span class="sr">ابحث في المكتبة</span>${IC.search}<input id="hq" type="search" placeholder="ابحث في البرومتات والمسارات والأدوات والموارد…" autocomplete="off"></label>
