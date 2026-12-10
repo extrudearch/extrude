@@ -995,6 +995,28 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
 @media (max-width:640px){#resbar{position:static}}
 .rc .kf a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
+/* ===== أعمال من الكورس ===== */
+.wgal{margin:clamp(30px,4vw,52px) 0 0}
+.wgal .cftabs{justify-content:flex-start;margin-bottom:16px}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wk{margin:0}
+.wim{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--hl);cursor:zoom-in;aspect-ratio:3/2}
+.wim>img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.wim:hover>img{transform:scale(1.04)}
+.wim::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,13,.5),rgba(10,11,13,0) 46%);pointer-events:none}
+.wtag{position:absolute;z-index:2;top:10px;inset-inline-start:10px;background:rgba(255,255,255,.93);color:#17181b;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700;line-height:1.5}
+.wk figcaption{margin-top:9px;font-size:13.5px;color:var(--soft);line-height:1.6}
+.wbox{position:fixed;inset:0;z-index:200;background:rgba(8,9,11,.92);display:grid;place-items:center;padding:clamp(14px,4vw,44px)}
+.wbox[hidden]{display:none}
+.wbox figure{margin:0;max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px}
+.wbox img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:var(--r3);background:#111}
+.wbox figcaption{color:rgba(244,242,238,.82);font-size:14px;text-align:center}
+.wcx{position:absolute;top:14px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center}
+.wcx:hover{background:rgba(255,255,255,.22)}
+@media (prefers-reduced-motion:reduce){.wim>img{transition:none}.wim:hover>img{transform:none}}
+
 /* ===== ملفات المعماري ===== */
 .fhero .lbg img{object-position:50% 38%}
 .fst{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -2024,6 +2046,55 @@ function crsUpdate(){
   if(t)t.outerHTML=cfTabs();
   if(g)g.innerHTML=crsList();
   if(typeof afterRender==='function')afterRender();}
+/* ---------- أعمال من الكورس ---------- */
+const WRK=[
+ {f:'w3',w:'st',ar:'مكتب تنفيذي — تصميم داخلي',en:'Executive office — interior'},
+ {f:'w6',w:'st',ar:'مكتب مفتوح — تصميم داخلي',en:'Open-plan office — interior'},
+ {f:'w5',w:'st',ar:'غرفة نوم — تصميم داخلي',en:'Bedroom — interior'},
+ {f:'w1',w:'me',ar:'منظور جوي لوسط الرياض ليلًا',en:'Aerial view of central Riyadh at night'},
+ {f:'w2',w:'me',ar:'مشروع درايف ثرو — منظور جوي نهاري',en:'Drive-thru project — daytime aerial'},
+ {f:'w4',w:'me',ar:'مشروع درايف ثرو — منظور ليلي',en:'Drive-thru project — night view'}
+];
+const wst={f:''};
+function wTabs(){
+  const t=[['','الكل','All',WRK.length],['st','أعمال الطلاب','Student work',WRK.filter(x=>x.w==='st').length],
+           ['me','من أعمالي','My own work',WRK.filter(x=>x.w==='me').length]];
+  return `<div class="cftabs" role="tablist">${t.map(([k,a,e,n])=>`<button type="button" role="tab" data-wf="${k}" aria-selected="${wst.f===k}" class="${wst.f===k?'on':''}">${LANG==='en'?e:a}<small>${n}</small></button>`).join('')}</div>`;
+}
+function wList(){
+  const xs=WRK.filter(x=>!wst.f||x.w===wst.f);
+  return xs.map((x,i)=>{const cap=LANG==='en'?x.en:x.ar;
+    return `<figure class="wk"><button type="button" class="wim" data-wo="${x.f}" aria-label="${T('تكبير')}: ${esc(cap)}">
+      <img src="img/work/${x.f}t.webp" alt="${esc(cap)}" loading="lazy" decoding="async">
+      <span class="wtag">${x.w==='st'?T('عمل طالب'):T('من أعمالي')}</span></button>
+     <figcaption>${esc(cap)}</figcaption></figure>`}).join('');
+}
+function wGal(){
+  return `<section class="wgal">
+   <div class="rhd"><h2>${T('أعمال من الكورس')}</h2><p>${T('مخرجات حقيقية — أعمال طلاب من دفعات سابقة، وأعمال من إخراجي.')}</p></div>
+   ${wTabs()}
+   <div class="wgrid" id="wgrid">${wList()}</div>
+  </section>`;
+}
+function wOpen(f){
+  const x=WRK.find(v=>v.f===f);if(!x)return;
+  const cap=LANG==='en'?x.en:x.ar;
+  let b=$('#wbox');
+  if(!b){b=document.createElement('div');b.id='wbox';b.className='wbox';b.hidden=true;document.body.appendChild(b);
+    b.addEventListener('click',e=>{if(e.target===b||e.target.closest('[data-wc]'))wClose()});}
+  b.innerHTML=`<button class="wcx" data-wc aria-label="${T('إغلاق')}">${IC.x||'✕'}</button>
+    <figure><img src="img/work/${x.f}.webp" alt="${esc(cap)}"><figcaption>${esc(cap)} · ${x.w==='st'?T('عمل طالب'):T('من أعمالي')}</figcaption></figure>`;
+  b.hidden=false;document.body.style.overflow='hidden';
+  b.querySelector('.wcx').focus();
+}
+function wClose(){const b=$('#wbox');if(b){b.hidden=true;b.innerHTML=''}document.body.style.overflow=''}
+addEventListener('keydown',e=>{if(e.key==='Escape')wClose()});
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-wo]');
+  if(o){e.preventDefault();wOpen(o.dataset.wo);return}
+  const t=e.target.closest('[data-wf]');
+  if(t){e.preventDefault();wst.f=t.dataset.wf;const p=t.parentElement;p.outerHTML=wTabs();$('#wgrid').innerHTML=wList();if(typeof afterRender==='function')afterRender()}
+});
 function showLearn(){
   setNav('learn');
   app.innerHTML=`<section class="lhero">
@@ -2036,6 +2107,7 @@ function showLearn(){
    <div class="wrap">
     ${cfTabs()}
     <div class="cgrid" id="cgrid">${crsList()}</div>
+    ${wGal()}
     <section class="lnot">
      <div class="lni"><span class="lpill">${T('ابق على اطلاع')}</span>
       <h2>${T('كن أول من يعرف عن الكورسات القادمة')}</h2>
