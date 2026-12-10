@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>مساقط وقطاعات نظيفة من راينو بأوزان خطوط — برومت معماري | اكسترود</title>
+<meta name="description" content="من الموديل ثلاثي الأبعاد، يطلّع مساقط وقطاعات وواجهات ثنائية (Make2D/Clipping Drawings) بطبقات وأوزان خطوط جاهزة للتصدير والإخراج. — Claude، Rhino…">
+<link rel="canonical" href="https://extrudearch.com/p/097/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/097/">
+<meta property="og:title" content="مساقط وقطاعات نظيفة من راينو بأوزان خطوط — برومت معماري | اكسترود">
+<meta property="og:description" content="من الموديل ثلاثي الأبعاد، يطلّع مساقط وقطاعات وواجهات ثنائية (Make2D/Clipping Drawings) بطبقات وأوزان خطوط جاهزة للتصدير والإخراج. — Claude، Rhino…">
+<meta property="og:image" content="https://extrudearch.com/img/c/097.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/09/">راينو وقراسهوبر</a> <span>/</span> <span>برومت 097</span></nav>
+<h1>مساقط وقطاعات نظيفة من راينو بأوزان خطوط</h1>
+<p class="lede">من الموديل ثلاثي الأبعاد، يطلّع مساقط وقطاعات وواجهات ثنائية (Make2D/Clipping Drawings) بطبقات وأوزان خطوط جاهزة للتصدير والإخراج.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Rhino Python، Rhino 8 Clipping Drawings</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>نصف يوم</b></li>
+<li>القسم <b>راينو وقراسهوبر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>إخراج رسومات ثنائية من راينو يطلع بخطوط كلها بنفس الوزن، وتنظيفها يأخذ ساعات قبل ما تصلح للوحة.</p>
+<h2>المدخلات المطلوبة</h2><p>الموديل بطبقات منظمة، مواقع القطع المطلوبة، ومعيار أوزان الخطوط.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Rhino 8. From my 3D model I need clean 2D drawings: plans at levels [LIST, m], sections along [LINES/NAMED PLANES], and elevations [N/E/S/W].
+
+Write a Rhino Python script that:
+1. Creates clipping planes/section cuts at the given heights and lines (or uses Rhino 8 Clipping Drawings / Section tools where possible).
+2. Generates 2D output for each view (Make2D or ClippingDrawings), placing each drawing in its own layer group: [VIEW]::CUT, [VIEW]::VISIBLE, [VIEW]::HIDDEN (optional), [VIEW]::HATCH.
+3. Applies print widths: cut 0.50, visible near 0.25, visible far 0.13, hidden 0.09 dashed (editable dict at the top); adds solid poche hatch to cut regions.
+4. Lays out the 2D drawings side by side, aligned on a common baseline, with labels.
+5. Exports each as DXF/PDF with the layer structure preserved.
+Explain how to keep it updatable when the model changes (re-run and replace the group).</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>رتّب طبقات الموديل حسب العناصر.</li><li>حدد ارتفاعات المساقط وخطوط القطاعات.</li><li>شغّل السكربت وراجع أوزان الخطوط في Print Preview.</li><li>صدّر للإليستريتور أو الكاد لإكمال الإظهار.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>مساقط وقطاعات وواجهات ثنائية بطبقات وأوزان خطوط وبوشيه، مصفوفة وجاهزة للتصدير.</p>
+
+<h2>نصيحة محترف</h2><p>فرّق بين خط القطع والمرئي في الوزن (0٫5 مقابل 0٫25 على الأقل). هذا لحاله يحوّل الرسمة من «تصدير» إلى «رسمة معمارية».</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/08/">من نموذج ثلاثي الأبعاد إلى Architectural Diagrams</a></li></ul>
+<a class="open" href="/#p-097">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في راينو وقراسهوبر</h2><ul class="grid"><li><a href="/p/089/">
+<span class="n">089 · راينو وقراسهوبر</span>
+<span class="t">برج ملتوي بارامتري في Rhino</span>
+<span class="d">برج بالتواء وزعانف وتقسيم واجهة، من بارامترات تتغيّر بسطر.</span></a></li><li><a href="/p/090/">
+<span class="n">090 · راينو وقراسهوبر</span>
+<span class="t">تعريف Grasshopper</span>
+<span class="d">توصف المنطق البارامتري و Claude يبنيه داخل Grasshopper.</span></a></li><li><a href="/p/091/">
+<span class="n">091 · راينو وقراسهوبر</span>
+<span class="t">كواسر شمس بارامترية</span>
+<span class="d">عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع.</span></a></li><li><a href="/p/092/">
+<span class="n">092 · راينو وقراسهوبر</span>
+<span class="t">مشربية ونقوش هندسية إسلامية</span>
+<span class="d">نقوش 8 و 12 رأس كخطوط مغلقة جاهزة للقص بالليزر أو CNC.</span></a></li><li><a href="/p/093/">
+<span class="n">093 · راينو وقراسهوبر</span>
+<span class="t">راينو ↔ ريفيت (Rhino.Inside.Revit)</span>
+<span class="d">Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت.</span></a></li><li><a href="/p/094/">
+<span class="n">094 · راينو وقراسهوبر</span>
+<span class="t">تقسيم سطح حر إلى ألواح قابلة للتصنيع</span>
+<span class="d">يقسّم سطح واجهة أو سقف حر إلى ألواح، يفحص استواءها، يجمّع المتشابه في أنواع، ويطلّع جدول ألواح بأرقام وأبعاد…</span></a></li></ul>
+<p class="crumb"><a href="/p/096/">السابق: الأمثلة متعددة الأهداف في قراسهوبر</a> · <a href="/p/098/">التالي: شبكة إنشائية ومواقع أعمدة لكتلة حرة</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

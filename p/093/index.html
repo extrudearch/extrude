@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>راينو ↔ ريفيت (Rhino.Inside.Revit) — برومت معماري | اكسترود</title>
+<meta name="description" content="Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت. — Rhino.Inside.Revit، Grasshopper، Revit · متقدم ·…">
+<link rel="canonical" href="https://extrudearch.com/p/093/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/093/">
+<meta property="og:title" content="راينو ↔ ريفيت (Rhino.Inside.Revit) — برومت معماري | اكسترود">
+<meta property="og:description" content="Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت. — Rhino.Inside.Revit، Grasshopper، Revit · متقدم ·…">
+<meta property="og:image" content="https://extrudearch.com/img/fm/o164a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/09/">راينو وقراسهوبر</a> <span>/</span> <span>برومت 093</span></nav>
+<h1>راينو ↔ ريفيت (Rhino.Inside.Revit)</h1>
+<p class="lede">Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت.</p>
+<ul class="meta">
+<li>الأداة <b>Rhino.Inside.Revit، Grasshopper، Revit</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>أسبوع تحويل يدوي</b></li>
+<li>القسم <b>راينو وقراسهوبر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>لما تكون الواجهة بارامترية فعلًا وتحتاجها تطلع في الشيتات والجداول، مو صورة بس.</p>
+<h2>المدخلات المطلوبة</h2><p>واجهة في Grasshopper.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">With Rhino.Inside.Revit, I have a Grasshopper definition for a parametric facade (panels on a curved surface). Explain how to turn each panel into a Revit element (DirectShape vs family instance vs curtain panel), map Rhino layers to Revit categories, and keep it updatable when the Grasshopper sliders change.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ثبّت Rhino 8 مع نسخة Revit المتوافقة.</li><li>جهّز التعريف في Grasshopper داخل Revit.</li><li>اختر طريقة التحويل: DirectShape أو Family أو Curtain Panel.</li><li>اربط طبقات Rhino بفئات Revit قبل التنزيل.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>عناصر Revit حقيقية تتحدث مع السلايدرز.</p>
+<div class="note"><b>انتبه</b><br>قوي جدًا للواجهات المعقدة. حسب McNeel يحتاج Rhino 8 مع Revit 2025 و 2026، والتحديثات أحيانًا تتأخر مع نسخ Revit الجديدة.</div>
+<h2>نصيحة محترف</h2><p>DirectShape أسرع بس ما يدخل الجداول بشكل كامل. إذا الواجهة بتدخل الكميات، اصبر واعملها Family من البداية.</p>
+
+
+
+<a class="open" href="/#p-093">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في راينو وقراسهوبر</h2><ul class="grid"><li><a href="/p/089/">
+<span class="n">089 · راينو وقراسهوبر</span>
+<span class="t">برج ملتوي بارامتري في Rhino</span>
+<span class="d">برج بالتواء وزعانف وتقسيم واجهة، من بارامترات تتغيّر بسطر.</span></a></li><li><a href="/p/090/">
+<span class="n">090 · راينو وقراسهوبر</span>
+<span class="t">تعريف Grasshopper</span>
+<span class="d">توصف المنطق البارامتري و Claude يبنيه داخل Grasshopper.</span></a></li><li><a href="/p/091/">
+<span class="n">091 · راينو وقراسهوبر</span>
+<span class="t">كواسر شمس بارامترية</span>
+<span class="d">عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع.</span></a></li><li><a href="/p/092/">
+<span class="n">092 · راينو وقراسهوبر</span>
+<span class="t">مشربية ونقوش هندسية إسلامية</span>
+<span class="d">نقوش 8 و 12 رأس كخطوط مغلقة جاهزة للقص بالليزر أو CNC.</span></a></li><li><a href="/p/094/">
+<span class="n">094 · راينو وقراسهوبر</span>
+<span class="t">تقسيم سطح حر إلى ألواح قابلة للتصنيع</span>
+<span class="d">يقسّم سطح واجهة أو سقف حر إلى ألواح، يفحص استواءها، يجمّع المتشابه في أنواع، ويطلّع جدول ألواح بأرقام وأبعاد…</span></a></li><li><a href="/p/095/">
+<span class="n">095 · راينو وقراسهوبر</span>
+<span class="t">تفريد الأسطح لملفات القص بالليزر والمجسمات</span>
+<span class="d">يفرّد قطع المجسم أو الواجهة، يضيف أرقام ولسانات لصق، يرتبها على ألواح بمقاس الخامة، ويطلّع ملفات قص جاهزة.</span></a></li></ul>
+<p class="crumb"><a href="/p/092/">السابق: مشربية ونقوش هندسية إسلامية</a> · <a href="/p/094/">التالي: تقسيم سطح حر إلى ألواح قابلة للتصنيع</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

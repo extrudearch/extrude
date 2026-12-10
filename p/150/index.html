@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>توحيد ألوان كل الرندرات بملف LUT — برومت معماري | اكسترود</title>
+<meta name="description" content="تختار رندر واحد كمرجع، و Claude يطلع ملف LUT (.cube) يوحّد ألوان باقي الرندرات عليه، ويطبقه دفعة وحدة. — Claude، Python، Photoshop Color Lookup، DaVinci…">
+<link rel="canonical" href="https://extrudearch.com/p/150/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/150/">
+<meta property="og:title" content="توحيد ألوان كل الرندرات بملف LUT — برومت معماري | اكسترود">
+<meta property="og:description" content="تختار رندر واحد كمرجع، و Claude يطلع ملف LUT (.cube) يوحّد ألوان باقي الرندرات عليه، ويطبقه دفعة وحدة. — Claude، Python، Photoshop Color Lookup، DaVinci…">
+<meta property="og:image" content="https://extrudearch.com/img/fm/p174a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/15/">فوتوشوب للمعماريين</a> <span>/</span> <span>برومت 150</span></nav>
+<h1>توحيد ألوان كل الرندرات بملف LUT</h1>
+<p class="lede">تختار رندر واحد كمرجع، و Claude يطلع ملف LUT (.cube) يوحّد ألوان باقي الرندرات عليه، ويطبقه دفعة وحدة.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Python، Photoshop Color Lookup، DaVinci / Premiere</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>‎3‎–‎4‎ ساعات لكل مجموعة</b></li>
+<li>القسم <b>فوتوشوب للمعماريين</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>قبل تجميع البورتفوليو، وفي أي مشروع رُندر على فترات متباعدة بإعدادات مختلفة.</p>
+<h2>المدخلات المطلوبة</h2><p>رندرات من أيام مختلفة بألوان مختلفة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Take hero.jpg as the colour reference. For each render in /renders, compute a colour transfer to match the hero's tonal range and white balance (preserve skin tones and whites), then bake one shared 33-point .cube LUT that best fits all of them. Apply it, export *_graded.jpg, and make a before/after contact sheet. Tell me how to load the LUT in Photoshop (Color Lookup) and in video.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اختر أقوى رندر كمرجع لوني.</li><li>شغّل السكربت على مجلد الرندرات.</li><li>راجع الكونتاكت شيت قبل/بعد.</li><li>احفظ ملف ‎.cube‎ لاستخدامه في الفيديو.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>مجموعة رندرات بلون واحد + ملف LUT.</p>
+<div class="note"><b>انتبه</b><br>يخلي البورتفوليو والعرض متناسق. نفس الـ LUT يشتغل على الفيديو.</div>
+<h2>نصيحة محترف</h2><p>نفس ملف الـ LUT يشتغل على الفيديو في Premiere و DaVinci. بهذي الطريقة الريلز والصور يطلعون بنفس اللون بدون شغل إضافي.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/05/">من نموذج Revit إلى Portfolio</a></li><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li><li><a href="/f/12/">من صور المشروع إلى محتوى احترافي للسوشال ميديا</a></li></ul>
+<a class="open" href="/#p-150">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في فوتوشوب للمعماريين</h2><ul class="grid"><li><a href="/p/145/">
+<span class="n">145 · فوتوشوب للمعماريين</span>
+<span class="t">فوتوشوب: بوست برودكشن للرندر</span>
+<span class="d">موصل Adobe for creativity داخل Claude يعدّل الرندر: سما أغنى، ألوان دافئة، تباين، وتصحيح منظور، بدون ما تفتح…</span></a></li><li><a href="/p/146/">
+<span class="n">146 · فوتوشوب للمعماريين</span>
+<span class="t">فوتوشوب: دمج الرندر في صورة الموقع</span>
+<span class="d">تصوّر المبنى الجديد داخل صورة حقيقية للأرض: قص الخلفية، مطابقة الإضاءة والظل والمنظور.</span></a></li><li><a href="/p/147/">
+<span class="n">147 · فوتوشوب للمعماريين</span>
+<span class="t">فوتوشوب: تركيب ممرات الرندر تلقائيًا (Render Passes)</span>
+<span class="d">سكربت فوتوشوب يحمّل ممرات الرندر (Beauty و AO و Reflection و Z-Depth و Material ID) ويركبها PSD بطبقات مسماة…</span></a></li><li><a href="/p/148/">
+<span class="n">148 · فوتوشوب للمعماريين</span>
+<span class="t">تحديدات تلقائية من ممر Material ID</span>
+<span class="d">سكربت يقرأ ألوان ممر Material ID ويحوّل كل لون لماسك مسمّى (زجاج، حجر، خشب، نباتات، سما) عشان تعدّل كل مادة…</span></a></li><li><a href="/p/149/">
+<span class="n">149 · فوتوشوب للمعماريين</span>
+<span class="t">عمق وضباب جوي من ممر Z-Depth</span>
+<span class="d">تستخدم ممر العمق عشان تضيف ضباب خفيف وتنعيم للخلفية (Depth of Field) بدرجات منطقية بدل الفرشاة.</span></a></li><li><a href="/p/151/">
+<span class="n">151 · فوتوشوب للمعماريين</span>
+<span class="t">تصدير دفعة لكل المقاسات مع علامة مائية</span>
+<span class="d">كل رندر يطلع منه 5 نسخ: إنستقرام 4:5، ريلز 9:16، A3 للطباعة، ويب خفيف، وواتساب، مع علامة مائية وأسماء مرتبة.</span></a></li></ul>
+<p class="crumb"><a href="/p/149/">السابق: عمق وضباب جوي من ممر Z-Depth</a> · <a href="/p/151/">التالي: تصدير دفعة لكل المقاسات مع علامة مائية</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

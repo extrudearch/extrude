@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تشخيص الضوضاء والبطء في الرندر من صورة — برومت معماري | اكسترود</title>
+<meta name="description" content="ترفع صورة الرندر وإعداداتك (أو لقطة لوحة الإعدادات)، ويشخص مصدر الضوضاء أو البطء ويقترح التعديلات بالترتيب. — Claude، V-Ray (Render Elements) · متوسط ·…">
+<link rel="canonical" href="https://extrudearch.com/p/140/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/140/">
+<meta property="og:title" content="تشخيص الضوضاء والبطء في الرندر من صورة — برومت معماري | اكسترود">
+<meta property="og:description" content="ترفع صورة الرندر وإعداداتك (أو لقطة لوحة الإعدادات)، ويشخص مصدر الضوضاء أو البطء ويقترح التعديلات بالترتيب. — Claude، V-Ray (Render Elements) · متوسط ·…">
+<meta property="og:image" content="https://extrudearch.com/img/c/140.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/14/">في-راي</a> <span>/</span> <span>برومت 140</span></nav>
+<h1>تشخيص الضوضاء والبطء في الرندر من صورة</h1>
+<p class="lede">ترفع صورة الرندر وإعداداتك (أو لقطة لوحة الإعدادات)، ويشخص مصدر الضوضاء أو البطء ويقترح التعديلات بالترتيب.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، V-Ray (Render Elements)</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>ساعات من التجريب</b></li>
+<li>القسم <b>في-راي</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الرندر يأخذ ساعات ويطلع محبب، وتغيّر إعدادات عشوائيًا بدون ما تعرف السبب الحقيقي.</p>
+<h2>المدخلات المطلوبة</h2><p>صورة الرندر، لقطات لإعدادات الرندر، مواصفات الجهاز، ووقت الرندر.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">My V-Ray [VERSION] render in [HOST] is [noisy / too slow / has fireflies]. Attached: the render, screenshots of render settings, and render elements if available. Hardware: [CPU/GPU, RAM]. Resolution [..]. Render time [..].
+
+1. Diagnose from the image: where the noise is (shadows, glossy reflections, interior bounce, small bright lights, glass/caustics, DOF/motion blur) and likely causes.
+2. Ask me for specific render elements to confirm (e.g. Noise Level, Sample Rate, Reflection, Lighting, GI) and what each would reveal.
+3. Ordered fixes (most impact first): light setup issues (small strong lights, emissive materials), material issues (very low glossiness, high subdivisions in old workflows), sampling settings (noise threshold, max subdivs/time), GI settings, denoiser strategy, resolution vs denoise trade-off.
+4. Expected effect of each fix on time and quality.
+5. A &quot;fast preview&quot; vs &quot;final&quot; settings pair for my case.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ارفق الصورة ولقطات الإعدادات كاملة.</li><li>فعّل عناصر الرندر اللي يطلبها وأرسلها.</li><li>طبّق الإصلاحات بالترتيب واختبر كل وحدة.</li><li>احفظ إعدادات المعاينة والنهائي كـ Presets.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>تشخيص لمصادر الضوضاء أو البطء، إصلاحات مرتبة بأثرها، وإعدادات معاينة ونهائي.</p>
+
+<h2>نصيحة محترف</h2><p>عنصر «Sample Rate» يكشف وين الرندر يصرف وقته. ابدأ منه قبل ما تلمس أي إعداد.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
+<a class="open" href="/#p-140">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في في-راي</h2><ul class="grid"><li><a href="/p/136/">
+<span class="n">136 · في-راي</span>
+<span class="t">إعدادات الرندر المناسبة لجهازك ومشهدك</span>
+<span class="d">تعطي Claude مواصفات جهازك ونوع المشهد، ويرتب لك إعدادات V-Ray أو Corona أو D5 للوقت والجودة المطلوبة.</span></a></li><li><a href="/p/137/">
+<span class="n">137 · في-راي</span>
+<span class="t">إضاءة داخلية واقعية في V-Ray</span>
+<span class="d">خطة إضاءة داخلية خطوة بخطوة: الشمس والسماء من الشبابيك، التعرض وتوازن الأبيض، الإضاءة الصناعية بطبقات، وتجنب…</span></a></li><li><a href="/p/138/">
+<span class="n">138 · في-راي</span>
+<span class="t">Light Mix: عدة نسخ إضاءة من رندر واحد</span>
+<span class="d">إعداد عنصر Light Mix وتجميع الأضواء بذكاء، ثم استخراج نسخ (نهار، غروب، ليل، مود دافئ) من رندر واحد بدون إعادة.</span></a></li><li><a href="/p/139/">
+<span class="n">139 · في-راي</span>
+<span class="t">وصفة مادة واقعية متقدمة في V-Ray</span>
+<span class="d">تصف المادة (رخام مصقول، قماش ستارة شفاف، زجاج ملون سميك، معدن مؤكسد، خشب مطلي) ويكتب لك بناء المادة بالطبقات…</span></a></li><li><a href="/p/141/">
+<span class="n">141 · في-راي</span>
+<span class="t">أدوات V-Ray الذكية بالترتيب الصحيح</span>
+<span class="d">خطة استخدام أدوات الذكاء الاصطناعي في منظومة V-Ray (مولد المواد، المحسّن، رفع الدقة، مطابقة المزاج، Veras،…</span></a></li><li><a href="/p/142/">
+<span class="n">142 · في-راي</span>
+<span class="t">تصحيح الصورة داخل V-Ray Frame Buffer</span>
+<span class="d">بوست برودكشن خفيف داخل VFB بطبقات (تعرض، توازن أبيض، منحنيات، LUT، تأثيرات عدسة) بدل فوتوشوب للصور السريعة —…</span></a></li></ul>
+<p class="crumb"><a href="/p/139/">السابق: وصفة مادة واقعية متقدمة في V-Ray</a> · <a href="/p/141/">التالي: أدوات V-Ray الذكية بالترتيب الصحيح</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

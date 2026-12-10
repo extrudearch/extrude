@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>جدول تشطيبات الغرف تلقائيًا حسب نوع الفراغ — برومت معماري | اكسترود</title>
+<meta name="description" content="من جدول قواعد (نوع الغرفة ← أرضية، جدار، سقف، وزرة)، سكربت يعبّي باراميترات التشطيب لكل الغرف ويطلّع جدول تشطيبات جاهز. — Claude، pyRevit / Dynamo، Excel…">
+<link rel="canonical" href="https://extrudearch.com/p/075/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/075/">
+<meta property="og:title" content="جدول تشطيبات الغرف تلقائيًا حسب نوع الفراغ — برومت معماري | اكسترود">
+<meta property="og:description" content="من جدول قواعد (نوع الغرفة ← أرضية، جدار، سقف، وزرة)، سكربت يعبّي باراميترات التشطيب لكل الغرف ويطلّع جدول تشطيبات جاهز. — Claude، pyRevit / Dynamo، Excel…">
+<meta property="og:image" content="https://extrudearch.com/img/s/07.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/07/">الريفيت و BIM</a> <span>/</span> <span>برومت 075</span></nav>
+<h1>جدول تشطيبات الغرف تلقائيًا حسب نوع الفراغ</h1>
+<p class="lede">من جدول قواعد (نوع الغرفة ← أرضية، جدار، سقف، وزرة)، سكربت يعبّي باراميترات التشطيب لكل الغرف ويطلّع جدول تشطيبات جاهز.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، pyRevit / Dynamo، Excel</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>يوم لكل مشروع</b></li>
+<li>القسم <b>الريفيت و BIM</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>تعبئة تشطيبات 300 غرفة يدويًا تاخذ يوم، وأي تغيير في قرار مادة يعني المرور على كل الغرف مرة ثانية.</p>
+<h2>المدخلات المطلوبة</h2><p>جدول قواعد التشطيب حسب نوع الغرفة (إكسل)، وأسماء باراميترات الغرف.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">I have an Excel rules table: Room type keyword | Floor finish | Base | Wall finish | Ceiling type | Ceiling height | Notes.
+Revit rooms use parameters: Name, Number, Department, and finish parameters: Floor Finish, Base Finish, Wall Finish, Ceiling Finish, plus a shared parameter [CEILING HEIGHT PARAM].
+
+Write a [pyRevit / Dynamo Python] script that:
+1. Reads the Excel rules.
+2. Matches each room by keyword in Name (or Department if no match), with priority order and case-insensitive Arabic/English keywords.
+3. Writes finishes to the room parameters (only empty ones, unless &quot;overwrite&quot; is ticked).
+4. Reports: matched rooms, unmatched rooms (to fix manually), conflicts (matched more than one rule).
+5. Exports a finish schedule Excel grouped by level and room type.
+Also tell me how to set up the Revit Room Schedule (fields, sorting, grouping) to show these parameters on a sheet.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>جهّز جدول القواعد بكلمات مفتاحية واضحة.</li><li>شغّل السكربت على نسخة وراجع الغرف غير المطابقة.</li><li>صحّح أسماء الغرف أو أضف قواعد.</li><li>أنشئ جدول التشطيبات في ريفيت حسب التعليمات.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>سكربت يعبّي التشطيبات من قواعد، تقرير بالمطابق وغير المطابق، وجدول تشطيبات جاهز.</p>
+
+<h2>نصيحة محترف</h2><p>غيّر قرار المادة في جدول الإكسل فقط وأعد التشغيل مع «overwrite». هكذا الإكسل يصير مصدر الحقيقة الوحيد.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/04/">من نموذج Revit إلى المخططات التنفيذية</a></li></ul>
+<a class="open" href="/#p-075">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الريفيت و BIM</h2><ul class="grid"><li><a href="/p/064/">
+<span class="n">064 · الريفيت و BIM</span>
+<span class="t">اسأل موديل الريفيت</span>
+<span class="d">تسأل عن الموديل المفتوح بكلام عادي: الغرف، المساحات، البارامترات الناقصة.</span></a></li><li><a href="/p/065/">
+<span class="n">065 · الريفيت و BIM</span>
+<span class="t">إعادة تسمية جماعية للفيوز والشيتات</span>
+<span class="d">مئات الفيوز بتسمية موحّدة في دقيقة.</span></a></li><li><a href="/p/066/">
+<span class="n">066 · الريفيت و BIM</span>
+<span class="t">إنشاء الشيتات ووضع الفيوز</span>
+<span class="d">شيتات كاملة بالختم والفيوز والفهرس.</span></a></li><li><a href="/p/067/">
+<span class="n">067 · الريفيت و BIM</span>
+<span class="t">تدقيق جودة الموديل</span>
+<span class="d">تقرير بمشاكل الموديل: تحذيرات، غرف غير موضوعة، ملفات CAD مستوردة.</span></a></li><li><a href="/p/068/">
+<span class="n">068 · الريفيت و BIM</span>
+<span class="t">تصدير الجداول لإكسل</span>
+<span class="d">جداول الأبواب والشبابيك والغرف لإكسل منظّم.</span></a></li><li><a href="/p/069/">
+<span class="n">069 · الريفيت و BIM</span>
+<span class="t">كتابة سكربت pyRevit أو Dynamo</span>
+<span class="d">توصف المهمة بكلامك و Claude يكتب السكربت كامل.</span></a></li></ul>
+<p class="crumb"><a href="/p/074/">السابق: أبعاد تلقائية للمحاور والجدران في المساقط</a> · <a href="/p/076/">التالي: من البرنامج المساحي إلى غرف في ريفيت</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

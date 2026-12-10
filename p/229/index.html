@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تجهيز الصور والمخططات كمواد عرض متناسقة — برومت معماري | اكسترود</title>
+<meta name="description" content="خطة توحيد كل مواد العرض: قص الصور بنسب ثابتة، توحيد الألوان والخلفيات، تبسيط المخططات للعرض، وتصدير بأسماء ومقاسات منظمة. — Claude، Photoshop /…">
+<link rel="canonical" href="https://extrudearch.com/p/229/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/229/">
+<meta property="og:title" content="تجهيز الصور والمخططات كمواد عرض متناسقة — برومت معماري | اكسترود">
+<meta property="og:description" content="خطة توحيد كل مواد العرض: قص الصور بنسب ثابتة، توحيد الألوان والخلفيات، تبسيط المخططات للعرض، وتصدير بأسماء ومقاسات منظمة. — Claude، Photoshop /…">
+<meta property="og:image" content="https://extrudearch.com/img/c/229.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/22/">لوحات العرض</a> <span>/</span> <span>برومت 229</span></nav>
+<h1>تجهيز الصور والمخططات كمواد عرض متناسقة</h1>
+<p class="lede">خطة توحيد كل مواد العرض: قص الصور بنسب ثابتة، توحيد الألوان والخلفيات، تبسيط المخططات للعرض، وتصدير بأسماء ومقاسات منظمة.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Photoshop / Illustrator، Python (Pillow)</b></li>
+<li>المستوى <b>مبتدئ</b></li>
+<li>الوقت الموفّر <b>‎2‎–‎4‎ ساعات</b></li>
+<li>القسم <b>لوحات العرض</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>مواد العرض تجي من مصادر مختلفة (رندر، صور موقع، كاد، اسكتشات) فتبان اللوحة أو العرض مرقّع.</p>
+<h2>المدخلات المطلوبة</h2><p>كل الصور والمخططات المتاحة، ووسيلة العرض (لوحة، شرائح، سوشال).</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">I have mixed presentation assets for [PROJECT]: [N] renders, [N] site photos, CAD plans (PDF), hand sketches, diagrams. Output media: [board / slides / Instagram].
+
+1. Define a visual consistency standard: aspect ratios (e.g. 3:2 renders, 1:1 diagrams), background colour, colour grading (warm/neutral), drawing style (line weights, greys, one accent), sketch treatment (scan, levels, paper colour).
+2. Per asset type, a processing recipe (Photoshop steps or adjustment layers).
+3. A Python (Pillow) batch script that: crops images to target ratios with smart centring (or a provided focus point per file), resizes to [W px], applies a light consistent tone curve, adds a uniform background canvas for transparent PNGs, and exports with naming [PROJECT]_[TYPE]_[NN].jpg.
+4. Plans simplification: what to remove from CAD for presentation (dimensions, hatches, text clutter) and what to add (room names, north, scale).
+5. A final consistency checklist.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اجمع كل المواد في مجلد.</li><li>طبّق المعيار على عينة صغيرة أول.</li><li>شغّل السكربت للقص والتسمية.</li><li>بسّط المخططات حسب التعليمات.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>معيار تناسق بصري، وصفة معالجة لكل نوع، سكربت دفعي للقص والتسمية، وقواعد تبسيط المخططات.</p>
+
+<h2>نصيحة محترف</h2><p>ثبّت نسبة واحدة للرندرات (مثل 3:2) في كل المشروع. تغيير النسب بين الصور أكثر شي يخلي اللوحة تبان مرقعة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/10/">من Concept إلى Presentation Board</a></li></ul>
+<a class="open" href="/#p-229">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في لوحات العرض</h2><ul class="grid"><li><a href="/p/224/">
+<span class="n">224 · لوحات العرض</span>
+<span class="t">تحويل المخطط المعماري إلى لوحة عرض متكاملة</span>
+<span class="d">من المساقط والقطاعات والرندرات، يبني تخطيط لوحة عرض: الهرمية، الشبكة، أحجام كل رسمة، النصوص، والألوان — مع…</span></a></li><li><a href="/p/225/">
+<span class="n">225 · لوحات العرض</span>
+<span class="t">قصة المشروع للجوري والعميل</span>
+<span class="d">تحويل المشروع لقصة مقنعة: المشكلة، الفكرة، ثلاث قرارات، والنتيجة، موزعة على 5 لوحات وكل لوحة بعنوان وجملة.</span></a></li><li><a href="/p/226/">
+<span class="n">226 · لوحات العرض</span>
+<span class="t">تسلسل لوحات المسابقة (3–5 لوحات بقصة واحدة)</span>
+<span class="d">يخطط قصة متعددة اللوحات للمسابقة: وش في كل لوحة، الانتقال بينها، الصورة البطلة، وكيف تبان متصلة لما تتعلق…</span></a></li><li><a href="/p/227/">
+<span class="n">227 · لوحات العرض</span>
+<span class="t">شبكة اللوحة وهرمية الخطوط للمكتب</span>
+<span class="d">نظام تصميم للوحات العرض: شبكات لكل مقاس (A0، A1، A3)، هرمية الخطوط بالأحجام، الهوامش، أماكن الشعار والختم —…</span></a></li><li><a href="/p/228/">
+<span class="n">228 · لوحات العرض</span>
+<span class="t">عرض تقديمي احترافي للعميل</span>
+<span class="d">هيكل عرض تقديمي كامل لاجتماع العميل: الشرائح بالترتيب، الرسالة لكل شريحة، الصور المطلوبة، والنص المختصر —…</span></a></li><li><a href="/p/230/">
+<span class="n">230 · لوحات العرض</span>
+<span class="t">نص العرض الشفهي أمام اللجنة بالتوقيت</span>
+<span class="d">يكتب نص العرض الشفهي (‎5‎–‎15‎ دقيقة) مقسم على اللوحات أو الشرائح، بلغة واضحة وجمل قصيرة، مع توقيت ونقاط…</span></a></li></ul>
+<p class="crumb"><a href="/p/228/">السابق: عرض تقديمي احترافي للعميل</a> · <a href="/p/230/">التالي: نص العرض الشفهي أمام اللجنة بالتوقيت</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

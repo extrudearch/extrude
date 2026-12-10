@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تقدير تكلفة مبدئي بالمتر المربع — برومت معماري | اكسترود</title>
+<meta name="description" content="تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح. — Claude، Excel · متوسط · جداول الكميات…">
+<link rel="canonical" href="https://extrudearch.com/p/217/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/217/">
+<meta property="og:title" content="تقدير تكلفة مبدئي بالمتر المربع — برومت معماري | اكسترود">
+<meta property="og:description" content="تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح. — Claude، Excel · متوسط · جداول الكميات…">
+<meta property="og:image" content="https://extrudearch.com/img/s/21.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/21/">جداول الكميات والحصر</a> <span>/</span> <span>برومت 217</span></nav>
+<h1>تقدير تكلفة مبدئي بالمتر المربع</h1>
+<p class="lede">تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Excel</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>نصف يوم</b></li>
+<li>القسم <b>جداول الكميات والحصر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>العميل يحتاج رقم تقريبي قبل ما يبدأ التصميم، والتقديرات العشوائية تخلق توقعات تنهار لاحقًا.</p>
+<h2>المدخلات المطلوبة</h2><p>نوع المبنى، المساحة الإجمالية، الأدوار، مستوى المواصفات، والمدينة. (أسعار مرجعية محلية إن وجدت)</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Prepare an order-of-magnitude cost estimate for a [BUILDING TYPE] in [CITY], GFA [m²], [N] floors + [N] basements, specification level [economy/mid/premium].
+
+1. Elemental breakdown (substructure, frame, envelope/facade, roofing, internal partitions &amp; finishes, MEP, external works, preliminaries, contingency, fees) with % share typical for this building type — state the basis.
+2. Use cost-per-m² inputs I provide [PASTE LOCAL RATES] — if none, keep [RATE] placeholders and explain where to get local benchmarks (recent tenders, QS publications).
+3. Calculate low / likely / high totals with an accuracy band appropriate for this stage (e.g. ±25–30%), and cost per m².
+4. Key cost drivers for this project and their sensitivity (e.g. basement depth, facade type, MEP level).
+5. Assumptions and exclusions list (land, finance, furniture, VAT unless included).
+6. Output as a table + CSV.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>أدخل أسعار مرجعية محلية حديثة.</li><li>راجع التوزيع على العناصر.</li><li>اعرض النطاق (أدنى/متوقع/أعلى) لا رقم واحد.</li><li>وثّق الافتراضات والاستثناءات كتابيًا.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>تقدير مبدئي بتوزيع عناصري، ثلاثة سيناريوهات، محركات التكلفة، وافتراضات واستثناءات.</p>
+<div class="note"><b>انتبه</b><br>التقدير المبدئي ليس عرض سعر. الأسعار تتغير بسرعة؛ استخدم بيانات سوق حديثة.</div>
+<h2>نصيحة محترف</h2><p>قدّم دائمًا نطاقًا لا رقمًا واحدًا. الرقم الواحد يصير «وعد» في ذهن العميل.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/11/">من المخططات المعمارية إلى إعداد BOQ</a></li></ul>
+<a class="open" href="/#p-217">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في جداول الكميات والحصر</h2><ul class="grid"><li><a href="/p/213/">
+<span class="n">213 · جداول الكميات والحصر</span>
+<span class="t">كميات من موديل الريفيت</span>
+<span class="d">خرسانة وحديد ومساحات بلوك من الموديل مباشرة.</span></a></li><li><a href="/p/214/">
+<span class="n">214 · جداول الكميات والحصر</span>
+<span class="t">حصر كميات من المخطط</span>
+<span class="d">أطوال ومساحات الجدران والأرضيات وعدد الأبواب والشبابيك.</span></a></li><li><a href="/p/215/">
+<span class="n">215 · جداول الكميات والحصر</span>
+<span class="t">مراجعة جدول الكميات مقابل المخططات</span>
+<span class="d">يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود…</span></a></li><li><a href="/p/216/">
+<span class="n">216 · جداول الكميات والحصر</span>
+<span class="t">قالب BOQ في إكسل بالمعادلات والملخصات</span>
+<span class="d">يصمم قالب BOQ احترافي: أقسام، أكواد، وصف، وحدة، كمية، سعر، مجموع، ملخص حسب القسم، ونسخة تسعير للمقاولين — مع…</span></a></li><li><a href="/p/218/">
+<span class="n">218 · جداول الكميات والحصر</span>
+<span class="t">هندسة القيمة: بدائل توفير بدون خسارة الفكرة</span>
+<span class="d">يقترح بدائل هندسة قيمة لبنود المشروع الأعلى تكلفة: التوفير المتوقع، الأثر على التصميم والأداء والصيانة،…</span></a></li><li><a href="/p/219/">
+<span class="n">219 · جداول الكميات والحصر</span>
+<span class="t">مقارنة عروض المقاولين وتسويتها (Bid Levelling)</span>
+<span class="d">يقارن عروض ‎3‎–‎6‎ مقاولين بندًا بندًا: الأسعار الشاذة، البنود الناقصة، الاستثناءات والتحفظات — ويطلّع…</span></a></li></ul>
+<p class="crumb"><a href="/p/216/">السابق: قالب BOQ في إكسل بالمعادلات والملخصات</a> · <a href="/p/218/">التالي: هندسة القيمة: بدائل توفير بدون خسارة الفكرة</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

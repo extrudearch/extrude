@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>عمليات تشكيل الكتلة من القيود (Form-Finding) — برومت معماري | اكسترود</title>
+<meta name="description" content="من القيود الحقيقية (الارتدادات، الإطلالة، الشمس، البرنامج)، يولّد تسلسل عمليات تشكيل (رفع، حفر، إزاحة، تدوير) مع سكربت ينفذها. — Claude، Rhino Python،…">
+<link rel="canonical" href="https://extrudearch.com/p/027/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/027/">
+<meta property="og:title" content="عمليات تشكيل الكتلة من القيود (Form-Finding) — برومت معماري | اكسترود">
+<meta property="og:description" content="من القيود الحقيقية (الارتدادات، الإطلالة، الشمس، البرنامج)، يولّد تسلسل عمليات تشكيل (رفع، حفر، إزاحة، تدوير) مع سكربت ينفذها. — Claude، Rhino Python،…">
+<meta property="og:image" content="https://extrudearch.com/img/c/027.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/03/">تطوير الفكرة</a> <span>/</span> <span>برومت 027</span></nav>
+<h1>عمليات تشكيل الكتلة من القيود (Form-Finding)</h1>
+<p class="lede">من القيود الحقيقية (الارتدادات، الإطلالة، الشمس، البرنامج)، يولّد تسلسل عمليات تشكيل (رفع، حفر، إزاحة، تدوير) مع سكربت ينفذها.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Rhino Python، SketchUp Ruby، Blender Python</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>نصف يوم إلى يوم</b></li>
+<li>القسم <b>تطوير الفكرة</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الكتلة تطلع من التجريب العشوائي، وما تقدر تشرح للجنة ليش وصلت لهذا الشكل خطوة بخطوة.</p>
+<h2>المدخلات المطلوبة</h2><p>أبعاد منطقة البناء، البرنامج بالمساحات، القيود الرئيسية، وبرنامج النمذجة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Buildable zone: [W × L m], max height [m]. Program GFA: [m²] split into [ZONES + m²]. Key constraints: [e.g. view to the sea on the west, harsh sun on the south, noisy road on the east, need a private courtyard].
+
+1. Generate a sequence of 5–7 massing operations, each driven by one constraint. Use standard operations: extrude, subdivide, shift, rotate, carve/subtract, lift, terrace, cantilever, bridge. For each step: operation, parameters (numbers), which constraint drives it, and GFA after the step.
+2. Keep GFA within ±5% of the target at the end; show the running total.
+3. Write a [SOFTWARE: Rhino Python / SketchUp Ruby / Blender Python] script that builds each step as a separate object on its own layer/collection named STEP_01…STEP_07, offset sideways by 1.5× the site width so I get a step-by-step diagram strip automatically.
+4. Give a one-line caption per step for the diagram.
+5. Suggest 2 alternative sequences that end in a different form from the same constraints.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>حدد القيود بأرقام واتجاهات.</li><li>شغّل السكربت في برنامجك.</li><li>صوّر شريط الخطوات كدايقرام جاهز.</li><li>جرّب التسلسلين البديلين وقارن.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>تسلسل عمليات تشكيل مبرر بقيود، سكربت يبني كل خطوة منفصلة، وشريط دايقرام جاهز.</p>
+
+<h2>نصيحة محترف</h2><p>اطلب «running GFA» في كل خطوة. الكتل المبهرة غالبًا تفقد 20٪ من المساحة بدون ما تنتبه.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/01/">من تحليل الموقع إلى تطوير الفكرة المعمارية</a></li></ul>
+<a class="open" href="/#p-027">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في تطوير الفكرة</h2><ul class="grid"><li><a href="/p/022/">
+<span class="n">022 · تطوير الفكرة</span>
+<span class="t">هوية معمارية على نفس الكتلة</span>
+<span class="d">نفس الكتلة بثلاث طرز سعودية للمقارنة مع العميل: معاصر ساحلي، انتقالي، تقليدي برواشن.</span></a></li><li><a href="/p/023/">
+<span class="n">023 · تطوير الفكرة</span>
+<span class="t">نص الفكرة التصميمية</span>
+<span class="d">يكتب فقرة الفكرة للعرض أو المسابقة بلغة معمارية واضحة، عربي وإنجليزي.</span></a></li><li><a href="/p/024/">
+<span class="n">024 · تطوير الفكرة</span>
+<span class="t">تطوير الكونسبت من تحليل الموقع</span>
+<span class="d">تعطيه نتائج تحليل الموقع (شمس، رياح، إطلالات، ضوضاء، محيط)، ويطلّع لك 3 اتجاهات كونسبت كل واحد مبني على قوة…</span></a></li><li><a href="/p/025/">
+<span class="n">025 · تطوير الفكرة</span>
+<span class="t">من الاستعارة إلى الشكل: فكرة مجردة إلى قرارات تصميم</span>
+<span class="d">تبدأ بكلمة أو استعارة (الواحة، الظل، النسيج، العتبة…) وكلود يترجمها إلى قرارات قابلة للرسم: كتلة، حركة، ضوء،…</span></a></li><li><a href="/p/026/">
+<span class="n">026 · تطوير الفكرة</span>
+<span class="t">تحليل الصور المرجعية: استخراج المبادئ لا النسخ</span>
+<span class="d">ترفع ‎3‎–‎8‎ صور مرجعية، وكلود يحللها: التكوين، النسب، المواد، الضوء، العلاقة بالأرض — ويطلّع مبادئ تطبقها…</span></a></li><li><a href="/p/028/">
+<span class="n">028 · تطوير الفكرة</span>
+<span class="t">كونسبت من العمارة المحلية بدون تقليد سطحي</span>
+<span class="d">يستخرج المبادئ المناخية والاجتماعية من العمارة التقليدية (نجدية، حجازية، عسيرية، أحسائية…) ويترجمها لمبنى…</span></a></li></ul>
+<p class="crumb"><a href="/p/026/">السابق: تحليل الصور المرجعية: استخراج المبادئ لا النسخ</a> · <a href="/p/028/">التالي: كونسبت من العمارة المحلية بدون تقليد سطحي</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

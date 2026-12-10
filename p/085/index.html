@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>إضاءة داخلية من جدول الإنارة (IES) تلقائيًا — برومت معماري | اكسترود</title>
+<meta name="description" content="من جدول الإنارة أو مخطط السقف، يوزع وحدات إنارة فوتومترية (IES) على شبكة السقف أو مواقع محددة بالقيم الصحيحة. — Claude، MAXScript، V-Ray / Corona · متقدم…">
+<link rel="canonical" href="https://extrudearch.com/p/085/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/085/">
+<meta property="og:title" content="إضاءة داخلية من جدول الإنارة (IES) تلقائيًا — برومت معماري | اكسترود">
+<meta property="og:description" content="من جدول الإنارة أو مخطط السقف، يوزع وحدات إنارة فوتومترية (IES) على شبكة السقف أو مواقع محددة بالقيم الصحيحة. — Claude، MAXScript، V-Ray / Corona · متقدم…">
+<meta property="og:image" content="https://extrudearch.com/img/c/085.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/08/">3دي ماكس</a> <span>/</span> <span>برومت 085</span></nav>
+<h1>إضاءة داخلية من جدول الإنارة (IES) تلقائيًا</h1>
+<p class="lede">من جدول الإنارة أو مخطط السقف، يوزع وحدات إنارة فوتومترية (IES) على شبكة السقف أو مواقع محددة بالقيم الصحيحة.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، MAXScript، V-Ray / Corona</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>نصف يوم</b></li>
+<li>القسم <b>3دي ماكس</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الإضاءة الداخلية في الرندر تُوضع بالتقدير، فتطلع غير مطابقة للتصميم الكهربائي أو مبالغ فيها.</p>
+<h2>المدخلات المطلوبة</h2><p>جدول الإنارة (نوع، IES، لومن، حرارة لون)، ومواقع الوحدات (CSV أو شبكة)، وارتفاع السقف.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">In 3ds Max [VERSION] with [V-Ray/Corona]:
+Inputs:
+- Fixture types CSV: type code | IES file path | lumens | colour temperature K | mounting (recessed/pendant/wall) | drop length.
+- Positions: either a CSV (type code, x, y, room) or a rule: grid spacing [m] inside closed splines on layer [CEILING-ZONES] with offset from walls [m].
+- Ceiling height per room: [CSV or default].
+
+Write a MAXScript that:
+1. Creates photometric lights ([VRayIES/CoronaLight with IES]) per position with the correct IES, intensity in lumens, colour temperature, and mounting height.
+2. Instances lights of the same type, names them LT_[TYPE]_###, layer L-LIGHTS-[TYPE].
+3. Places a simple fixture geometry (downlight disc / pendant) aligned with each light, optional.
+4. Generates a summary: count per type, total lumens per room, approximate lux estimate per room (lumen method, state assumptions).
+5. Allows a global dimmer multiplier per type for quick balancing.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>جهّز جدول أنواع الإنارة بملفات IES من المورد.</li><li>حدد المواقع بجدول أو بقاعدة شبكة.</li><li>شغّل السكربت وراجع ملخص اللوكس.</li><li>اضبط المضاعف لكل نوع للتوازن.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>إنارة فوتومترية موزعة حسب التصميم، مسماة ومنظمة، مع ملخص لومن ولوكس لكل غرفة.</p>
+<div class="note"><b>انتبه</b><br>تقدير اللوكس هنا تقريبي. حسابات الإنارة المعتمدة تكون في برامج مثل DIALux أو Relux.</div>
+<h2>نصيحة محترف</h2><p>استخدم ملفات IES الحقيقية من مورد الإنارة. الرندر يصير أقرب لواقع ما بعد التنفيذ، والعميل ما يتفاجأ.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li><li><a href="/f/07/">من مخطط معماري إلى عرض تصميم داخلي</a></li></ul>
+<a class="open" href="/#p-085">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في 3دي ماكس</h2><ul class="grid"><li><a href="/p/080/">
+<span class="n">080 · 3دي ماكس</span>
+<span class="t">MAXScript لتوزيع الشجر والناس على المسارات</span>
+<span class="d">أداة بنافذة صغيرة: تختار مسار (Spline) وعنصر مصدر، وتوزّع نسخ بتباعد وتدوير ومقياس عشوائي مدروس على الأرض،…</span></a></li><li><a href="/p/081/">
+<span class="n">081 · 3دي ماكس</span>
+<span class="t">تحويل مواد ريفيت المستوردة إلى مواد الرندر تلقائيًا</span>
+<span class="d">بعد استيراد FBX أو Revit، سكربت يحوّل المواد الافتراضية (Autodesk/Physical) إلى مواد V-Ray أو Corona حسب…</span></a></li><li><a href="/p/082/">
+<span class="n">082 · 3دي ماكس</span>
+<span class="t">تجهيز الموديل المستورد للرندر: تنظيف المشهد</span>
+<span class="d">سكربت يجهز المشهد: دمج الكائنات حسب المادة، حذف الصغيرة جدًا والمخفية، إصلاح الاتجاهات، توحيد الوحدات،…</span></a></li><li><a href="/p/083/">
+<span class="n">083 · 3دي ماكس</span>
+<span class="t">إعداد الكاميرات المعمارية وقائمة اللقطات</span>
+<span class="d">يكتب قائمة لقطات احترافية (Shot list) للمشروع، ويولّد كاميرات فيزيائية بإعدادات معمارية: منظور نقطتين، تصحيح…</span></a></li><li><a href="/p/084/">
+<span class="n">084 · 3دي ماكس</span>
+<span class="t">تنظيم المشهد بالطبقات والبروكسي لتخفيف الملف</span>
+<span class="d">سكربت يحوّل الأثاث والنباتات المكررة إلى Proxies، ينظّم الطبقات بمعيار، ويحسب الحجم قبل/بعد — للمشاهد الثقيلة.</span></a></li><li><a href="/p/086/">
+<span class="n">086 · 3دي ماكس</span>
+<span class="t">رندر دفعي لكل الكاميرات مع الممرات والتسمية</span>
+<span class="d">سكربت يجهز رندر كل الكاميرات بدفعة وحدة، مع Render Elements موحدة، تسمية ملفات منظمة، وحالات مشهد (نهار/ليل).</span></a></li></ul>
+<p class="crumb"><a href="/p/084/">السابق: تنظيم المشهد بالطبقات والبروكسي لتخفيف الملف</a> · <a href="/p/086/">التالي: رندر دفعي لكل الكاميرات مع الممرات والتسمية</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

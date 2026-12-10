@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>مراجعة جدول الكميات مقابل المخططات — برومت معماري | اكسترود</title>
+<meta name="description" content="يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود بدون مرجع. — Claude، Excel · متوسط · جداول…">
+<link rel="canonical" href="https://extrudearch.com/p/215/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/215/">
+<meta property="og:title" content="مراجعة جدول الكميات مقابل المخططات — برومت معماري | اكسترود">
+<meta property="og:description" content="يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود بدون مرجع. — Claude، Excel · متوسط · جداول…">
+<meta property="og:image" content="https://extrudearch.com/img/s/21.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/21/">جداول الكميات والحصر</a> <span>/</span> <span>برومت 215</span></nav>
+<h1>مراجعة جدول الكميات مقابل المخططات</h1>
+<p class="lede">يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود بدون مرجع.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Excel</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>يوم إلى يومين لكل BOQ</b></li>
+<li>القسم <b>جداول الكميات والحصر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>أخطاء الـ BOQ تتحول لأوامر تغيير ونزاعات بعد الترسية، ومراجعته يدويًا مقابل عشرات اللوحات مرهقة وتفوت أشياء.</p>
+<h2>المدخلات المطلوبة</h2><p>ملف الـ BOQ (إكسل أو PDF)، المخططات أو قائمة اللوحات، وأقسام المواصفات.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Review the attached BOQ for [PROJECT, PACKAGE e.g. architectural finishes] against the drawings [LIST/ATTACHED] and specification [SECTIONS].
+
+1. Structure check: sections follow a logical order (e.g. by trade/MasterFormat), each item has description, unit, quantity, and reference.
+2. Item-by-item checks:
+   - Missing items: elements visible in drawings/specs with no BOQ item (list with drawing reference).
+   - Quantity checks: where I give measured quantities [PASTE] or where drawings allow estimation, flag differences &gt; [5%].
+   - Unit errors (m² vs m, nr vs set), double counting, items measured twice in different sections.
+   - Vague descriptions that allow cheaper substitutes (missing thickness, grade, finish, standard).
+   - Items with &quot;provisional&quot;/&quot;PC sum&quot; — list and total them.
+3. Output a review table: Item ref | Issue type | Description | Evidence (drawing/spec) | Recommended correction | Cost risk (H/M/L).
+4. A summary: top 10 risks by potential cost impact and a list of questions for the quantity surveyor.
+Don't invent quantities; mark estimates clearly.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ارفق الـ BOQ مع المخططات والمواصفات المرتبطة.</li><li>أعطه كميات محسوبة لبنود مهمة لو عندك.</li><li>راجع البنود الناقصة والأوصاف المبهمة أول.</li><li>أرسل الأسئلة لمهندس الكميات.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>جدول مراجعة بنوع المشكلة والدليل والتصحيح والخطر، وأهم 10 مخاطر، وأسئلة لمهندس الكميات.</p>
+<div class="note"><b>انتبه</b><br>المراجعة الآلية لا تغني عن الحصر الدقيق للبنود المشكوك فيها.</div>
+<h2>نصيحة محترف</h2><p>الأوصاف المبهمة أخطر من الكميات الغلط. الكمية تتصحح بالقياس، أما الوصف المبهم فيفتح باب بدائل رديئة بنفس السعر.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/09/">من بيانات المشروع إلى تقرير فني</a></li><li><a href="/f/11/">من المخططات المعمارية إلى إعداد BOQ</a></li></ul>
+<a class="open" href="/#p-215">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في جداول الكميات والحصر</h2><ul class="grid"><li><a href="/p/213/">
+<span class="n">213 · جداول الكميات والحصر</span>
+<span class="t">كميات من موديل الريفيت</span>
+<span class="d">خرسانة وحديد ومساحات بلوك من الموديل مباشرة.</span></a></li><li><a href="/p/214/">
+<span class="n">214 · جداول الكميات والحصر</span>
+<span class="t">حصر كميات من المخطط</span>
+<span class="d">أطوال ومساحات الجدران والأرضيات وعدد الأبواب والشبابيك.</span></a></li><li><a href="/p/216/">
+<span class="n">216 · جداول الكميات والحصر</span>
+<span class="t">قالب BOQ في إكسل بالمعادلات والملخصات</span>
+<span class="d">يصمم قالب BOQ احترافي: أقسام، أكواد، وصف، وحدة، كمية، سعر، مجموع، ملخص حسب القسم، ونسخة تسعير للمقاولين — مع…</span></a></li><li><a href="/p/217/">
+<span class="n">217 · جداول الكميات والحصر</span>
+<span class="t">تقدير تكلفة مبدئي بالمتر المربع</span>
+<span class="d">تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح.</span></a></li><li><a href="/p/218/">
+<span class="n">218 · جداول الكميات والحصر</span>
+<span class="t">هندسة القيمة: بدائل توفير بدون خسارة الفكرة</span>
+<span class="d">يقترح بدائل هندسة قيمة لبنود المشروع الأعلى تكلفة: التوفير المتوقع، الأثر على التصميم والأداء والصيانة،…</span></a></li><li><a href="/p/219/">
+<span class="n">219 · جداول الكميات والحصر</span>
+<span class="t">مقارنة عروض المقاولين وتسويتها (Bid Levelling)</span>
+<span class="d">يقارن عروض ‎3‎–‎6‎ مقاولين بندًا بندًا: الأسعار الشاذة، البنود الناقصة، الاستثناءات والتحفظات — ويطلّع…</span></a></li></ul>
+<p class="crumb"><a href="/p/214/">السابق: حصر كميات من المخطط</a> · <a href="/p/216/">التالي: قالب BOQ في إكسل بالمعادلات والملخصات</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

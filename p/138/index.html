@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Light Mix: عدة نسخ إضاءة من رندر واحد — برومت معماري | اكسترود</title>
+<meta name="description" content="إعداد عنصر Light Mix وتجميع الأضواء بذكاء، ثم استخراج نسخ (نهار، غروب، ليل، مود دافئ) من رندر واحد بدون إعادة. — Claude، V-Ray (Light Mix / VFB) · متوسط…">
+<link rel="canonical" href="https://extrudearch.com/p/138/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/138/">
+<meta property="og:title" content="Light Mix: عدة نسخ إضاءة من رندر واحد — برومت معماري | اكسترود">
+<meta property="og:description" content="إعداد عنصر Light Mix وتجميع الأضواء بذكاء، ثم استخراج نسخ (نهار، غروب، ليل، مود دافئ) من رندر واحد بدون إعادة. — Claude، V-Ray (Light Mix / VFB) · متوسط…">
+<meta property="og:image" content="https://extrudearch.com/img/c/138.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/14/">في-راي</a> <span>/</span> <span>برومت 138</span></nav>
+<h1>Light Mix: عدة نسخ إضاءة من رندر واحد</h1>
+<p class="lede">إعداد عنصر Light Mix وتجميع الأضواء بذكاء، ثم استخراج نسخ (نهار، غروب، ليل، مود دافئ) من رندر واحد بدون إعادة.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، V-Ray (Light Mix / VFB)</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>ساعة إعداد، ثم دقائق لكل نسخة</b></li>
+<li>القسم <b>في-راي</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>العميل يبي يشوف نفس اللقطة بإضاءات مختلفة، وكل نسخة تعني ساعات رندر إضافية.</p>
+<h2>المدخلات المطلوبة</h2><p>المشهد بمصادر الإضاءة، والنسخ المطلوبة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">In V-Ray [VERSION] ([HOST]) I want to produce [N] lighting moods from one render using Light Mix: [e.g. daylight neutral, golden hour warm, night with interior lights, dramatic accent only].
+
+1. Light grouping plan: which lights to group together (sun, sky/dome, interior ceiling, lamps, LED strips, facade uplights, self-illuminated materials) and how to name groups so they're readable in the VFB.
+2. Render setup: enabling the Light Mix render element, what affects quality (sampling enough for each group), and file format to keep data (EXR).
+3. For each mood: multiplier and colour direction per group (as relative guidance, e.g. &quot;sun ×0.6, warmer&quot;), plus exposure/white balance adjustments in VFB layers.
+4. How to save/load VFB layer presets per mood for consistency across cameras.
+5. Limits: what Light Mix cannot change (shadow direction of the sun, reflections of turned-off fixtures geometry), and when you must re-render.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>سمّ وجمّع الأضواء قبل الرندر.</li><li>فعّل Light Mix واحفظ EXR.</li><li>اصنع كل مود في VFB واحفظه كـ Preset.</li><li>طبّق نفس الـ Presets على كل الكاميرات.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>خطة تجميع أضواء، إعداد الرندر، توجيهات لكل مود، Presets قابلة لإعادة الاستخدام، وحدود الطريقة.</p>
+
+<h2>نصيحة محترف</h2><p>Light Mix ما يغيّر اتجاه الشمس. لو تبي ظلال الغروب الطويلة فعلًا، لازم رندر ثاني بزاوية شمس مختلفة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
+<a class="open" href="/#p-138">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في في-راي</h2><ul class="grid"><li><a href="/p/136/">
+<span class="n">136 · في-راي</span>
+<span class="t">إعدادات الرندر المناسبة لجهازك ومشهدك</span>
+<span class="d">تعطي Claude مواصفات جهازك ونوع المشهد، ويرتب لك إعدادات V-Ray أو Corona أو D5 للوقت والجودة المطلوبة.</span></a></li><li><a href="/p/137/">
+<span class="n">137 · في-راي</span>
+<span class="t">إضاءة داخلية واقعية في V-Ray</span>
+<span class="d">خطة إضاءة داخلية خطوة بخطوة: الشمس والسماء من الشبابيك، التعرض وتوازن الأبيض، الإضاءة الصناعية بطبقات، وتجنب…</span></a></li><li><a href="/p/139/">
+<span class="n">139 · في-راي</span>
+<span class="t">وصفة مادة واقعية متقدمة في V-Ray</span>
+<span class="d">تصف المادة (رخام مصقول، قماش ستارة شفاف، زجاج ملون سميك، معدن مؤكسد، خشب مطلي) ويكتب لك بناء المادة بالطبقات…</span></a></li><li><a href="/p/140/">
+<span class="n">140 · في-راي</span>
+<span class="t">تشخيص الضوضاء والبطء في الرندر من صورة</span>
+<span class="d">ترفع صورة الرندر وإعداداتك (أو لقطة لوحة الإعدادات)، ويشخص مصدر الضوضاء أو البطء ويقترح التعديلات بالترتيب.</span></a></li><li><a href="/p/141/">
+<span class="n">141 · في-راي</span>
+<span class="t">أدوات V-Ray الذكية بالترتيب الصحيح</span>
+<span class="d">خطة استخدام أدوات الذكاء الاصطناعي في منظومة V-Ray (مولد المواد، المحسّن، رفع الدقة، مطابقة المزاج، Veras،…</span></a></li><li><a href="/p/142/">
+<span class="n">142 · في-راي</span>
+<span class="t">تصحيح الصورة داخل V-Ray Frame Buffer</span>
+<span class="d">بوست برودكشن خفيف داخل VFB بطبقات (تعرض، توازن أبيض، منحنيات، LUT، تأثيرات عدسة) بدل فوتوشوب للصور السريعة —…</span></a></li></ul>
+<p class="crumb"><a href="/p/137/">السابق: إضاءة داخلية واقعية في V-Ray</a> · <a href="/p/139/">التالي: وصفة مادة واقعية متقدمة في V-Ray</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

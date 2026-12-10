@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>قراءة الكروكي وصك الأرض واستخراج البيانات — برومت معماري | اكسترود</title>
+<meta name="description" content="ترفع صورة الكروكي أو المخطط التنظيمي، ويستخرج: الأبعاد، المساحة، أطوال الحدود، عرض الشوارع، رقم القطعة، الاشتراطات المكتوبة — في جدول. — Claude، ChatGPT…">
+<link rel="canonical" href="https://extrudearch.com/p/038/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/038/">
+<meta property="og:title" content="قراءة الكروكي وصك الأرض واستخراج البيانات — برومت معماري | اكسترود">
+<meta property="og:description" content="ترفع صورة الكروكي أو المخطط التنظيمي، ويستخرج: الأبعاد، المساحة، أطوال الحدود، عرض الشوارع، رقم القطعة، الاشتراطات المكتوبة — في جدول. — Claude، ChatGPT…">
+<meta property="og:image" content="https://extrudearch.com/img/c/038.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/04/">تحليل الموقع</a> <span>/</span> <span>برومت 038</span></nav>
+<h1>قراءة الكروكي وصك الأرض واستخراج البيانات</h1>
+<p class="lede">ترفع صورة الكروكي أو المخطط التنظيمي، ويستخرج: الأبعاد، المساحة، أطوال الحدود، عرض الشوارع، رقم القطعة، الاشتراطات المكتوبة — في جدول.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، ChatGPT</b></li>
+<li>المستوى <b>مبتدئ</b></li>
+<li>الوقت الموفّر <b>‎30‎–‎60‎ دقيقة</b></li>
+<li>القسم <b>تحليل الموقع</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>بيانات الأرض مكتوبة بخط صغير على الكروكي، ونسخها يدويًا لكل مشروع يجيب أخطاء في أهم أرقام المشروع.</p>
+<h2>المدخلات المطلوبة</h2><p>صورة أو PDF الكروكي أو المخطط التنظيمي.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Attached is the official plot plan (kroki / site plan) for my project.
+
+Extract into a table:
+- Plot number, plan number, district, city
+- Area (as written) and units
+- Each boundary: direction, length, and what it borders (street + width / neighbour plot number)
+- Corner coordinates if shown
+- Street names and widths
+- Land use / zoning code
+- Any written regulations: setbacks, coverage, floors, height, parking, chamfers (شطفة)
+- Issue date and reference numbers
+
+Then:
+1. Recalculate the area from the boundary lengths (assume shape from the drawing, show the method) and compare to the written area — flag differences &gt; 1%.
+2. List anything unclear or unreadable as [UNREADABLE].
+3. Draw the plot as SVG with dimensions, street widths, north arrow.
+Do not guess numbers you cannot read.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ارفق صورة واضحة أو PDF أصلي.</li><li>راجع كل رقم مقابل الكروكي بعينك.</li><li>انتبه لأي فرق بين المساحة المكتوبة والمحسوبة.</li><li>استخدم الـ SVG كأساس رسم الموقع.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>جدول بيانات الأرض الرسمية، تحقق من المساحة، ورسم SVG للقطعة بالأبعاد.</p>
+<div class="note"><b>انتبه</b><br>المستند الرسمي هو المرجع. هذا البرومت يسرّع النقل، لكنه ما يغني عن المراجعة الدقيقة.</div>
+<h2>نصيحة محترف</h2><p>الشطفات عند زوايا الشوارع تُنسى كثير وتنقص من المساحة. اطلب منه يحسبها ويطرحها صراحة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/01/">من تحليل الموقع إلى تطوير الفكرة المعمارية</a></li></ul>
+<a class="open" href="/#p-038">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في تحليل الموقع</h2><ul class="grid"><li><a href="/p/032/">
+<span class="n">032 · تحليل الموقع</span>
+<span class="t">تحليل الموقع والمحيط</span>
+<span class="d">طرق، خدمات، إطلالات، ضوضاء، فرص وقيود.</span></a></li><li><a href="/p/033/">
+<span class="n">033 · تحليل الموقع</span>
+<span class="t">دراسة الشمس والظلال</span>
+<span class="d">مسار الشمس وساعات التعرّض والظلال على الواجهات.</span></a></li><li><a href="/p/034/">
+<span class="n">034 · تحليل الموقع</span>
+<span class="t">تقرير مناخ الموقع من ملف EPW</span>
+<span class="d">من ملف الطقس (EPW) للمدينة، يكتب سكربت يطلّع الرسوم المناخية الأساسية ويحوّلها لتوصيات تصميم واضحة.</span></a></li><li><a href="/p/035/">
+<span class="n">035 · تحليل الموقع</span>
+<span class="t">تحليل المشي والخدمات حول الموقع</span>
+<span class="d">خريطة بمسافات المشي 5 و10 و15 دقيقة، والخدمات القريبة (مدارس، مساجد، بقالات، حدائق، عيادات، مواقف نقل)، مع…</span></a></li><li><a href="/p/036/">
+<span class="n">036 · تحليل الموقع</span>
+<span class="t">خريطة Figure-Ground ونسيج المحيط</span>
+<span class="d">يولّد خريطة الشكل والأرضية للمنطقة حول موقعك من بيانات المباني المفتوحة، مع قراءة للنسيج العمراني: الكثافة،…</span></a></li><li><a href="/p/037/">
+<span class="n">037 · تحليل الموقع</span>
+<span class="t">تحليل الإطلالات والضوضاء والخصوصية لكل حد</span>
+<span class="d">يحلل كل حد من حدود الموقع: وش يشوف، وش يسمع، مين يشوفه، ويطلّع مصفوفة قرارات لكل واجهة.</span></a></li></ul>
+<p class="crumb"><a href="/p/037/">السابق: تحليل الإطلالات والضوضاء والخصوصية لكل حد</a> · <a href="/p/039/">التالي: الطبوغرافيا والتصريف من خطوط الكنتور</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

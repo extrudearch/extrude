@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>عائلة ريفيت بارامترية من وصف — برومت معماري | اكسترود</title>
+<meta name="description" content="تصف العنصر (وحدة مطبخ، شباك، لوحة واجهة، أثاث)، وكلود يكتب خطة العائلة: المستويات المرجعية، الباراميترات، المعادلات، الأنواع، والأنماط — خطوة بخطوة. —…">
+<link rel="canonical" href="https://extrudearch.com/p/079/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/079/">
+<meta property="og:title" content="عائلة ريفيت بارامترية من وصف — برومت معماري | اكسترود">
+<meta property="og:description" content="تصف العنصر (وحدة مطبخ، شباك، لوحة واجهة، أثاث)، وكلود يكتب خطة العائلة: المستويات المرجعية، الباراميترات، المعادلات، الأنواع، والأنماط — خطوة بخطوة. —…">
+<meta property="og:image" content="https://extrudearch.com/img/s/07.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/07/">الريفيت و BIM</a> <span>/</span> <span>برومت 079</span></nav>
+<h1>عائلة ريفيت بارامترية من وصف</h1>
+<p class="lede">تصف العنصر (وحدة مطبخ، شباك، لوحة واجهة، أثاث)، وكلود يكتب خطة العائلة: المستويات المرجعية، الباراميترات، المعادلات، الأنواع، والأنماط — خطوة بخطوة.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Revit Family Editor</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>‎3‎–‎5‎ ساعات لكل عائلة</b></li>
+<li>القسم <b>الريفيت و BIM</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>بناء عائلة بارامترية صحيحة يحتاج خبرة، والعائلات اللي تُبنى بسرعة تنكسر عند تغيير الأبعاد.</p>
+<h2>المدخلات المطلوبة</h2><p>وصف العنصر، أبعاده المتغيرة، أنواعه، ومستوى التفصيل المطلوب.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Plan a parametric Revit family for: [ELEMENT, e.g. kitchen base cabinet with 1–4 doors and optional drawer stack].
+Variable dimensions: [LIST]. Types needed: [LIST WITH VALUES]. Category: [CATEGORY]. LOD: [e.g. 300]. Must schedule: [FIELDS].
+
+Give me:
+1. Family template to start from and why.
+2. Reference planes: names, positions, which are &quot;Strong reference&quot;, origin definition.
+3. Parameters table: Name | Type (instance/type) | Discipline/type | Group | Formula | Default.
+4. Formulas for derived values (e.g. door count from width, panel width = (Width − 2*Frame − (n−1)*Gap)/n) with if() guards for invalid values.
+5. Geometry build order (extrusions/sweeps, locked to which planes), nested families if needed (shared or not), and arrays with count parameter (array ≥ 2 workaround).
+6. Visibility settings by detail level and view (plan symbolic lines vs 3D).
+7. Materials parameters and subcategories for graphic control.
+8. A flex test checklist: which values to try to make sure it does not break.
+9. Common mistakes to avoid for this family type.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اختر التمبلت المقترح.</li><li>ابنِ المستويات المرجعية والباراميترات قبل أي هندسة.</li><li>اتبع ترتيب البناء واقفل كل شي على المستويات.</li><li>نفّذ اختبار المرونة قبل ما تستخدمها في مشروع.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>خطة عائلة كاملة: مستويات، جدول باراميترات بمعادلات، ترتيب بناء، رؤية، واختبار مرونة.</p>
+
+<h2>نصيحة محترف</h2><p>«ابنِ المستويات والباراميترات واختبرها قبل ما ترسم أي هندسة» — هذي القاعدة اللي تفرق العائلة المتينة عن اللي تنكسر.</p>
+
+
+
+<a class="open" href="/#p-079">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الريفيت و BIM</h2><ul class="grid"><li><a href="/p/064/">
+<span class="n">064 · الريفيت و BIM</span>
+<span class="t">اسأل موديل الريفيت</span>
+<span class="d">تسأل عن الموديل المفتوح بكلام عادي: الغرف، المساحات، البارامترات الناقصة.</span></a></li><li><a href="/p/065/">
+<span class="n">065 · الريفيت و BIM</span>
+<span class="t">إعادة تسمية جماعية للفيوز والشيتات</span>
+<span class="d">مئات الفيوز بتسمية موحّدة في دقيقة.</span></a></li><li><a href="/p/066/">
+<span class="n">066 · الريفيت و BIM</span>
+<span class="t">إنشاء الشيتات ووضع الفيوز</span>
+<span class="d">شيتات كاملة بالختم والفيوز والفهرس.</span></a></li><li><a href="/p/067/">
+<span class="n">067 · الريفيت و BIM</span>
+<span class="t">تدقيق جودة الموديل</span>
+<span class="d">تقرير بمشاكل الموديل: تحذيرات، غرف غير موضوعة، ملفات CAD مستوردة.</span></a></li><li><a href="/p/068/">
+<span class="n">068 · الريفيت و BIM</span>
+<span class="t">تصدير الجداول لإكسل</span>
+<span class="d">جداول الأبواب والشبابيك والغرف لإكسل منظّم.</span></a></li><li><a href="/p/069/">
+<span class="n">069 · الريفيت و BIM</span>
+<span class="t">كتابة سكربت pyRevit أو Dynamo</span>
+<span class="d">توصف المهمة بكلامك و Claude يكتب السكربت كامل.</span></a></li></ul>
+<p class="crumb"><a href="/p/078/">السابق: فحص الأبواب: العرض الصافي، الحريق، وطقم الإكسسوارات</a> · <a href="/p/080/">التالي: MAXScript لتوزيع الشجر والناس على المسارات</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>خريطة متحركة: من المدينة إلى الموقع — برومت معماري | اكسترود</title>
+<meta name="description" content="فيديو افتتاحي يبدأ من خريطة المدينة ويقرّب للموقع مع تسميات المعالم والطرق — يعطي سياق قبل عرض المشروع. — Claude، Google Earth Studio / Python (folium) /…">
+<link rel="canonical" href="https://extrudearch.com/p/307/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/307/">
+<meta property="og:title" content="خريطة متحركة: من المدينة إلى الموقع — برومت معماري | اكسترود">
+<meta property="og:description" content="فيديو افتتاحي يبدأ من خريطة المدينة ويقرّب للموقع مع تسميات المعالم والطرق — يعطي سياق قبل عرض المشروع. — Claude، Google Earth Studio / Python (folium) /…">
+<meta property="og:image" content="https://extrudearch.com/img/c/307.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/29/">توليد الفيديو بالذكاء الاصطناعي</a> <span>/</span> <span>برومت 307</span></nav>
+<h1>خريطة متحركة: من المدينة إلى الموقع</h1>
+<p class="lede">فيديو افتتاحي يبدأ من خريطة المدينة ويقرّب للموقع مع تسميات المعالم والطرق — يعطي سياق قبل عرض المشروع.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Google Earth Studio / Python (folium) / Blender، ffmpeg</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>‎2‎–‎4‎ ساعات</b></li>
+<li>القسم <b>توليد الفيديو بالذكاء الاصطناعي</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>عروض المشاريع تبدأ مباشرة بالمبنى، والجمهور ما يعرف وين يقع ولا علاقته بالمدينة.</p>
+<h2>المدخلات المطلوبة</h2><p>إحداثيات الموقع، المعالم المهمة القريبة، والمدة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Create a 6–10 s opening &quot;zoom from city to site&quot; for [PROJECT] at [LAT, LON] in [CITY]. Landmarks to show: [LIST with coordinates or names]. Style: [satellite realistic / clean vector map in brand colours].
+
+Option A (realistic): step-by-step for Google Earth Studio: keyframes (altitude, tilt, heading) from city scale to site scale, easing, landmark labels as 3D points, render settings, attribution requirements.
+Option B (vector, branded): a Python script that renders frames of a stylised map (OpenStreetMap data via osmnx: roads, water, green, building footprints near the site) with increasing zoom, brand colours [HEX], animated site outline pulse and landmark labels in [Arabic/English], then assembles with ffmpeg at [30 fps].
+Both: a final frame that matches the first frame of my project video for a smooth cut.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>حدد الإحداثيات والمعالم.</li><li>اختر الأسلوب الواقعي أو الهوية الخاصة.</li><li>ولّد الإطارات وركّبها.</li><li>طابق آخر إطار مع أول لقطة في فيديو المشروع.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>طريقتان لفيديو التقريب من المدينة للموقع (واقعي وبهوية)، مع خطوات وسكربت وتطابق مع فيديو المشروع.</p>
+<div class="note"><b>انتبه</b><br>الصور الفضائية من الخدمات التجارية تتطلب الإسناد وشروط الاستخدام؛ راجعها قبل النشر.</div>
+<h2>نصيحة محترف</h2><p>ضع ‎2‎–‎3‎ معالم معروفة فقط في الطريق. المشاهد يحدد مكان مشروعك من المعلم الشهير أسرع من اسم الحي.</p>
+
+
+
+<a class="open" href="/#p-307">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في توليد الفيديو بالذكاء الاصطناعي</h2><ul class="grid"><li><a href="/p/299/">
+<span class="n">299 · توليد الفيديو بالذكاء الاصطناعي</span>
+<span class="t">معادلة برومت الفيديو المعماري</span>
+<span class="d">قالب برومت لفيديو معماري من صورة: حركة الكاميرا بمصطلحات دقيقة، المدة، السرعة، العناصر المتحركة، والقيود…</span></a></li><li><a href="/p/300/">
+<span class="n">300 · توليد الفيديو بالذكاء الاصطناعي</span>
+<span class="t">من الدايقرام إلى فيديو تشكّل الكتلة</span>
+<span class="d">يحوّل دايقرامات الفكرة (إطلالة، شمس، مدخل، إزاحات) لفيديو أنيميشن يبني الكتلة خطوة بخطوة. ريلز جاهز للنشر.</span></a></li><li><a href="/p/301/">
+<span class="n">301 · توليد الفيديو بالذكاء الاصطناعي</span>
+<span class="t">جولة متصلة من عدة لقطات</span>
+<span class="d">ربط ‎3‎–‎5‎ رندرات (الشارع، المدخل، البهو، الفناء) في جولة فيديو متصلة كأنك تمشي — بإطارات مفتاحية وانتقالات…</span></a></li><li><a href="/p/302/">
+<span class="n">302 · توليد الفيديو بالذكاء الاصطناعي</span>
+<span class="t">تايم لابس البناء من الأساس للمبنى</span>
+<span class="d">فيديو تايم لابس يوضح مراحل البناء (حفر، أساسات، هيكل، واجهة، تشطيب، تنسيق) — إما بالتوليد أو بإطارات مولدة…</span></a></li><li><a href="/p/303/">
+<span class="n">303 · توليد الفيديو بالذكاء الاصطناعي</span>
+<span class="t">تحول النهار إلى الليل كفيديو</span>
+<span class="d">فيديو انتقال سلس من النهار للغروب للإضاءة الليلية لنفس اللقطة — يبرز هوية المبنى الليلية وتصميم الإضاءة.</span></a></li><li><a href="/p/304/">
+<span class="n">304 · توليد الفيديو بالذكاء الاصطناعي</span>
+<span class="t">ريلز من فيديو طويل مع كابشن تلقائي</span>
+<span class="d">تحويل فيديو طويل (جولة، محاضرة، شرح مشروع) إلى ريلز قصيرة ‎20‎–‎45‎ ثانية: اختيار المقاطع، الخطاف، الترجمة…</span></a></li></ul>
+<p class="crumb"><a href="/p/306/">السابق: ريلز قبل وبعد بالكود</a> · <a href="/p/308/">التالي: مخطط واحد ← خمس نسخ مفصولة بالطبقات والأبعاد وجداول الكميات</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>دايقرام توزيع البرنامج ثلاثي الأبعاد (Program Stacking) — برومت معماري | اكسترود</title>
+<meta name="description" content="يحوّل البرنامج المساحي لكتل ملونة مكدسة بالأدوار بالمساحات الحقيقية — دايقرام أكسونومتري يوضح أين يقع كل استخدام. — Claude، Rhino Python / Blender Python…">
+<link rel="canonical" href="https://extrudearch.com/p/245/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/245/">
+<meta property="og:title" content="دايقرام توزيع البرنامج ثلاثي الأبعاد (Program Stacking) — برومت معماري | اكسترود">
+<meta property="og:description" content="يحوّل البرنامج المساحي لكتل ملونة مكدسة بالأدوار بالمساحات الحقيقية — دايقرام أكسونومتري يوضح أين يقع كل استخدام. — Claude، Rhino Python / Blender Python…">
+<meta property="og:image" content="https://extrudearch.com/img/fm/p182a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/24/">الدايقرامات المعمارية</a> <span>/</span> <span>برومت 245</span></nav>
+<h1>دايقرام توزيع البرنامج ثلاثي الأبعاد (Program Stacking)</h1>
+<p class="lede">يحوّل البرنامج المساحي لكتل ملونة مكدسة بالأدوار بالمساحات الحقيقية — دايقرام أكسونومتري يوضح أين يقع كل استخدام.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Rhino Python / Blender Python / SVG، SVG، Illustrator</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>‎3‎–‎4‎ ساعات</b></li>
+<li>القسم <b>الدايقرامات المعمارية</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>توزيع الاستخدامات على الأدوار يُشرح بجداول، واللجنة أو العميل ما يتصور علاقة الاستخدامات ببعضها رأسيًا.</p>
+<h2>المدخلات المطلوبة</h2><p>البرنامج المساحي بالأدوار، أبعاد الدور، وألوان التصنيفات.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Create a program stacking diagram for [PROJECT]: floor plate approx. [W × L m], floor-to-floor [m], floors [LIST]. Program by floor: [TABLE: floor | use | area m²].
+
+1. Write a [Rhino Python / Blender Python] script that builds, per floor, coloured blocks whose footprint areas are proportional to each use's area (arranged as strips or rectangles within the floor plate), with gaps between floors [m] for an exploded effect.
+2. Colours by use category [HEX MAP], light outline edges, labels with use + area on a leader to the side.
+3. Camera: axonometric (iso) view, and export settings for a white-background image.
+4. Also produce a flat SVG version: stacked bar per floor (proportional widths) as an alternative diagram.
+5. A legend and a total-area check against the program.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>جهّز جدول البرنامج حسب الدور.</li><li>شغّل السكربت في برنامجك.</li><li>صدّر المنظر الأكسونومتري.</li><li>استخدم نسخة SVG للتقارير.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>دايقرام تكديس برنامج ثلاثي بأحجام حقيقية وألوان وتسميات، ونسخة SVG مسطحة، وتحقق من المجموع.</p>
+<div class="note"><b>انتبه</b><br>يشرح المشروع بنظرة وحدة. الأشكال مبسّطة ومو بالمقاس الدقيق.</div>
+<h2>نصيحة محترف</h2><p>الفصل الرأسي بين الأدوار (Exploded) يخلي الاستخدامات الداخلية واضحة. ‎2‎–‎3‎ متر فصل كافي.</p>
+<h2>مثال معبّى بقيم حقيقية</h2><div class="pbox"><pre>Draw an exploded axonometric zoning diagram (30°) of a two-storey villa: ground floor (public = sand, service = grey), first floor (private = blue), roof (terrace = green), floors separated vertically by 40 mm with dashed alignment lines, labels with leader lines, and a small legend. Output as layered SVG.</pre></div>
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/05/">من نموذج Revit إلى Portfolio</a></li><li><a href="/f/08/">من نموذج ثلاثي الأبعاد إلى Architectural Diagrams</a></li></ul>
+<a class="open" href="/#p-245">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الدايقرامات المعمارية</h2><ul class="grid"><li><a href="/p/243/">
+<span class="n">243 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام أكسونومتري مفكّك</span>
+<span class="d">يحوّل الموديل أو الدايقرام لرسمة أكسو مفكّكة بأسلوب الكتب والمجلات المعمارية.</span></a></li><li><a href="/p/244/">
+<span class="n">244 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام الحركة والمسارات على المخطط</span>
+<span class="d">مسارات الحركة (ضيوف، عائلة، خدمة) فوق المخطط بأسهم وألوان وسماكات، بدل الرسم اليدوي.</span></a></li><li><a href="/p/246/">
+<span class="n">246 · الدايقرامات المعمارية</span>
+<span class="t">قطاع مناخي بزوايا الشمس الحقيقية</span>
+<span class="d">قطاع للمبنى عليه زوايا الشمس صيف وشتا محسوبة لخط عرض الموقع، والظل من البروز، وحركة الهوا.</span></a></li><li><a href="/p/247/">
+<span class="n">247 · الدايقرامات المعمارية</span>
+<span class="t">مجموعة دايقرامات تلقائية من المسقط</span>
+<span class="d">من مسقط معماري، يولّد مجموعة دايقرامات موحدة: البرنامج بالألوان، العام/الخاص، المصمت/المفتوح، الحركة…</span></a></li><li><a href="/p/248/">
+<span class="n">248 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام الأنظمة المفكك: إنشاء، واجهة، خدمات</span>
+<span class="d">دايقرام أكسونومتري مفكك يوضح طبقات المبنى: الإنشاء، الأرضيات، الواجهة، السقف، الخدمات — كل طبقة بلون وتسمية.</span></a></li><li><a href="/p/249/">
+<span class="n">249 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام استراتيجيات الاستدامة على القطاع</span>
+<span class="d">قطاع أو أكسونومتري يشرح الاستراتيجيات الخضراء: التظليل، التهوية الطبيعية، الضوء، جمع المياه، الطاقة الشمسية…</span></a></li></ul>
+<p class="crumb"><a href="/p/244/">السابق: دايقرام الحركة والمسارات على المخطط</a> · <a href="/p/246/">التالي: قطاع مناخي بزوايا الشمس الحقيقية</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

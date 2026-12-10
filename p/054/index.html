@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>كتابة أوامر AutoLISP — برومت معماري | اكسترود</title>
+<meta name="description" content="أمر خاص فيك داخل أوتوكاد بوصف بسيط. — Claude، AutoCAD · متوسط · الأوتوكاد">
+<link rel="canonical" href="https://extrudearch.com/p/054/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/054/">
+<meta property="og:title" content="كتابة أوامر AutoLISP — برومت معماري | اكسترود">
+<meta property="og:description" content="أمر خاص فيك داخل أوتوكاد بوصف بسيط. — Claude، AutoCAD · متوسط · الأوتوكاد">
+<meta property="og:image" content="https://extrudearch.com/img/fm/m52a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/06/">الأوتوكاد</a> <span>/</span> <span>برومت 054</span></nav>
+<h1>كتابة أوامر AutoLISP</h1>
+<p class="lede">أمر خاص فيك داخل أوتوكاد بوصف بسيط.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، AutoCAD</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>ساعة إلى ساعتين يوميًا</b></li>
+<li>القسم <b>الأوتوكاد</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>لما تكتشف إنك تسوي نفس الخطوات اليدوية أكثر من عشر مرات في اليوم.</p>
+<h2>المدخلات المطلوبة</h2><p>شغل يدوي متكرر.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Write an AutoLISP command 'AREATAG' that asks me to pick closed polylines, calculates each area in m2, and places a text label at the centroid with a room name I type plus the area, on layer A-ANNO-AREA, text height 250 mm.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اوصف الأمر اللي تبيه بالتفصيل: المدخلات، المخرجات، الطبقة، ارتفاع النص.</li><li>احفظ الكود في ملف ‎.lsp‎.</li><li>حمّله بأمر APPLOAD وجرّبه في ملف تجريبي.</li><li>أضفه للتحميل التلقائي بعد ما تتأكد.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>أمر جاهز تحمّله بـ APPLOAD.</p>
+<div class="note"><b>انتبه</b><br>Claude قوي في LISP. جرّبه في ملف تجريبي أول.</div>
+<h2>نصيحة محترف</h2><p>اطلب منه يضيف معالجة للأخطاء (error handler) يرجّع إعدادات النظام إذا طلع المستخدم من الأمر بـ Esc. بدونها الأمر يترك أوتوكاد بإعدادات غريبة.</p>
+
+
+
+<a class="open" href="/#p-054">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الأوتوكاد</h2><ul class="grid"><li><a href="/p/052/">
+<span class="n">052 · الأوتوكاد</span>
+<span class="t">ملف كاد بلير واحد ← طبقات منظّمة</span>
+<span class="d">ملف كل شي فيه على Layer 0 يتوزّع على طبقات بأسماء وألوان معيارية.</span></a></li><li><a href="/p/053/">
+<span class="n">053 · الأوتوكاد</span>
+<span class="t">فرض معيار الطبقات</span>
+<span class="d">يفحص كل ملفات المشروع مقابل جدول معاييرك ويصلّحها.</span></a></li><li><a href="/p/055/">
+<span class="n">055 · الأوتوكاد</span>
+<span class="t">طباعة جماعية PDF</span>
+<span class="d">كل اللياوتات في كل الملفات PDF بأسماء مرتّبة.</span></a></li><li><a href="/p/056/">
+<span class="n">056 · الأوتوكاد</span>
+<span class="t">تحديث الختم وسجل الرسومات</span>
+<span class="d">تحديث الإصدار والتاريخ في كل الملفات + سجل Excel.</span></a></li><li><a href="/p/057/">
+<span class="n">057 · الأوتوكاد</span>
+<span class="t">أوتوكاد → ريفيت: تنظيف DWG قبل الربط</span>
+<span class="d">قبل ما تربط ملف كاد في Revit: تنظيف الطبقات والبلوكات والإحداثيات عشان الموديل ما يثقل ولا ينزاح.</span></a></li><li><a href="/p/058/">
+<span class="n">058 · الأوتوكاد</span>
+<span class="t">تدقيق الأبعاد والنصوص في الرسمة</span>
+<span class="d">سكربت يفحص الرسمة كاملة: أبعاد قيمتها معدّلة يدويًا، أنماط نصوص غير معيارية، ارتفاعات خاطئة، نصوص على طبقة…</span></a></li></ul>
+<p class="crumb"><a href="/p/053/">السابق: فرض معيار الطبقات</a> · <a href="/p/055/">التالي: طباعة جماعية PDF</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

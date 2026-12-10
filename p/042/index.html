@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تقسيم أرض كبيرة إلى قطع سكنية بالكود — برومت معماري | اكسترود</title>
+<meta name="description" content="من حدود الأرض وعرض الشوارع ومقاسات القطع، يولّد مخطط تقسيم مبدئي بشبكة شوارع، قطع مرقمة، ونسب الخدمات — مع ملف DXF. — Claude، Python (shapely / ezdxf)،…">
+<link rel="canonical" href="https://extrudearch.com/p/042/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/042/">
+<meta property="og:title" content="تقسيم أرض كبيرة إلى قطع سكنية بالكود — برومت معماري | اكسترود">
+<meta property="og:description" content="من حدود الأرض وعرض الشوارع ومقاسات القطع، يولّد مخطط تقسيم مبدئي بشبكة شوارع، قطع مرقمة، ونسب الخدمات — مع ملف DXF. — Claude، Python (shapely / ezdxf)،…">
+<meta property="og:image" content="https://extrudearch.com/img/c/042.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/05/">التصميم العمراني</a> <span>/</span> <span>برومت 042</span></nav>
+<h1>تقسيم أرض كبيرة إلى قطع سكنية بالكود</h1>
+<p class="lede">من حدود الأرض وعرض الشوارع ومقاسات القطع، يولّد مخطط تقسيم مبدئي بشبكة شوارع، قطع مرقمة، ونسب الخدمات — مع ملف DXF.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Python (shapely / ezdxf)، AutoCAD</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>‎2‎–‎3‎ أيام</b></li>
+<li>القسم <b>التصميم العمراني</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>تجربة بدائل التقسيم يدويًا في الكاد تأخذ أيام، وكل تغيير في عرض شارع يعني إعادة رسم كل القطع.</p>
+<h2>المدخلات المطلوبة</h2><p>إحداثيات أو أبعاد الأرض، مقاسات القطع المطلوبة، عروض الشوارع، ونسبة الخدمات والمرافق.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Site boundary: [COORDINATES or W × L m], area [ha]. Access from [SIDE/ROAD].
+Targets: typical plot [W × D m] (allow ±10%), corner plots larger by [%], streets: primary [m], local [m], pedestrian paths [m]. Public/green/services share: at least [%] of gross area.
+
+Write a Python script (shapely + ezdxf) that:
+1. Generates a street grid inside the boundary with a primary spine and local streets, aligned to [ORIENTATION RULE, e.g. long side of plots facing north-south].
+2. Subdivides blocks into plots, numbers them (block-plot, e.g. B03-14), and marks corner plots.
+3. Reserves areas for mosque, park, school/services at walkable locations (state the rule you used).
+4. Produces a land-use budget table: Use | Area (m²) | % of gross | Count.
+5. Exports DXF with layers: U-BOUND, U-ROAD, U-PLOT, U-PLOT-NUM, U-GREEN, U-SERVICE, plus an SVG preview.
+6. Lets me change street widths and plot sizes from variables at the top, and re-run to compare 2 layouts.
+Report plots that are irregular or below minimum area.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>جهّز حدود الأرض بإحداثيات دقيقة.</li><li>حدد مقاسات القطع وعروض الشوارع حسب الاشتراطات.</li><li>شغّل السكربت وقارن بديلين بتغيير المتغيرات.</li><li>افتح الـ DXF في أوتوكاد وطوّر الأفضل يدويًا.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>مخطط تقسيم مبدئي بشوارع وقطع مرقمة، جدول استخدامات أراضي، وملف DXF بطبقات.</p>
+<div class="note"><b>انتبه</b><br>مخططات التقسيم الرسمية تحكمها اشتراطات وزارة الشؤون البلدية والأمانة. هذا للدراسة المبدئية فقط.</div>
+<h2>نصيحة محترف</h2><p>اطلب نسبة «القطع النظامية» من الإجمالي كمؤشر. البديل اللي فيه قطع منتظمة أكثر يبيع أسرع حتى لو عدد قطعه أقل.</p>
+
+
+
+<a class="open" href="/#p-042">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في التصميم العمراني</h2><ul class="grid"><li><a href="/p/043/">
+<span class="n">043 · التصميم العمراني</span>
+<span class="t">تصميم مقطع الشارع بكل عناصره</span>
+<span class="d">يقترح مقطع شارع متكامل: حارات، مواقف، أرصفة، تشجير، تظليل، إنارة، وخدمات تحت الأرض — مع رسم SVG بالأبعاد.</span></a></li><li><a href="/p/044/">
+<span class="n">044 · التصميم العمراني</span>
+<span class="t">ميزانية استخدامات الأراضي والخدمات لمخطط حي</span>
+<span class="d">من مساحة الحي وعدد السكان المستهدف، يحسب توزيع الاستخدامات والخدمات المطلوبة (مدارس، مساجد، حدائق، صحة)…</span></a></li><li><a href="/p/045/">
+<span class="n">045 · التصميم العمراني</span>
+<span class="t">أنماط المربع السكني ومقارنة الكثافة</span>
+<span class="d">يقارن 4 أنماط لنفس المربع (محيطي، أبراج، فناء، صفوف) بنفس معامل البناء: الظل، الخصوصية، الفراغ المفتوح،…</span></a></li><li><a href="/p/046/">
+<span class="n">046 · التصميم العمراني</span>
+<span class="t">تصميم ساحة عامة مظللة ومريحة مناخيًا</span>
+<span class="d">بريف وتصميم مبدئي لساحة عامة: مناطق النشاط، التظليل، الجلسات، المياه، التشجير، والإنارة — مع خطة مناطق…</span></a></li><li><a href="/p/047/">
+<span class="n">047 · التصميم العمراني</span>
+<span class="t">خطة الحركة والنقل في الحي</span>
+<span class="d">هرمية الشوارع، مسارات المشاة والدراجات، محطات النقل، استراتيجية المواقف، وتهدئة السرعة — في خطة متكاملة مع…</span></a></li><li><a href="/p/048/">
+<span class="n">048 · التصميم العمراني</span>
+<span class="t">دليل التصميم العمراني لحي أو شارع</span>
+<span class="d">يكتب وثيقة إرشادات تصميم: الارتفاعات، الارتدادات، واجهات الشارع، المواد، الألوان، اللوحات الإعلانية،…</span></a></li></ul>
+<p class="crumb"><a href="/p/041/">السابق: SWOT للموقع وتحويله لقرارات تصميم</a> · <a href="/p/043/">التالي: تصميم مقطع الشارع بكل عناصره</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

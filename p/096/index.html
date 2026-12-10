@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>الأمثلة متعددة الأهداف في قراسهوبر — برومت معماري | اكسترود</title>
+<meta name="description" content="يساعدك تعرّف مشكلة أمثلة صحيحة (أهداف، متغيرات، قيود)، ويبني التعريف لـ Galapagos أو Wallacei، ويشرح كيف تقرأ النتائج. — Claude، Grasshopper، Galapagos /…">
+<link rel="canonical" href="https://extrudearch.com/p/096/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/096/">
+<meta property="og:title" content="الأمثلة متعددة الأهداف في قراسهوبر — برومت معماري | اكسترود">
+<meta property="og:description" content="يساعدك تعرّف مشكلة أمثلة صحيحة (أهداف، متغيرات، قيود)، ويبني التعريف لـ Galapagos أو Wallacei، ويشرح كيف تقرأ النتائج. — Claude، Grasshopper، Galapagos /…">
+<meta property="og:image" content="https://extrudearch.com/img/c/096.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/09/">راينو وقراسهوبر</a> <span>/</span> <span>برومت 096</span></nav>
+<h1>الأمثلة متعددة الأهداف في قراسهوبر</h1>
+<p class="lede">يساعدك تعرّف مشكلة أمثلة صحيحة (أهداف، متغيرات، قيود)، ويبني التعريف لـ Galapagos أو Wallacei، ويشرح كيف تقرأ النتائج.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Grasshopper، Galapagos / Wallacei، Ladybug</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>يومين</b></li>
+<li>القسم <b>راينو وقراسهوبر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الأمثلة تُستخدم بشكل خاطئ: هدف واحد، متغيرات كثيرة، ونتائج ما يفهمها أحد — فتصير عرض جذاب بدون قرار.</p>
+<h2>المدخلات المطلوبة</h2><p>المشكلة التصميمية، المتغيرات القابلة للتغيير، والأهداف المطلوبة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">I want to optimise [DESIGN PROBLEM, e.g. a residential tower massing on a fixed site] in Grasshopper.
+Variables I can change: [LIST WITH RANGES]. Goals: [e.g. maximise GFA, maximise sea views, minimise summer solar radiation on facades]. Constraints: [e.g. height ≤ 90 m, setbacks].
+
+1. Reformulate the problem: decision variables (with ranges and steps), objective functions (how each is computed in GH), constraints (penalty or filtering). Warn if the problem is badly posed (too many variables, conflicting units).
+2. Recommend Galapagos (single objective, weighted) vs Wallacei (multi-objective, Pareto) and why.
+3. Describe the GH definition component by component: inputs (sliders/gene pools), geometry, analysis (Ladybug radiation, view rays, area), normalisation, outputs to the solver.
+4. Solver settings: population, generations, mutation, run time estimate.
+5. How to read results: Pareto front, clustering similar solutions, picking 3 representative options.
+6. A results template table and how to present the trade-off to a client in one diagram.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اكتب المشكلة والأهداف بوضوح.</li><li>قلل المتغيرات للأهم (‎4‎–‎8‎) حسب نصيحته.</li><li>ابنِ التعريف حسب الوصف خطوة بخطوة.</li><li>اعرض 3 حلول ممثلة بدل «الحل الأمثل».</li></ol>
+<h2>النتيجة المتوقعة</h2><p>صياغة مشكلة أمثلة صحيحة، اختيار المحرك، وصف التعريف، إعدادات الحل، وطريقة قراءة وعرض النتائج.</p>
+
+<h2>نصيحة محترف</h2><p>لا تعرض «أفضل حل» للعميل. اعرض 3 حلول على منحنى المفاضلة واتركه يختار الأولوية — هذا اللي يقنع.</p>
+
+
+
+<a class="open" href="/#p-096">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في راينو وقراسهوبر</h2><ul class="grid"><li><a href="/p/089/">
+<span class="n">089 · راينو وقراسهوبر</span>
+<span class="t">برج ملتوي بارامتري في Rhino</span>
+<span class="d">برج بالتواء وزعانف وتقسيم واجهة، من بارامترات تتغيّر بسطر.</span></a></li><li><a href="/p/090/">
+<span class="n">090 · راينو وقراسهوبر</span>
+<span class="t">تعريف Grasshopper</span>
+<span class="d">توصف المنطق البارامتري و Claude يبنيه داخل Grasshopper.</span></a></li><li><a href="/p/091/">
+<span class="n">091 · راينو وقراسهوبر</span>
+<span class="t">كواسر شمس بارامترية</span>
+<span class="d">عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع.</span></a></li><li><a href="/p/092/">
+<span class="n">092 · راينو وقراسهوبر</span>
+<span class="t">مشربية ونقوش هندسية إسلامية</span>
+<span class="d">نقوش 8 و 12 رأس كخطوط مغلقة جاهزة للقص بالليزر أو CNC.</span></a></li><li><a href="/p/093/">
+<span class="n">093 · راينو وقراسهوبر</span>
+<span class="t">راينو ↔ ريفيت (Rhino.Inside.Revit)</span>
+<span class="d">Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت.</span></a></li><li><a href="/p/094/">
+<span class="n">094 · راينو وقراسهوبر</span>
+<span class="t">تقسيم سطح حر إلى ألواح قابلة للتصنيع</span>
+<span class="d">يقسّم سطح واجهة أو سقف حر إلى ألواح، يفحص استواءها، يجمّع المتشابه في أنواع، ويطلّع جدول ألواح بأرقام وأبعاد…</span></a></li></ul>
+<p class="crumb"><a href="/p/095/">السابق: تفريد الأسطح لملفات القص بالليزر والمجسمات</a> · <a href="/p/097/">التالي: مساقط وقطاعات نظيفة من راينو بأوزان خطوط</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

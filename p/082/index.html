@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تجهيز الموديل المستورد للرندر: تنظيف المشهد — برومت معماري | اكسترود</title>
+<meta name="description" content="سكربت يجهز المشهد: دمج الكائنات حسب المادة، حذف الصغيرة جدًا والمخفية، إصلاح الاتجاهات، توحيد الوحدات، وتنظيم الطبقات. — Claude، MAXScript، 3ds Max ·…">
+<link rel="canonical" href="https://extrudearch.com/p/082/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/082/">
+<meta property="og:title" content="تجهيز الموديل المستورد للرندر: تنظيف المشهد — برومت معماري | اكسترود">
+<meta property="og:description" content="سكربت يجهز المشهد: دمج الكائنات حسب المادة، حذف الصغيرة جدًا والمخفية، إصلاح الاتجاهات، توحيد الوحدات، وتنظيم الطبقات. — Claude، MAXScript، 3ds Max ·…">
+<meta property="og:image" content="https://extrudearch.com/img/c/082.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/08/">3دي ماكس</a> <span>/</span> <span>برومت 082</span></nav>
+<h1>تجهيز الموديل المستورد للرندر: تنظيف المشهد</h1>
+<p class="lede">سكربت يجهز المشهد: دمج الكائنات حسب المادة، حذف الصغيرة جدًا والمخفية، إصلاح الاتجاهات، توحيد الوحدات، وتنظيم الطبقات.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، MAXScript، 3ds Max</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>‎2‎–‎4‎ ساعات لكل مشهد</b></li>
+<li>القسم <b>3دي ماكس</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الموديلات المستوردة من ريفيت أو كاد تجي بآلاف الكائنات الصغيرة، فيصير المشهد ثقيل والتعامل معه بطيء.</p>
+<h2>المدخلات المطلوبة</h2><p>المشهد المستورد، الوحدات المطلوبة، وقواعد التنظيم.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Write a MAXScript &quot;scene prep&quot; tool for imported architectural models in 3ds Max [VERSION]:
+1. Report first (no changes): object count, total polys, objects &lt; [N] polys or smaller than [x cm], hidden/frozen objects, objects with no material, duplicate overlapping objects (same position/bbox), unit setup.
+2. Then, with checkboxes:
+   - Attach objects per material per layer into single editable poly objects (keep furniture/doors as separate objects by name rule [..]).
+   - Delete tiny objects below threshold (export a list first).
+   - Reset XForm and fix flipped normals on selected categories.
+   - Weld vertices with threshold [mm] on attached meshes.
+   - Rename objects as LAYER_MATERIAL_###.
+   - Move objects to layers by Revit category if names contain it.
+3. Save a backup copy before applying, and log changes to a text file.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>شغّل وضع التقرير أول بدون تعديل.</li><li>احفظ نسخة احتياطية.</li><li>فعّل الخيارات خطوة بخطوة وراجع بعد كل خطوة.</li><li>احفظ المشهد النظيف كقاعدة للرندر.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>تقرير حالة المشهد وأداة تنظيف بخيارات، مع نسخة احتياطية وسجل تغييرات.</p>
+
+<h2>نصيحة محترف</h2><p>الدمج حسب المادة يخفف المشهد جدًا، لكن خلّ الأبواب والأثاث منفصلة عشان تقدر تحرّكها أو تخفيها في اللقطات.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
+<a class="open" href="/#p-082">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في 3دي ماكس</h2><ul class="grid"><li><a href="/p/080/">
+<span class="n">080 · 3دي ماكس</span>
+<span class="t">MAXScript لتوزيع الشجر والناس على المسارات</span>
+<span class="d">أداة بنافذة صغيرة: تختار مسار (Spline) وعنصر مصدر، وتوزّع نسخ بتباعد وتدوير ومقياس عشوائي مدروس على الأرض،…</span></a></li><li><a href="/p/081/">
+<span class="n">081 · 3دي ماكس</span>
+<span class="t">تحويل مواد ريفيت المستوردة إلى مواد الرندر تلقائيًا</span>
+<span class="d">بعد استيراد FBX أو Revit، سكربت يحوّل المواد الافتراضية (Autodesk/Physical) إلى مواد V-Ray أو Corona حسب…</span></a></li><li><a href="/p/083/">
+<span class="n">083 · 3دي ماكس</span>
+<span class="t">إعداد الكاميرات المعمارية وقائمة اللقطات</span>
+<span class="d">يكتب قائمة لقطات احترافية (Shot list) للمشروع، ويولّد كاميرات فيزيائية بإعدادات معمارية: منظور نقطتين، تصحيح…</span></a></li><li><a href="/p/084/">
+<span class="n">084 · 3دي ماكس</span>
+<span class="t">تنظيم المشهد بالطبقات والبروكسي لتخفيف الملف</span>
+<span class="d">سكربت يحوّل الأثاث والنباتات المكررة إلى Proxies، ينظّم الطبقات بمعيار، ويحسب الحجم قبل/بعد — للمشاهد الثقيلة.</span></a></li><li><a href="/p/085/">
+<span class="n">085 · 3دي ماكس</span>
+<span class="t">إضاءة داخلية من جدول الإنارة (IES) تلقائيًا</span>
+<span class="d">من جدول الإنارة أو مخطط السقف، يوزع وحدات إنارة فوتومترية (IES) على شبكة السقف أو مواقع محددة بالقيم الصحيحة.</span></a></li><li><a href="/p/086/">
+<span class="n">086 · 3دي ماكس</span>
+<span class="t">رندر دفعي لكل الكاميرات مع الممرات والتسمية</span>
+<span class="d">سكربت يجهز رندر كل الكاميرات بدفعة وحدة، مع Render Elements موحدة، تسمية ملفات منظمة، وحالات مشهد (نهار/ليل).</span></a></li></ul>
+<p class="crumb"><a href="/p/081/">السابق: تحويل مواد ريفيت المستوردة إلى مواد الرندر تلقائيًا</a> · <a href="/p/083/">التالي: إعداد الكاميرات المعمارية وقائمة اللقطات</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>خرائط السياق بطبقات موحدة (Mapping Series) — برومت معماري | اكسترود</title>
+<meta name="description" content="سلسلة خرائط للسياق العمراني: الاستخدامات، الارتفاعات، المساحات الخضراء، النقل، المعالم — بنفس الإطار والمقياس والأسلوب. — Claude، Python (osmnx /…">
+<link rel="canonical" href="https://extrudearch.com/p/251/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/251/">
+<meta property="og:title" content="خرائط السياق بطبقات موحدة (Mapping Series) — برومت معماري | اكسترود">
+<meta property="og:description" content="سلسلة خرائط للسياق العمراني: الاستخدامات، الارتفاعات، المساحات الخضراء، النقل، المعالم — بنفس الإطار والمقياس والأسلوب. — Claude، Python (osmnx /…">
+<meta property="og:image" content="https://extrudearch.com/img/c/251.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/24/">الدايقرامات المعمارية</a> <span>/</span> <span>برومت 251</span></nav>
+<h1>خرائط السياق بطبقات موحدة (Mapping Series)</h1>
+<p class="lede">سلسلة خرائط للسياق العمراني: الاستخدامات، الارتفاعات، المساحات الخضراء، النقل، المعالم — بنفس الإطار والمقياس والأسلوب.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Python (osmnx / geopandas)، QGIS / Illustrator</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>يوم</b></li>
+<li>القسم <b>الدايقرامات المعمارية</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>خرائط السياق تُجمع من مصادر مختلفة بمقاييس وأساليب متضاربة، فما تنقرأ كمقارنة.</p>
+<h2>المدخلات المطلوبة</h2><p>إحداثيات الموقع، نطاق الدراسة، والطبقات المطلوبة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Generate a mapping series for the context of [SITE: LAT, LON], extent [1–2 km square].
+
+Using OpenStreetMap via osmnx/geopandas, write a Python script that produces 6 maps with IDENTICAL extent, projection, scale bar, north arrow, and style:
+1. Land use (residential, commercial, education, religious, parks, industrial) — tags listed.
+2. Building heights (from building:levels or height tags; show &quot;unknown&quot; separately).
+3. Green &amp; open spaces.
+4. Mobility: road hierarchy by highway tag, transit stops, cycle paths.
+5. Landmarks &amp; amenities.
+6. Composite: site + 2–3 key layers.
+Style: light grey base, one colour ramp per theme, site outlined with [ACCENT], minimal labels. Export each as SVG (layered) and PNG 3000 px. Report data completeness per map.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>حدد الإحداثيات والنطاق.</li><li>شغّل السكربت.</li><li>راجع اكتمال البيانات لكل خريطة.</li><li>أكمل الإخراج في إليستريتور.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>6 خرائط سياق بنفس الإطار والأسلوب، SVG بطبقات وPNG، وتقرير اكتمال البيانات.</p>
+
+<h2>نصيحة محترف</h2><p>ثبّت نفس الإطار والمقياس لكل الخرائط. القارئ يقارن بينها تلقائيًا لما تكون متطابقة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/08/">من نموذج ثلاثي الأبعاد إلى Architectural Diagrams</a></li></ul>
+<a class="open" href="/#p-251">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الدايقرامات المعمارية</h2><ul class="grid"><li><a href="/p/243/">
+<span class="n">243 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام أكسونومتري مفكّك</span>
+<span class="d">يحوّل الموديل أو الدايقرام لرسمة أكسو مفكّكة بأسلوب الكتب والمجلات المعمارية.</span></a></li><li><a href="/p/244/">
+<span class="n">244 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام الحركة والمسارات على المخطط</span>
+<span class="d">مسارات الحركة (ضيوف، عائلة، خدمة) فوق المخطط بأسهم وألوان وسماكات، بدل الرسم اليدوي.</span></a></li><li><a href="/p/245/">
+<span class="n">245 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام توزيع البرنامج ثلاثي الأبعاد (Program Stacking)</span>
+<span class="d">يحوّل البرنامج المساحي لكتل ملونة مكدسة بالأدوار بالمساحات الحقيقية — دايقرام أكسونومتري يوضح أين يقع كل…</span></a></li><li><a href="/p/246/">
+<span class="n">246 · الدايقرامات المعمارية</span>
+<span class="t">قطاع مناخي بزوايا الشمس الحقيقية</span>
+<span class="d">قطاع للمبنى عليه زوايا الشمس صيف وشتا محسوبة لخط عرض الموقع، والظل من البروز، وحركة الهوا.</span></a></li><li><a href="/p/247/">
+<span class="n">247 · الدايقرامات المعمارية</span>
+<span class="t">مجموعة دايقرامات تلقائية من المسقط</span>
+<span class="d">من مسقط معماري، يولّد مجموعة دايقرامات موحدة: البرنامج بالألوان، العام/الخاص، المصمت/المفتوح، الحركة…</span></a></li><li><a href="/p/248/">
+<span class="n">248 · الدايقرامات المعمارية</span>
+<span class="t">دايقرام الأنظمة المفكك: إنشاء، واجهة، خدمات</span>
+<span class="d">دايقرام أكسونومتري مفكك يوضح طبقات المبنى: الإنشاء، الأرضيات، الواجهة، السقف، الخدمات — كل طبقة بلون وتسمية.</span></a></li></ul>
+<p class="crumb"><a href="/p/250/">السابق: دايقرام المراحل الزمنية للمشروع</a> · <a href="/p/252/">التالي: دليل لغة الدايقرامات للمشروع</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

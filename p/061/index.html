@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>حساب المساحات من البولي لاين المغلقة وكتابتها داخل الغرف — برومت معماري | اكسترود</title>
+<meta name="description" content="يحسب مساحة كل بولي لاين مغلق على طبقة محددة، يكتب الاسم والمساحة في مركزه، ويطلّع جدول مساحات بالأدوار. — Claude، AutoLISP، Python (ezdxf) · مبتدئ ·…">
+<link rel="canonical" href="https://extrudearch.com/p/061/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/061/">
+<meta property="og:title" content="حساب المساحات من البولي لاين المغلقة وكتابتها داخل الغرف — برومت معماري | اكسترود">
+<meta property="og:description" content="يحسب مساحة كل بولي لاين مغلق على طبقة محددة، يكتب الاسم والمساحة في مركزه، ويطلّع جدول مساحات بالأدوار. — Claude، AutoLISP، Python (ezdxf) · مبتدئ ·…">
+<meta property="og:image" content="https://extrudearch.com/img/s/06.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/06/">الأوتوكاد</a> <span>/</span> <span>برومت 061</span></nav>
+<h1>حساب المساحات من البولي لاين المغلقة وكتابتها داخل الغرف</h1>
+<p class="lede">يحسب مساحة كل بولي لاين مغلق على طبقة محددة، يكتب الاسم والمساحة في مركزه، ويطلّع جدول مساحات بالأدوار.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، AutoLISP، Python (ezdxf)</b></li>
+<li>المستوى <b>مبتدئ</b></li>
+<li>الوقت الموفّر <b>‎1‎–‎2‎ ساعة لكل دور</b></li>
+<li>القسم <b>الأوتوكاد</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>جداول المساحات تُحسب يدويًا وتتحدث متأخر، فيصير فيه فرق بين المخطط والجدول المقدم للبلدية أو العميل.</p>
+<h2>المدخلات المطلوبة</h2><p>المخطط مع بولي لاين مغلق لكل فراغ على طبقة محددة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Write an AutoLISP command C:AREATAG that:
+1. Selects all closed LWPOLYLINEs on layer [A-AREA] (or a user selection).
+2. For each, asks once for a naming method: (a) read an existing text inside the polyline as the room name, or (b) prompt the user to type the name.
+3. Calculates area in m² (drawing units [mm/m] — convert correctly), rounded to [0.01].
+4. Places a two-line label at the polygon's visual centre (use a point guaranteed inside, not the bounding box centre): name / area m², on layer [A-ANNO-AREA], text height [VALUE].
+5. Writes a CSV next to the DWG: Name | Area | Layer | Handle, plus total.
+6. If the label already exists for that polyline (store the handle in XDATA), update it instead of duplicating.
+Also give me an ezdxf version of the same calculation for batch use on many files.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ارسم بولي لاين مغلق لكل فراغ على الطبقة المحددة.</li><li>حمّل الأمر وشغّله على المخطط.</li><li>افتح الـ CSV وانسخه لجدول المساحات.</li><li>أعد التشغيل بعد أي تعديل — يحدّث بدل ما يكرر.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>أمر LISP يكتب الاسم والمساحة داخل كل فراغ ويحدّثها، وملف CSV بالجدول، ونسخة بايثون للدفعات.</p>
+
+<h2>نصيحة محترف</h2><p>ميزة التحديث بدل التكرار (عبر XDATA) هي الأهم. بدونها كل تشغيل يضيف نصوص فوق بعض.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/03/">من مخطط CAD إلى مخطط تقديم احترافي</a></li></ul>
+<a class="open" href="/#p-061">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الأوتوكاد</h2><ul class="grid"><li><a href="/p/052/">
+<span class="n">052 · الأوتوكاد</span>
+<span class="t">ملف كاد بلير واحد ← طبقات منظّمة</span>
+<span class="d">ملف كل شي فيه على Layer 0 يتوزّع على طبقات بأسماء وألوان معيارية.</span></a></li><li><a href="/p/053/">
+<span class="n">053 · الأوتوكاد</span>
+<span class="t">فرض معيار الطبقات</span>
+<span class="d">يفحص كل ملفات المشروع مقابل جدول معاييرك ويصلّحها.</span></a></li><li><a href="/p/054/">
+<span class="n">054 · الأوتوكاد</span>
+<span class="t">كتابة أوامر AutoLISP</span>
+<span class="d">أمر خاص فيك داخل أوتوكاد بوصف بسيط.</span></a></li><li><a href="/p/055/">
+<span class="n">055 · الأوتوكاد</span>
+<span class="t">طباعة جماعية PDF</span>
+<span class="d">كل اللياوتات في كل الملفات PDF بأسماء مرتّبة.</span></a></li><li><a href="/p/056/">
+<span class="n">056 · الأوتوكاد</span>
+<span class="t">تحديث الختم وسجل الرسومات</span>
+<span class="d">تحديث الإصدار والتاريخ في كل الملفات + سجل Excel.</span></a></li><li><a href="/p/057/">
+<span class="n">057 · الأوتوكاد</span>
+<span class="t">أوتوكاد → ريفيت: تنظيف DWG قبل الربط</span>
+<span class="d">قبل ما تربط ملف كاد في Revit: تنظيف الطبقات والبلوكات والإحداثيات عشان الموديل ما يثقل ولا ينزاح.</span></a></li></ul>
+<p class="crumb"><a href="/p/060/">السابق: استخراج بيانات البلوكات إلى جدول إكسل</a> · <a href="/p/062/">التالي: تنظيف وتوحيد مكتبة البلوكات</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

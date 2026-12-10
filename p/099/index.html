@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>واجهة مثقبة بنقاط جذب أو صورة — برومت معماري | اكسترود</title>
+<meta name="description" content="تعريف قراسهوبر (أو GH Python) يوزع ثقوب على ألواح الواجهة بأحجام تتغير حسب نقاط جذب أو صورة رمادية — مع حساب نسبة الفتح وملفات القص. — Claude،…">
+<link rel="canonical" href="https://extrudearch.com/p/099/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/099/">
+<meta property="og:title" content="واجهة مثقبة بنقاط جذب أو صورة — برومت معماري | اكسترود">
+<meta property="og:description" content="تعريف قراسهوبر (أو GH Python) يوزع ثقوب على ألواح الواجهة بأحجام تتغير حسب نقاط جذب أو صورة رمادية — مع حساب نسبة الفتح وملفات القص. — Claude،…">
+<meta property="og:image" content="https://extrudearch.com/img/c/099.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/09/">راينو وقراسهوبر</a> <span>/</span> <span>برومت 099</span></nav>
+<h1>واجهة مثقبة بنقاط جذب أو صورة</h1>
+<p class="lede">تعريف قراسهوبر (أو GH Python) يوزع ثقوب على ألواح الواجهة بأحجام تتغير حسب نقاط جذب أو صورة رمادية — مع حساب نسبة الفتح وملفات القص.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Grasshopper، GH Python</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>نصف يوم</b></li>
+<li>القسم <b>راينو وقراسهوبر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الواجهات المثقبة البارامترية تُعمل كصورة جميلة بدون حساب نسبة الفتح أو حدود التصنيع، فتتغير عند التنفيذ.</p>
+<h2>المدخلات المطلوبة</h2><p>مقاس الألواح، الحد الأدنى والأقصى للثقب، المسافة بين الثقوب، والصورة أو نقاط الجذب.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Grasshopper (Rhino 8). Facade panels are rectangles [W × H mm] on a surface/grid. Perforation pattern: [circles / squares / custom], grid spacing [mm], hole size range [min–max mm], minimum web between holes [mm] (manufacturing rule).
+
+Write a GH Python component (and describe the surrounding components) that:
+1. Generates the hole grid per panel with an edge margin [mm].
+2. Drives hole size by: (a) a greyscale image mapped across the whole facade (darker = bigger), or (b) attractor points/curves with falloff distance [m]; blend option.
+3. Enforces manufacturing rules: clamp sizes so web ≥ minimum; skip holes in zones behind slabs/columns (input curves).
+4. Calculates per panel: open area %, hole count, and overall facade openness % (for daylight/shading discussion).
+5. Outputs: holes as curves per panel for CNC/laser (DXF ready, layer per panel ID), a colour-coded preview by openness, and a CSV schedule.
+6. Explain how to bake and export per panel.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>حدد قواعد التصنيع من المورد (أقل ثقب وأقل جسر).</li><li>جهّز الصورة الرمادية أو نقاط الجذب.</li><li>شغّل التعريف وراجع نسبة الفتح لكل لوح.</li><li>صدّر ملفات القص لكل لوح باسمه.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>تعريف واجهة مثقبة بقواعد تصنيع، نسبة فتح لكل لوح وللواجهة، ملفات قص، وجدول.</p>
+
+<h2>نصيحة محترف</h2><p>اربط نسبة الفتح بالتوجيه: صورة تدرّج أغمق على الواجهة الشرقية والغربية. هكذا الواجهة تصير قرار مناخي مو زخرفة.</p>
+
+
+
+<a class="open" href="/#p-099">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في راينو وقراسهوبر</h2><ul class="grid"><li><a href="/p/089/">
+<span class="n">089 · راينو وقراسهوبر</span>
+<span class="t">برج ملتوي بارامتري في Rhino</span>
+<span class="d">برج بالتواء وزعانف وتقسيم واجهة، من بارامترات تتغيّر بسطر.</span></a></li><li><a href="/p/090/">
+<span class="n">090 · راينو وقراسهوبر</span>
+<span class="t">تعريف Grasshopper</span>
+<span class="d">توصف المنطق البارامتري و Claude يبنيه داخل Grasshopper.</span></a></li><li><a href="/p/091/">
+<span class="n">091 · راينو وقراسهوبر</span>
+<span class="t">كواسر شمس بارامترية</span>
+<span class="d">عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع.</span></a></li><li><a href="/p/092/">
+<span class="n">092 · راينو وقراسهوبر</span>
+<span class="t">مشربية ونقوش هندسية إسلامية</span>
+<span class="d">نقوش 8 و 12 رأس كخطوط مغلقة جاهزة للقص بالليزر أو CNC.</span></a></li><li><a href="/p/093/">
+<span class="n">093 · راينو وقراسهوبر</span>
+<span class="t">راينو ↔ ريفيت (Rhino.Inside.Revit)</span>
+<span class="d">Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت.</span></a></li><li><a href="/p/094/">
+<span class="n">094 · راينو وقراسهوبر</span>
+<span class="t">تقسيم سطح حر إلى ألواح قابلة للتصنيع</span>
+<span class="d">يقسّم سطح واجهة أو سقف حر إلى ألواح، يفحص استواءها، يجمّع المتشابه في أنواع، ويطلّع جدول ألواح بأرقام وأبعاد…</span></a></li></ul>
+<p class="crumb"><a href="/p/098/">السابق: شبكة إنشائية ومواقع أعمدة لكتلة حرة</a> · <a href="/p/100/">التالي: SketchUp: موديل من وصف</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

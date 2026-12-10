@@ -1,0 +1,77 @@
+/* EXTRUDE — أنماط الصفحات الثابتة (نفس هوية التطبيق: أسود أوبسيديان، أبيض معماري، رمادي خرساني) */
+:root{color-scheme:light;--bg:#fff;--ground:#f3f2ef;--card:#fff;--ink:#0f1012;--soft:#5c5b57;--mute:#8d8b86;--line:#e7e5e0;--ob:#0f1012;--obt:#f1efea;--obs:#a7a59f;--hl:#ebe9e4;--r1:8px;--r2:10px;--r3:14px;--r4:18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f11;--ground:#16171a;--card:#16171a;--ink:#edebe6;--soft:#a5a39d;--mute:#77756f;--line:#25262b;--hl:#24262b;--ob:#050506}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f11;--ground:#16171a;--card:#16171a;--ink:#edebe6;--soft:#a5a39d;--mute:#77756f;--line:#25262b;--hl:#24262b;--ob:#050506}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+pre,code{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ===== الشريط العلوي ===== */
+.pnav{background:var(--ob);color:var(--obt)}
+.pnav .in{max-width:1100px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pbrand{font-weight:800;letter-spacing:.22em;font-size:14px;text-decoration:none;color:var(--obt)}
+.pnav nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+.pnav nav a{font-size:14px;font-weight:500;color:var(--obs);text-decoration:none}
+.pnav nav a:hover{color:var(--obt)}
+
+/* ===== العمود ===== */
+.wrap{max-width:820px;margin:0 auto;padding:40px 22px 72px}
+.wide{max-width:1100px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 18px}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1.25;letter-spacing:-.015em;margin:0 0 14px}
+h2{font-size:clamp(19px,2.3vw,23px);font-weight:700;letter-spacing:-.01em;margin:42px 0 12px}
+h3{font-size:17px;font-weight:700;margin:28px 0 8px}
+.lede{font-size:clamp(17px,2vw,19px);line-height:1.7;color:var(--soft);margin:0 0 26px}
+p{margin:0 0 14px}
+
+/* ===== شارات ===== */
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.meta li{font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ground);color:var(--soft)}
+.meta li b{font-weight:800;color:var(--ink)}
+
+/* ===== كتلة البرومت ===== */
+.pbox{background:var(--ground);border:1px solid var(--line);border-radius:var(--r3);padding:20px 22px;margin:0 0 10px}
+.pbox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.85;direction:ltr;text-align:left}
+.note{border-inline-start:3px solid var(--ink);padding:12px 0 12px 0;padding-inline-start:16px;margin:22px 0;color:var(--soft);font-size:15.5px}
+.note b{color:var(--ink)}
+
+/* ===== قوائم ===== */
+ol.steps{margin:0 0 20px;padding-inline-start:22px}
+ol.steps li{margin:0 0 9px}
+ul.plain{margin:0 0 20px;padding-inline-start:20px}
+ul.plain li{margin:0 0 7px}
+
+/* ===== شبكة البطاقات ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 20px;padding:0;list-style:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:16px 17px;transition:border-color .18s ease,transform .18s ease}
+.grid a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.grid .n{display:block;font:500 12px/1 "IBM Plex Mono",monospace;color:var(--mute);margin:0 0 8px;letter-spacing:.06em}
+.grid .t{display:block;font-weight:700;font-size:16px;line-height:1.45;margin:0 0 6px}
+.grid .d{display:block;font-size:14px;line-height:1.6;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.grid a{transition:none}.grid a:hover{transform:none}}
+
+/* ===== صور ===== */
+figure{margin:22px 0}
+figure img{width:100%;border-radius:var(--r3);border:1px solid var(--line)}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+
+/* ===== زر الفتح في التطبيق ===== */
+.open{display:inline-flex;align-items:center;gap:9px;margin:30px 0 0;padding:13px 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none}
+.open:hover{opacity:.9}
+
+/* ===== التذييل ===== */
+.pfoot{border-top:1px solid var(--line);margin-top:56px;background:var(--ground)}
+.pfoot .in{max-width:1100px;margin:0 auto;padding:30px 22px 40px;font-size:14px;color:var(--soft)}
+.pfoot .sig{font-weight:800;color:var(--ink);font-size:16px;margin:0 0 6px}
+.pfoot a{text-decoration:none}
+.pfoot a:hover{text-decoration:underline}

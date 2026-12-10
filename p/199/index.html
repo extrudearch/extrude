@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تركيبة الجدار والسقف: الطبقات والسماكات وقيمة U — برومت معماري | اكسترود</title>
+<meta name="description" content="يحسب تركيبة جدار خارجي أو سقف: الطبقات بالترتيب، السماكات، الموصلية، قيمة U، وموقع حاجز البخار — مع رسم قطاع وملاحظات. — Claude، Python، SVG · متقدم ·…">
+<link rel="canonical" href="https://extrudearch.com/p/199/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/199/">
+<meta property="og:title" content="تركيبة الجدار والسقف: الطبقات والسماكات وقيمة U — برومت معماري | اكسترود">
+<meta property="og:description" content="يحسب تركيبة جدار خارجي أو سقف: الطبقات بالترتيب، السماكات، الموصلية، قيمة U، وموقع حاجز البخار — مع رسم قطاع وملاحظات. — Claude، Python، SVG · متقدم ·…">
+<meta property="og:image" content="https://extrudearch.com/img/s/19.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/19/">الرسومات التنفيذية</a> <span>/</span> <span>برومت 199</span></nav>
+<h1>تركيبة الجدار والسقف: الطبقات والسماكات وقيمة U</h1>
+<p class="lede">يحسب تركيبة جدار خارجي أو سقف: الطبقات بالترتيب، السماكات، الموصلية، قيمة U، وموقع حاجز البخار — مع رسم قطاع وملاحظات.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Python، SVG</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>‎2‎–‎3‎ ساعات لكل تركيبة</b></li>
+<li>القسم <b>الرسومات التنفيذية</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>تركيبات الجدران تُنسخ من مشاريع قديمة بدون التأكد إنها تحقق متطلبات العزل الحراري المطلوبة.</p>
+<h2>المدخلات المطلوبة</h2><p>الطبقات المقترحة، المواد وسماكاتها، والقيمة المستهدفة من الكود (إن وجدت).</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Calculate the thermal performance of this build-up: [WALL/ROOF] for [CITY, CLIMATE].
+Layers from outside to inside: [e.g. 30 mm stone cladding on brackets, 50 mm ventilated cavity, 75 mm mineral wool, 200 mm concrete block, 15 mm plaster].
+Target U-value (from the governing energy code): [VALUE or &quot;not provided&quot;].
+
+1. Table: Layer | Thickness (m) | Conductivity λ (W/mK) with source/assumption | R = d/λ | Notes. Include surface resistances Rsi/Rse (state values used).
+2. Total R and U-value with steps; note simplifications (thermal bridges from brackets/studs ignored or corrected — propose a correction factor range and its effect).
+3. Compare with the target; if it fails, propose 2 adjustments with resulting U.
+4. Vapour/condensation note for [CLIMATE] (where a vapour control layer goes, if any, and why).
+5. An SVG section of the build-up at 1:5 with layer labels and thicknesses.
+State clearly that conductivity values must be replaced by manufacturer data for compliance.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اكتب الطبقات بالترتيب الصحيح.</li><li>أدخل القيمة المستهدفة من الكود المعتمد.</li><li>استبدل قيم الموصلية ببيانات المصنع.</li><li>استخدم الرسم في تفاصيل الجدار.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>جدول حساب R وU بخطوات، مقارنة بالمستهدف، تعديلات مقترحة، ملاحظة البخار، ورسم قطاع.</p>
+<div class="note"><b>انتبه</b><br>الحساب المعتمد للامتثال يكون بقيم المصنع وطريقة الكود؛ هذا للتصميم والتحقق المبدئي.</div>
+<h2>نصيحة محترف</h2><p>الكتّافات المعدنية للتكسية تكسر العزل وتقلل الأداء. اطلب أثر الجسور الحرارية صراحة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/04/">من نموذج Revit إلى المخططات التنفيذية</a></li><li><a href="/f/11/">من المخططات المعمارية إلى إعداد BOQ</a></li></ul>
+<a class="open" href="/#p-199">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الرسومات التنفيذية</h2><ul class="grid"><li><a href="/p/190/">
+<span class="n">190 · الرسومات التنفيذية</span>
+<span class="t">تفصيلة معمارية بالكود (DXF)</span>
+<span class="d">من سكتش يدوي لتفصيلة (دروة، عتبة، فاصل تمدد)، Claude يرسمها DXF بالطبقات والتهشير والسماكات الحقيقية.</span></a></li><li><a href="/p/191/">
+<span class="n">191 · الرسومات التنفيذية</span>
+<span class="t">جدول الأبواب والشبابيك من المخطط</span>
+<span class="d">ترفع المخطط PDF و Claude يعد الفتحات ويطلع جدول بالرموز والمقاسات والأماكن.</span></a></li><li><a href="/p/192/">
+<span class="n">192 · الرسومات التنفيذية</span>
+<span class="t">مقارنة نسختين من مخطط</span>
+<span class="d">سكربت يطابق نسختين من نفس اللوحة ويلوّن الفرق: الأحمر انحذف، الأخضر انضاف.</span></a></li><li><a href="/p/193/">
+<span class="n">193 · الرسومات التنفيذية</span>
+<span class="t">حساب الدرج ورسم قطاعه</span>
+<span class="d">تعطيه ارتفاع الدور والمساحة، يحسب عدد القوائم والنوائم ويتحقق من المعادلة ويرسم القطاع.</span></a></li><li><a href="/p/194/">
+<span class="n">194 · الرسومات التنفيذية</span>
+<span class="t">تدقيق مجموعة اللوحات قبل التسليم</span>
+<span class="d">Claude يقرأ ملف PDF للوحات ويطابق: أرقام اللوحات مع الفهرس، المقاييس، سهم الشمال، الإصدار والتاريخ، ونقاط…</span></a></li><li><a href="/p/195/">
+<span class="n">195 · الرسومات التنفيذية</span>
+<span class="t">تحسين قراءة المخططات قبل الإصدار</span>
+<span class="d">مراجعة لوحة أو مجموعة لوحات من ناحية الوضوح: هرمية الخطوط، التسميات، الأبعاد، المراجع، والازدحام — مع…</span></a></li></ul>
+<p class="crumb"><a href="/p/198/">السابق: نظام Keynotes لمفتاح المواد في الرسومات</a> · <a href="/p/200/">التالي: الملاحظات العامة للوحات (General Notes)</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

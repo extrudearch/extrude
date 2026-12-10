@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تنظيم ملفات المشروع: هيكل مجلدات ونقلها تلقائيًا — برومت معماري | اكسترود</title>
+<meta name="description" content="يصمم هيكل مجلدات معياري للمشاريع، ويكتب سكربت يرتّب مجلد فوضوي حالي حسب الهيكل (بقواعد على الامتداد والاسم) مع سجل. — Claude، Python، Claude Code · مبتدئ…">
+<link rel="canonical" href="https://extrudearch.com/p/277/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/277/">
+<meta property="og:title" content="تنظيم ملفات المشروع: هيكل مجلدات ونقلها تلقائيًا — برومت معماري | اكسترود">
+<meta property="og:description" content="يصمم هيكل مجلدات معياري للمشاريع، ويكتب سكربت يرتّب مجلد فوضوي حالي حسب الهيكل (بقواعد على الامتداد والاسم) مع سجل. — Claude، Python، Claude Code · مبتدئ…">
+<meta property="og:image" content="https://extrudearch.com/img/s/27.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/27/">الإنتاجية والأتمتة</a> <span>/</span> <span>برومت 277</span></nav>
+<h1>تنظيم ملفات المشروع: هيكل مجلدات ونقلها تلقائيًا</h1>
+<p class="lede">يصمم هيكل مجلدات معياري للمشاريع، ويكتب سكربت يرتّب مجلد فوضوي حالي حسب الهيكل (بقواعد على الامتداد والاسم) مع سجل.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Python، Claude Code</b></li>
+<li>المستوى <b>مبتدئ</b></li>
+<li>الوقت الموفّر <b>ساعات لكل مشروع</b></li>
+<li>القسم <b>الإنتاجية والأتمتة</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>مجلد المشروع فيه آلاف الملفات بأسماء «final_final2»، وما أحد يلقى آخر نسخة، والتسليمات تتأخر.</p>
+<h2>المدخلات المطلوبة</h2><p>أنواع ملفاتك المعتادة، مراحل المشروع، والمجلد الحالي (قائمة ملفاته).</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Part 1 — Design a standard project folder structure for an architecture office working on [PROJECT TYPES] with [SOFTWARE LIST]. Max 3 levels deep. Include: 00_Admin (contracts, fees, correspondence), 01_Brief_Info, 02_Site (survey, photos), 03_Design (by stage), 04_Models (native, exports, links), 05_Drawings (WIP, issued by date), 06_Renders, 07_Presentations, 08_Consultants (incoming by discipline + date), 09_Construction (RFIs, submittals, site reports), 10_Archive. Explain the rule for each folder in one line.
+
+Part 2 — Write a Python script that reorganises an existing messy folder [PATH] into this structure:
+- Rules by extension and filename keywords (editable dictionary: .rvt/.dwg/.skp/.3dm → models, .pdf with &quot;issued&quot; → issued drawings, images → renders or site photos by EXIF/date…).
+- DRY RUN by default: print a CSV plan (source → destination) without moving anything.
+- After I approve, move files, keep a log, never overwrite (add suffix), and leave unknown files in &quot;_TO_SORT&quot;.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اعتمد هيكل المجلدات مع الفريق.</li><li>شغّل السكربت بوضع التجربة وراجع خطة النقل.</li><li>عدّل القواعد للحالات الخاطئة.</li><li>شغّل النقل الفعلي واحفظ السجل.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>هيكل مجلدات معياري بقواعد، وسكربت ينظّم المجلد الحالي بوضع تجربة أولًا وسجل كامل.</p>
+<div class="note"><b>انتبه</b><br>خذ نسخة احتياطية قبل أي نقل جماعي، خاصة إذا الملفات مربوطة ببعض (Xrefs، روابط ريفيت).</div>
+<h2>نصيحة محترف</h2><p>وضع التجربة (Dry run) إلزامي. راجع خطة النقل في إكسل قبل ما يتحرك أي ملف.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/09/">من بيانات المشروع إلى تقرير فني</a></li></ul>
+<a class="open" href="/#p-277">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الإنتاجية والأتمتة</h2><ul class="grid"><li><a href="/p/276/">
+<span class="n">276 · الإنتاجية والأتمتة</span>
+<span class="t">Claude Code: أدوات على ملفاتك</span>
+<span class="d">سكربتات صغيرة تشتغل على مجلدات كاملة: تسمية، تصغير، علامة مائية، تحويل.</span></a></li><li><a href="/p/278/">
+<span class="n">278 · الإنتاجية والأتمتة</span>
+<span class="t">إعادة تسمية الملفات حسب معيار ISO 19650</span>
+<span class="d">سكربت يعيد تسمية الملفات حسب معيار تسمية (مشروع، جهة، منطقة، دور، نوع، تخصص، رقم، مراجعة) مع جدول مراجعة قبل…</span></a></li><li><a href="/p/279/">
+<span class="n">279 · الإنتاجية والأتمتة</span>
+<span class="t">حوّل مهمتك المتكررة إلى مهارة (Skill) لكلود</span>
+<span class="d">تشرح مهمة تسويها كل أسبوع (تقرير، مراجعة، جدول)، وكلود يكتب ملف مهارة بالتعليمات والقوالب والأمثلة، فتطلبها…</span></a></li><li><a href="/p/280/">
+<span class="n">280 · الإنتاجية والأتمتة</span>
+<span class="t">مهام وتقارير دورية مجدولة</span>
+<span class="d">يصمم تقرير أو مهمة دورية تتنفذ تلقائيًا (أسبوعيًا أو يوميًا): ملخص البريد، حالة المشروع، تذكيرات المواعيد —…</span></a></li><li><a href="/p/281/">
+<span class="n">281 · الإنتاجية والأتمتة</span>
+<span class="t">قوالب الإيميلات المتكررة وفرز البريد</span>
+<span class="d">مكتبة قوالب للرسائل المتكررة (طلب معلومات، متابعة، إرسال رسومات، رفض بلطف، تذكير دفعة) بنبرة مكتبك، وقواعد…</span></a></li><li><a href="/p/282/">
+<span class="n">282 · الإنتاجية والأتمتة</span>
+<span class="t">تحويل البيانات إلى تقرير منسق تلقائيًا</span>
+<span class="d">سكربت يحوّل جدول بيانات (إكسل/CSV) إلى تقرير Word أو PDF منسق بالعناوين والجداول والرسوم والتعليقات — يتحدث…</span></a></li></ul>
+<p class="crumb"><a href="/p/276/">السابق: Claude Code: أدوات على ملفاتك</a> · <a href="/p/278/">التالي: إعادة تسمية الملفات حسب معيار ISO 19650</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

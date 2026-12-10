@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>تنظيف ملف PDF أو DWG مستورد في إليستريتور — برومت معماري | اكسترود</title>
+<meta name="description" content="سكربت ينظّف الملفات المستوردة: يفك المجموعات والأقنعة الزائدة، يحذف المكرر والخطوط الصفرية، يوحّد الألوان، ويجمع الخطوط حسب السماكة في طبقات. — Claude،…">
+<link rel="canonical" href="https://extrudearch.com/p/167/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/167/">
+<meta property="og:title" content="تنظيف ملف PDF أو DWG مستورد في إليستريتور — برومت معماري | اكسترود">
+<meta property="og:description" content="سكربت ينظّف الملفات المستوردة: يفك المجموعات والأقنعة الزائدة، يحذف المكرر والخطوط الصفرية، يوحّد الألوان، ويجمع الخطوط حسب السماكة في طبقات. — Claude،…">
+<meta property="og:image" content="https://extrudearch.com/img/c/167.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/16/">إليستريتور للمعماريين</a> <span>/</span> <span>برومت 167</span></nav>
+<h1>تنظيف ملف PDF أو DWG مستورد في إليستريتور</h1>
+<p class="lede">سكربت ينظّف الملفات المستوردة: يفك المجموعات والأقنعة الزائدة، يحذف المكرر والخطوط الصفرية، يوحّد الألوان، ويجمع الخطوط حسب السماكة في طبقات.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Illustrator (ExtendScript)</b></li>
+<li>المستوى <b>متوسط</b></li>
+<li>الوقت الموفّر <b>‎1‎–‎2‎ ساعة لكل ملف</b></li>
+<li>القسم <b>إليستريتور للمعماريين</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>فتح PDF من كاد في إليستريتور يجيب آلاف المجموعات والأقنعة والخطوط المكررة، فيصير التعديل بطيء ومزعج.</p>
+<h2>المدخلات المطلوبة</h2><p>الملف المستورد، ومعيار الطبقات والسماكات.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Write an Illustrator ExtendScript (.jsx) &quot;CAD import cleaner&quot; for Illustrator [VERSION]:
+1. Release all clipping masks and delete the clipping paths (option), ungroup recursively.
+2. Delete zero-length paths, stray points, empty text frames, and invisible objects.
+3. Detect duplicate overlapping paths (same geometry within [0.01 pt]) and delete duplicates.
+4. Convert all colours to [K-only greyscale / RGB black] except a whitelist; normalise near-black values.
+5. Group/move paths into layers by stroke weight buckets: [e.g. ≥0.5 pt → CUT, 0.25–0.5 → OUTLINE, 0.1–0.25 → DETAIL, &lt;0.1 → HAIRLINE], and filled shapes into FILLS.
+6. Join open paths whose endpoints touch within tolerance (option).
+7. Report a before/after summary (object count, layers created).
+Process the active document only and keep it undoable where possible; recommend saving a copy first.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>خذ نسخة من الملف.</li><li>عدّل حدود السماكات حسب معيارك.</li><li>شغّل السكربت وراجع الطبقات الناتجة.</li><li>احفظ كملف عمل نظيف.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>ملف نظيف بدون مجموعات وأقنعة زائدة ومكررات، بطبقات حسب السماكة وألوان موحدة، وتقرير.</p>
+
+<h2>نصيحة محترف</h2><p>فك الأقنعة أول خطوة دائمًا. أغلب بطء ملفات الكاد في إليستريتور سببه آلاف الأقنعة المتداخلة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/03/">من مخطط CAD إلى مخطط تقديم احترافي</a></li></ul>
+<a class="open" href="/#p-167">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في إليستريتور للمعماريين</h2><ul class="grid"><li><a href="/p/159/">
+<span class="n">159 · إليستريتور للمعماريين</span>
+<span class="t">من DWG لمخطط عرض بأوزان خطوط</span>
+<span class="d">ملف كاد يتحول لجرافيك عرض: كل طبقة بوزن خط ولون، الجدران المقطوعة معبّاة بالأسود (Poché)، والأثاث خفيف.</span></a></li><li><a href="/p/160/">
+<span class="n">160 · إليستريتور للمعماريين</span>
+<span class="t">مفتاح رموز وتسميات يتولد من الطبقات</span>
+<span class="d">سكربت إليستريتور يقرأ الطبقات والألوان المستخدمة في اللوحة ويبني مفتاح رموز (Legend) مرتب تلقائيًا.</span></a></li><li><a href="/p/161/">
+<span class="n">161 · إليستريتور للمعماريين</span>
+<span class="t">طقم جرافيك المكتب: سهم الشمال، مقياس الرسم، الختم</span>
+<span class="d">مجموعة رموز موحدة لكل لوحاتك: أسهم شمال، مقاييس رسم بأكثر من مقياس، ختم اللوحة، تسميات القطاعات والتفاصيل.</span></a></li><li><a href="/p/162/">
+<span class="n">162 · إليستريتور للمعماريين</span>
+<span class="t">إليستريتور: لوحات من جدول (Variables)</span>
+<span class="d">قالب لوحة واحد في Illustrator، وجدول فيه أسماء وأرقام وصور اللوحات، يطلع منها كل اللوحات تلقائيًا.</span></a></li><li><a href="/p/163/">
+<span class="n">163 · إليستريتور للمعماريين</span>
+<span class="t">رسم خطي فيكتور نظيف من صورة مبنى</span>
+<span class="d">تحويل صورة مبنى أو واجهة إلى رسم خطي فيكتور بأوزان خطوط معمارية — للدايقرامات والتحليل والعروض.</span></a></li><li><a href="/p/164/">
+<span class="n">164 · إليستريتور للمعماريين</span>
+<span class="t">طقم أيقونات وتوضيحات للفراغات والبرنامج</span>
+<span class="d">مجموعة أيقونات فيكتور موحدة للفراغات والأنشطة (مجلس، مطبخ، صلاة، مواقف، حديقة…) بنفس السماكة والشبكة —…</span></a></li></ul>
+<p class="crumb"><a href="/p/166/">السابق: إنفوجرافيك أرقام المشروع كفيكتور</a> · <a href="/p/168/">التالي: موديل أبيض ← رندر واقعي</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

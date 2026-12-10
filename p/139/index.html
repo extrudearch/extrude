@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>وصفة مادة واقعية متقدمة في V-Ray — برومت معماري | اكسترود</title>
+<meta name="description" content="تصف المادة (رخام مصقول، قماش ستارة شفاف، زجاج ملون سميك، معدن مؤكسد، خشب مطلي) ويكتب لك بناء المادة بالطبقات والقيم الابتدائية. — Claude، V-Ray Material…">
+<link rel="canonical" href="https://extrudearch.com/p/139/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/139/">
+<meta property="og:title" content="وصفة مادة واقعية متقدمة في V-Ray — برومت معماري | اكسترود">
+<meta property="og:description" content="تصف المادة (رخام مصقول، قماش ستارة شفاف، زجاج ملون سميك، معدن مؤكسد، خشب مطلي) ويكتب لك بناء المادة بالطبقات والقيم الابتدائية. — Claude، V-Ray Material…">
+<meta property="og:image" content="https://extrudearch.com/img/c/139.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/14/">في-راي</a> <span>/</span> <span>برومت 139</span></nav>
+<h1>وصفة مادة واقعية متقدمة في V-Ray</h1>
+<p class="lede">تصف المادة (رخام مصقول، قماش ستارة شفاف، زجاج ملون سميك، معدن مؤكسد، خشب مطلي) ويكتب لك بناء المادة بالطبقات والقيم الابتدائية.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، V-Ray Material Editor</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>‎1‎–‎2‎ ساعة لكل مادة</b></li>
+<li>القسم <b>في-راي</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>المواد المعقدة (طبقات، شفافية، طلاء) تطلع غير مقنعة لأن بناءها يحتاج معرفة بفيزياء المادة وإعدادات V-Ray.</p>
+<h2>المدخلات المطلوبة</h2><p>وصف المادة الحقيقية، صورة مرجعية، ومكان استخدامها في المشهد.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Build a realistic V-Ray [VERSION] material for: [MATERIAL, e.g. polished Calacatta marble countertop with slight surface scratches], seen at [DISTANCE: close-up / mid] under [LIGHTING].
+
+Give:
+1. Physical description: what makes this material look real (layers, reflection behaviour, subsurface, anisotropy, coating, edge wear).
+2. Material structure in V-Ray: base material type (VRayMtl or layered/blend), which channels to use (diffuse, reflection, glossiness/roughness, IOR/metalness, translucency/SSS, coat, sheen, bump/normal, displacement).
+3. Starting values/ranges for each parameter with the reason (e.g. IOR for stone ~1.5–1.6; coat for polished surfaces).
+4. Texture maps needed and how to create/obtain them (scratches/imperfection maps, roughness variation).
+5. Mapping: real-world scale, avoiding repetition.
+6. A test procedure: neutral studio scene, close-up, and the 3 things to compare with the reference.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>اكتب وصف المادة ومسافة رؤيتها.</li><li>ابنِ المادة بالهيكل المقترح.</li><li>ابدأ بالقيم الابتدائية واختبر في استوديو محايد.</li><li>عدّل حسب المقارنة بالمرجع.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>وصف فيزيائي للمادة، هيكل بنائها في V-Ray، قيم ابتدائية، خرائط مطلوبة، وطريقة اختبار.</p>
+
+<h2>نصيحة محترف</h2><p>«الخشونة غير المنتظمة» (خريطة تغيّر اللمعان) هي سر الواقعية. السطح اللامع بشكل مثالي يبان CG مباشرة.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
+<a class="open" href="/#p-139">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في في-راي</h2><ul class="grid"><li><a href="/p/136/">
+<span class="n">136 · في-راي</span>
+<span class="t">إعدادات الرندر المناسبة لجهازك ومشهدك</span>
+<span class="d">تعطي Claude مواصفات جهازك ونوع المشهد، ويرتب لك إعدادات V-Ray أو Corona أو D5 للوقت والجودة المطلوبة.</span></a></li><li><a href="/p/137/">
+<span class="n">137 · في-راي</span>
+<span class="t">إضاءة داخلية واقعية في V-Ray</span>
+<span class="d">خطة إضاءة داخلية خطوة بخطوة: الشمس والسماء من الشبابيك، التعرض وتوازن الأبيض، الإضاءة الصناعية بطبقات، وتجنب…</span></a></li><li><a href="/p/138/">
+<span class="n">138 · في-راي</span>
+<span class="t">Light Mix: عدة نسخ إضاءة من رندر واحد</span>
+<span class="d">إعداد عنصر Light Mix وتجميع الأضواء بذكاء، ثم استخراج نسخ (نهار، غروب، ليل، مود دافئ) من رندر واحد بدون إعادة.</span></a></li><li><a href="/p/140/">
+<span class="n">140 · في-راي</span>
+<span class="t">تشخيص الضوضاء والبطء في الرندر من صورة</span>
+<span class="d">ترفع صورة الرندر وإعداداتك (أو لقطة لوحة الإعدادات)، ويشخص مصدر الضوضاء أو البطء ويقترح التعديلات بالترتيب.</span></a></li><li><a href="/p/141/">
+<span class="n">141 · في-راي</span>
+<span class="t">أدوات V-Ray الذكية بالترتيب الصحيح</span>
+<span class="d">خطة استخدام أدوات الذكاء الاصطناعي في منظومة V-Ray (مولد المواد، المحسّن، رفع الدقة، مطابقة المزاج، Veras،…</span></a></li><li><a href="/p/142/">
+<span class="n">142 · في-راي</span>
+<span class="t">تصحيح الصورة داخل V-Ray Frame Buffer</span>
+<span class="d">بوست برودكشن خفيف داخل VFB بطبقات (تعرض، توازن أبيض، منحنيات، LUT، تأثيرات عدسة) بدل فوتوشوب للصور السريعة —…</span></a></li></ul>
+<p class="crumb"><a href="/p/138/">السابق: Light Mix: عدة نسخ إضاءة من رندر واحد</a> · <a href="/p/140/">التالي: تشخيص الضوضاء والبطء في الرندر من صورة</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

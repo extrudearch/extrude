@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>فحص الهلوسة: تدقيق كل رقم ومرجع قبل ما تعتمد — برومت معماري | اكسترود</title>
+<meta name="description" content="برومت يخلي كلود يراجع مخرج سابق (منه أو من أداة ثانية) ويصنّف كل معلومة: متحقق منها، تحتاج تحقق، أو غالبًا غلط. — Claude، ChatGPT، Perplexity · مبتدئ ·…">
+<link rel="canonical" href="https://extrudearch.com/p/004/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/004/">
+<meta property="og:title" content="فحص الهلوسة: تدقيق كل رقم ومرجع قبل ما تعتمد — برومت معماري | اكسترود">
+<meta property="og:description" content="برومت يخلي كلود يراجع مخرج سابق (منه أو من أداة ثانية) ويصنّف كل معلومة: متحقق منها، تحتاج تحقق، أو غالبًا غلط. — Claude، ChatGPT، Perplexity · مبتدئ ·…">
+<meta property="og:image" content="https://extrudearch.com/img/s/01.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/01/">الذكاء الاصطناعي في شغل المعماري</a> <span>/</span> <span>برومت 004</span></nav>
+<h1>فحص الهلوسة: تدقيق كل رقم ومرجع قبل ما تعتمد</h1>
+<p class="lede">برومت يخلي كلود يراجع مخرج سابق (منه أو من أداة ثانية) ويصنّف كل معلومة: متحقق منها، تحتاج تحقق، أو غالبًا غلط.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، ChatGPT، Perplexity</b></li>
+<li>المستوى <b>مبتدئ</b></li>
+<li>الوقت الموفّر <b>‎30‎–‎60‎ دقيقة لكل تقرير</b></li>
+<li>القسم <b>الذكاء الاصطناعي في شغل المعماري</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الذكاء الاصطناعي يكتب أرقام كود وبنود مواصفات ومراجع بثقة كاملة حتى لو كانت غلط. والخطأ في تقرير أو مواصفة يوصلك للعميل أو البلدية.</p>
+<h2>المدخلات المطلوبة</h2><p>النص اللي تبي تدققه (تقرير، مواصفة، رد على تعليق، جدول)، والمراجع الأصلية لو متوفرة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Act as a strict technical reviewer. Below is a text produced by an AI tool for [PURPOSE, e.g. a design report for a municipality submission].
+
+Go through it sentence by sentence and extract every factual claim: numbers, dimensions, code clauses, standards (SBC, IBC, ASHRAE, ISO…), product names, prices, dates, and references.
+
+For each claim output a table row:
+| # | Claim (quoted) | Type | Status | Why | How to verify |
+Status must be one of: VERIFIED (only if it appears in the source files I attached), NEEDS CHECK, LIKELY WRONG.
+
+Rules:
+- Never mark something VERIFIED from memory alone.
+- Flag clause numbers and standard editions as NEEDS CHECK unless they appear in my attachments.
+- Flag any number with no unit or no source.
+- At the end, list the 5 highest-risk claims and rewrite those sentences in a safer way (hedged or with a placeholder like [VERIFY: SBC 201 clause]).
+
+TEXT:
+[PASTE TEXT]</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>الصق النص المطلوب تدقيقه، وارفق ملفات الكود أو الكتالوج لو عندك.</li><li>اقرأ عمود LIKELY WRONG أول.</li><li>تحقق يدويًا من NEEDS CHECK في المصدر الرسمي.</li><li>استخدم الجمل المعاد صياغتها بدل الأصلية.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>جدول بكل ادعاء في النص وحالته، مع أخطر 5 ادعاءات وصياغة آمنة لها.</p>
+<div class="note"><b>انتبه</b><br>البرومت يقلل الخطأ لكنه ما يلغيه. أي رقم كود يدخل وثيقة رسمية لازم تشوفه بعينك في الكود نفسه.</div>
+<h2>نصيحة محترف</h2><p>شغّل هذا البرومت في محادثة جديدة، مو في نفس المحادثة اللي كتبت النص. المحادثة الجديدة ما تنحاز لكلامها السابق.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/09/">من بيانات المشروع إلى تقرير فني</a></li></ul>
+<a class="open" href="/#p-004">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في الذكاء الاصطناعي في شغل المعماري</h2><ul class="grid"><li><a href="/p/001/">
+<span class="n">001 · الذكاء الاصطناعي في شغل المعماري</span>
+<span class="t">Projects: ذاكرة المشروع</span>
+<span class="d">ملفات المشروع (البرنامج، الكود، ملاحظات العميل) في مكان واحد، وكل محادثة تبدأ وهي فاهمة.</span></a></li><li><a href="/p/002/">
+<span class="n">002 · الذكاء الاصطناعي في شغل المعماري</span>
+<span class="t">مساعد مخصص يطبق هوية مكتبك على أي عرض</span>
+<span class="d">Skill مخصص في Claude فيه ألوانك وخطوطك وقواعد البورد، وأي عرض تطلبه يطلع بهويتك تلقائيًا بدون ما تشرح كل مرة.</span></a></li><li><a href="/p/003/">
+<span class="n">003 · الذكاء الاصطناعي في شغل المعماري</span>
+<span class="t">مولّد البرومت المعماري: كلود يسألك ثم يكتب البرومت</span>
+<span class="d">بدل ما تكتب برومت من الصفر، كلود يقابلك بأسئلة محددة عن المهمة، ثم يكتب لك برومت مفصّل جاهز للنسخ.</span></a></li><li><a href="/p/005/">
+<span class="n">005 · الذكاء الاصطناعي في شغل المعماري</span>
+<span class="t">استخراج بيانات الكتالوجات وملفات PDF إلى جدول</span>
+<span class="d">يطلّع المواصفات الفنية من كتالوجات المنتجات أو جداول PDF ويرتّبها في جدول موحّد قابل للمقارنة.</span></a></li><li><a href="/p/006/">
+<span class="n">006 · الذكاء الاصطناعي في شغل المعماري</span>
+<span class="t">مستشار اختيار أداة الذكاء الاصطناعي لمهمة محددة</span>
+<span class="d">بدل ما تجرّب عشر أدوات، تعطيه مهمتك وقيودك ويعطيك مقارنة واضحة وأفضل خيار مع البديل.</span></a></li><li><a href="/p/007/">
+<span class="n">007 · الذكاء الاصطناعي في شغل المعماري</span>
+<span class="t">صورة السبورة أو سكتش الاجتماع ← ملاحظات ومهام منظمة</span>
+<span class="d">تصوّر السبورة أو ورقة الاجتماع، وكلود يحوّلها لملاحظات مرتبة وقرارات ومهام بأسماء ومواعيد.</span></a></li></ul>
+<p class="crumb"><a href="/p/003/">السابق: مولّد البرومت المعماري: كلود يسألك ثم يكتب البرومت</a> · <a href="/p/005/">التالي: استخراج بيانات الكتالوجات وملفات PDF إلى جدول</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

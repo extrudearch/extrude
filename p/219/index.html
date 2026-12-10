@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>مقارنة عروض المقاولين وتسويتها (Bid Levelling) — برومت معماري | اكسترود</title>
+<meta name="description" content="يقارن عروض ‎3‎–‎6‎ مقاولين بندًا بندًا: الأسعار الشاذة، البنود الناقصة، الاستثناءات والتحفظات — ويطلّع مقارنة عادلة وتوصية. — Claude، Excel · متقدم ·…">
+<link rel="canonical" href="https://extrudearch.com/p/219/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/219/">
+<meta property="og:title" content="مقارنة عروض المقاولين وتسويتها (Bid Levelling) — برومت معماري | اكسترود">
+<meta property="og:description" content="يقارن عروض ‎3‎–‎6‎ مقاولين بندًا بندًا: الأسعار الشاذة، البنود الناقصة، الاستثناءات والتحفظات — ويطلّع مقارنة عادلة وتوصية. — Claude، Excel · متقدم ·…">
+<meta property="og:image" content="https://extrudearch.com/img/s/21.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/21/">جداول الكميات والحصر</a> <span>/</span> <span>برومت 219</span></nav>
+<h1>مقارنة عروض المقاولين وتسويتها (Bid Levelling)</h1>
+<p class="lede">يقارن عروض ‎3‎–‎6‎ مقاولين بندًا بندًا: الأسعار الشاذة، البنود الناقصة، الاستثناءات والتحفظات — ويطلّع مقارنة عادلة وتوصية.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Excel</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>يوم إلى يومين</b></li>
+<li>القسم <b>جداول الكميات والحصر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>مقارنة الإجمالي فقط تخدع: المقاول الأرخص غالبًا مستثني بنود أو مسعّر أقل من المعقول ويرجع بأوامر تغيير.</p>
+<h2>المدخلات المطلوبة</h2><p>العروض (إكسل أو PDF) بنفس هيكل الـ BOQ، والتقدير الداخلي إن وجد.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Compare [N] contractor bids for [PROJECT/PACKAGE]. Attached: priced BOQs and cover letters. Our pre-tender estimate: [ATTACH or none].
+
+1. Normalise: map each bid to the same BOQ structure; list items priced as &quot;included&quot;, &quot;excluded&quot;, &quot;by others&quot;, or left blank.
+2. Line-item comparison: for each item show all rates, the median, and flag rates &lt; 70% or &gt; 130% of the median (or our estimate).
+3. Qualifications/exclusions in cover letters: list them per bidder and estimate their cost impact to level bids (as [AMOUNT] placeholders where needed).
+4. Levelled totals: original total → adjustments (missing items at median rate, exclusions) → levelled total.
+5. Non-price criteria table: programme, method statement, experience, financial capacity, HSE (scores I'll fill or from submitted data).
+6. Recommendation with risks, and a list of clarification questions per bidder before award.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ارفق العروض بنفس هيكل البنود.</li><li>راجع التحفظات في خطابات العرض.</li><li>احسب التسوية للبنود الناقصة.</li><li>أرسل أسئلة الاستيضاح قبل الترسية.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>مقارنة بندية بالأسعار الشاذة، تحفظات كل مقاول، إجماليات مُسوّاة، تقييم غير سعري، وتوصية وأسئلة.</p>
+<div class="note"><b>انتبه</b><br>قرار الترسية مسؤولية المالك والاستشاري وفق نظام التعاقد؛ هذا تحليل مساعد.</div>
+<h2>نصيحة محترف</h2><p>البنود المسعّرة أقل من 70٪ من المتوسط تسمى «تسعير غير متوازن». اسأل عنها كتابيًا قبل الترسية دائمًا.</p>
+
+
+<h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/11/">من المخططات المعمارية إلى إعداد BOQ</a></li></ul>
+<a class="open" href="/#p-219">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في جداول الكميات والحصر</h2><ul class="grid"><li><a href="/p/213/">
+<span class="n">213 · جداول الكميات والحصر</span>
+<span class="t">كميات من موديل الريفيت</span>
+<span class="d">خرسانة وحديد ومساحات بلوك من الموديل مباشرة.</span></a></li><li><a href="/p/214/">
+<span class="n">214 · جداول الكميات والحصر</span>
+<span class="t">حصر كميات من المخطط</span>
+<span class="d">أطوال ومساحات الجدران والأرضيات وعدد الأبواب والشبابيك.</span></a></li><li><a href="/p/215/">
+<span class="n">215 · جداول الكميات والحصر</span>
+<span class="t">مراجعة جدول الكميات مقابل المخططات</span>
+<span class="d">يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود…</span></a></li><li><a href="/p/216/">
+<span class="n">216 · جداول الكميات والحصر</span>
+<span class="t">قالب BOQ في إكسل بالمعادلات والملخصات</span>
+<span class="d">يصمم قالب BOQ احترافي: أقسام، أكواد، وصف، وحدة، كمية، سعر، مجموع، ملخص حسب القسم، ونسخة تسعير للمقاولين — مع…</span></a></li><li><a href="/p/217/">
+<span class="n">217 · جداول الكميات والحصر</span>
+<span class="t">تقدير تكلفة مبدئي بالمتر المربع</span>
+<span class="d">تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح.</span></a></li><li><a href="/p/218/">
+<span class="n">218 · جداول الكميات والحصر</span>
+<span class="t">هندسة القيمة: بدائل توفير بدون خسارة الفكرة</span>
+<span class="d">يقترح بدائل هندسة قيمة لبنود المشروع الأعلى تكلفة: التوفير المتوقع، الأثر على التصميم والأداء والصيانة،…</span></a></li></ul>
+<p class="crumb"><a href="/p/218/">السابق: هندسة القيمة: بدائل توفير بدون خسارة الفكرة</a> · <a href="/p/220/">التالي: كتابة أوصاف بنود BOQ احترافية</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

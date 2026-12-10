@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>كواسر شمس بارامترية — برومت معماري | اكسترود</title>
+<meta name="description" content="عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع. — Rhino + Grasshopper، Ladybug، Claude · متقدم · راينو وقراسهوبر">
+<link rel="canonical" href="https://extrudearch.com/p/091/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/091/">
+<meta property="og:title" content="كواسر شمس بارامترية — برومت معماري | اكسترود">
+<meta property="og:description" content="عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع. — Rhino + Grasshopper، Ladybug، Claude · متقدم · راينو وقراسهوبر">
+<meta property="og:image" content="https://extrudearch.com/img/hf/a60a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/09/">راينو وقراسهوبر</a> <span>/</span> <span>برومت 091</span></nav>
+<h1>كواسر شمس بارامترية</h1>
+<p class="lede">عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع.</p>
+<ul class="meta">
+<li>الأداة <b>Rhino + Grasshopper، Ladybug، Claude</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>‎2‎–‎3‎ أيام</b></li>
+<li>القسم <b>راينو وقراسهوبر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>عند تصميم الواجهة الجنوبية أو الغربية، ولما تحتاج تبرير تقني لشكل الكواسر قدام المالك.</p>
+<h2>المدخلات المطلوبة</h2><p>واجهة مسطّحة.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Generate vertical louvers on the south facade: depth varies from 20 to 60 cm based on solar exposure, spacing 40 cm, rotation 0 to 35 degrees. Output Rhino geometry and a CSV of each louver's depth and angle for fabrication.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>ابنِ سطح الواجهة في Rhino.</li><li>شغّل تحليل الشمس بـ Ladybug للحصول على خريطة التعرّض.</li><li>اربطها بعمق وزاوية كل كاسر.</li><li>صدّر CSV للتصنيع.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>كواسر متدرّجة + جدول تصنيع.</p>
+<div class="note"><b>انتبه</b><br>المنطق دقيق بالكود. ربطه بتحليل شمس حقيقي يكون عبر Ladybug.</div>
+<h2>نصيحة محترف</h2><p>اطلب جدول التصنيع CSV من البداية. الكواسر المتدرّجة تنكسر عند التنفيذ لو ما طلع كل كاسر برقم ومقاس واضح للمصنع.</p>
+
+<h2>الصور</h2><div class="shots"><figure><img src="/img/hf/a09a169.jpg" alt="قبل: واجهة بدون كواسر" loading="lazy" width="720" height="405"><figcaption>قبل: واجهة بدون كواسر</figcaption></figure><figure><img src="/img/hf/a60a.jpg" alt="بعد: كواسر متدرّجة" loading="lazy" width="720" height="405"><figcaption>بعد: كواسر متدرّجة</figcaption></figure></div>
+
+<a class="open" href="/#p-091">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في راينو وقراسهوبر</h2><ul class="grid"><li><a href="/p/089/">
+<span class="n">089 · راينو وقراسهوبر</span>
+<span class="t">برج ملتوي بارامتري في Rhino</span>
+<span class="d">برج بالتواء وزعانف وتقسيم واجهة، من بارامترات تتغيّر بسطر.</span></a></li><li><a href="/p/090/">
+<span class="n">090 · راينو وقراسهوبر</span>
+<span class="t">تعريف Grasshopper</span>
+<span class="d">توصف المنطق البارامتري و Claude يبنيه داخل Grasshopper.</span></a></li><li><a href="/p/092/">
+<span class="n">092 · راينو وقراسهوبر</span>
+<span class="t">مشربية ونقوش هندسية إسلامية</span>
+<span class="d">نقوش 8 و 12 رأس كخطوط مغلقة جاهزة للقص بالليزر أو CNC.</span></a></li><li><a href="/p/093/">
+<span class="n">093 · راينو وقراسهوبر</span>
+<span class="t">راينو ↔ ريفيت (Rhino.Inside.Revit)</span>
+<span class="d">Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت.</span></a></li><li><a href="/p/094/">
+<span class="n">094 · راينو وقراسهوبر</span>
+<span class="t">تقسيم سطح حر إلى ألواح قابلة للتصنيع</span>
+<span class="d">يقسّم سطح واجهة أو سقف حر إلى ألواح، يفحص استواءها، يجمّع المتشابه في أنواع، ويطلّع جدول ألواح بأرقام وأبعاد…</span></a></li><li><a href="/p/095/">
+<span class="n">095 · راينو وقراسهوبر</span>
+<span class="t">تفريد الأسطح لملفات القص بالليزر والمجسمات</span>
+<span class="d">يفرّد قطع المجسم أو الواجهة، يضيف أرقام ولسانات لصق، يرتبها على ألواح بمقاس الخامة، ويطلّع ملفات قص جاهزة.</span></a></li></ul>
+<p class="crumb"><a href="/p/090/">السابق: تعريف Grasshopper</a> · <a href="/p/092/">التالي: مشربية ونقوش هندسية إسلامية</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>

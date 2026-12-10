@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>شبكة إنشائية ومواقع أعمدة لكتلة حرة — برومت معماري | اكسترود</title>
+<meta name="description" content="يولّد شبكة محاور مقترحة ومواقع أعمدة داخل كتلة بشكل غير منتظم، مع مراعاة البحور القصوى والمواقف والقلب — كبداية للتنسيق مع الإنشائي. — Claude، Rhino…">
+<link rel="canonical" href="https://extrudearch.com/p/098/">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="اكسترود EXTRUDE">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://extrudearch.com/p/098/">
+<meta property="og:title" content="شبكة إنشائية ومواقع أعمدة لكتلة حرة — برومت معماري | اكسترود">
+<meta property="og:description" content="يولّد شبكة محاور مقترحة ومواقع أعمدة داخل كتلة بشكل غير منتظم، مع مراعاة البحور القصوى والمواقف والقلب — كبداية للتنسيق مع الإنشائي. — Claude، Rhino…">
+<meta property="og:image" content="https://extrudearch.com/img/c/098.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body><header class="pnav"><div class="in">
+<a class="pbrand" href="/">EXTRUDE</a>
+<nav aria-label="أقسام الموقع">
+<a href="/library/">المكتبة</a><a href="/sections/">الأقسام</a><a href="/flows/">مسارات العمل</a><a href="/files/">الملفات</a><a href="/kit/">العدّة</a><a href="/res/">الموارد</a><a href="/learn/">الكورسات</a>
+</nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="المسار"><a href="/">اكسترود</a> <span>/</span> <a href="/library/">المكتبة</a> <span>/</span> <a href="/s/09/">راينو وقراسهوبر</a> <span>/</span> <span>برومت 098</span></nav>
+<h1>شبكة إنشائية ومواقع أعمدة لكتلة حرة</h1>
+<p class="lede">يولّد شبكة محاور مقترحة ومواقع أعمدة داخل كتلة بشكل غير منتظم، مع مراعاة البحور القصوى والمواقف والقلب — كبداية للتنسيق مع الإنشائي.</p>
+<ul class="meta">
+<li>الأداة <b>Claude، Rhino Python / Grasshopper</b></li>
+<li>المستوى <b>متقدم</b></li>
+<li>الوقت الموفّر <b>نصف يوم</b></li>
+<li>القسم <b>راينو وقراسهوبر</b></li>
+</ul>
+<h2>المشكلة اللي يحلّها</h2><p>الكتل الحرة تُصمم بدون أي تفكير إنشائي، ثم يرجع المهندس الإنشائي بأعمدة في نص الفراغات المهمة.</p>
+<h2>المدخلات المطلوبة</h2><p>مسقط الكتلة (خطوط مغلقة لكل دور)، البحر المستهدف، وموقع القلب والمواقف إن وجدت.</p>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Rhino 8. Floor outlines are closed curves on layers [LEVEL-xx]. Core outline on [CORE]. Target structural grid spacing [7.5–8.4 m] (parking-friendly if basement: [8.1 m] for 3 cars), max cantilever [m].
+
+Write a Rhino Python / GH Python script that:
+1. Proposes an orthogonal grid aligned to the dominant edge direction of the floor plate (detect it), with grid lines named A,B,C… and 1,2,3…
+2. Adapts spacing to fit the outline with minimal leftover bays, within [min–max] span.
+3. Places columns at grid intersections that fall inside ALL stacked floor outlines (vertical continuity), flags intersections inside only some floors (transfer risk).
+4. Removes columns inside the core and within [m] of the core wall; marks cantilevers longer than the max.
+5. Outputs: grid layer, column points/circles [600 mm], a CSV of columns with grid ref and continuity status, and a report of transfer risks.
+6. Suggest 2 alternative grids (rotated / different spacing) with column count and transfer count for comparison.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>رتّب مخططات الأدوار كخطوط مغلقة في طبقات مستقلة.</li><li>حدد البحور حسب الاستخدام (مواقف، مكاتب، سكني).</li><li>شغّل السكربت وراجع مواقع خطر التحويل.</li><li>ناقش البدائل مع المهندس الإنشائي مبكرًا.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>شبكة محاور مقترحة، أعمدة مستمرة رأسيًا، تقرير بمخاطر التحويل، وبديلان للمقارنة.</p>
+<div class="note"><b>انتبه</b><br>هذا اقتراح تنسيقي مبدئي. التصميم الإنشائي والأبعاد مسؤولية المهندس الإنشائي.</div>
+<h2>نصيحة محترف</h2><p>عمود في البدروم لازم يحترم مقاس المواقف. اطلب حساب «عدد المواقف لكل بحر» كمعيار مقارنة بين الشبكات.</p>
+
+
+
+<a class="open" href="/#p-098">افتح البرومت في المكتبة التفاعلية</a>
+<h2>برومتات مشابهة في راينو وقراسهوبر</h2><ul class="grid"><li><a href="/p/089/">
+<span class="n">089 · راينو وقراسهوبر</span>
+<span class="t">برج ملتوي بارامتري في Rhino</span>
+<span class="d">برج بالتواء وزعانف وتقسيم واجهة، من بارامترات تتغيّر بسطر.</span></a></li><li><a href="/p/090/">
+<span class="n">090 · راينو وقراسهوبر</span>
+<span class="t">تعريف Grasshopper</span>
+<span class="d">توصف المنطق البارامتري و Claude يبنيه داخل Grasshopper.</span></a></li><li><a href="/p/091/">
+<span class="n">091 · راينو وقراسهوبر</span>
+<span class="t">كواسر شمس بارامترية</span>
+<span class="d">عمق وزاوية كل كاسر حسب التعرّض للشمس + جدول للتصنيع.</span></a></li><li><a href="/p/092/">
+<span class="n">092 · راينو وقراسهوبر</span>
+<span class="t">مشربية ونقوش هندسية إسلامية</span>
+<span class="d">نقوش 8 و 12 رأس كخطوط مغلقة جاهزة للقص بالليزر أو CNC.</span></a></li><li><a href="/p/093/">
+<span class="n">093 · راينو وقراسهوبر</span>
+<span class="t">راينو ↔ ريفيت (Rhino.Inside.Revit)</span>
+<span class="d">Rhino و Grasshopper يشتغلون داخل Revit: واجهة بارامترية تنزل كعناصر Revit حقيقية بدل استيراد شكل ميت.</span></a></li><li><a href="/p/094/">
+<span class="n">094 · راينو وقراسهوبر</span>
+<span class="t">تقسيم سطح حر إلى ألواح قابلة للتصنيع</span>
+<span class="d">يقسّم سطح واجهة أو سقف حر إلى ألواح، يفحص استواءها، يجمّع المتشابه في أنواع، ويطلّع جدول ألواح بأرقام وأبعاد…</span></a></li></ul>
+<p class="crumb"><a href="/p/097/">السابق: مساقط وقطاعات نظيفة من راينو بأوزان خطوط</a> · <a href="/p/099/">التالي: واجهة مثقبة بنقاط جذب أو صورة</a></p>
+</main>
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<p class="sig">اكسترود يحلّك الموضوع</p>
+<p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
+<p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
+</div></footer>
+</body>
+</html>
