@@ -1904,20 +1904,20 @@ function showRes(){
    الحالة تُحسب تلقائيًا من تاريخ اليوم — ما تحتاج تعدّلها بنفسك */
 const CRS=[
  {id:'revit-pro',img:'img/h/105.webp',
-  ar:'كورس الريفيت المعماري — من الصفر إلى الاحتراف',en:'Architectural Revit — Zero to Pro',
-  sub:'تصميم وإخراج المشاريع المعمارية باستخدام Revit و D5 Render، بمشروع كامل تنفّذه معنا',
-  sen:'Design and present architectural projects with Revit and D5 Render, building one complete project with us',
-  start:'2026-12-26',days:10,h:'18:00',h2:'20:00',
-  price:229,lv:'من الصفر',lven:'Beginner to pro',soft:['Revit','D5 Render'],lg:['revit','d5'],reg:'https://tally.so/r/b5DRee',
-  pts:['جلسات مباشرة تفاعلية، مو تسجيلات','ريفيت وD5 رندر في دفعة واحدة','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','شهادة حضور'],
-  pen:['Live interactive sessions, not recordings','Revit and D5 Render in one cohort','The full recorded course included free','Lifetime access to the recordings','Attendance certificate']},
+  ar:'كورس الريفيت والإظهار المعماري — من الصفر إلى الاحتراف',en:'Architectural Revit & Presentation — Zero to Pro',
+  sub:'من الموديل إلى اللوحة: نمذجة المشروع في Revit، واستخراج المساقط والواجهات والقطاعات، ورندر أساسي في D5، ثم معالجة وإخراج اللوحات في Photoshop — بمشروع كامل تنفّذه معنا',
+  sen:'From model to board: build the project in Revit, extract plans, elevations and sections, render the basics in D5, then post-process and lay out the boards in Photoshop — on one complete project you build with us',
+  start:'2026-12-26',days:12,h:'18:00',h2:'20:00',
+  price:259,lv:'من الصفر',lven:'Beginner to pro',soft:['Revit','D5 Render','Photoshop'],lg:['revit','d5','photoshop'],reg:'https://tally.so/r/b5DRee',
+  pts:['جلسات مباشرة تفاعلية، مو تسجيلات','النمذجة والمخرجات والإظهار في دفعة واحدة','أساسيات D5 للرندر — والاحتراف في كورس الرندر','لوحة عرض كاملة تطلع فيها من الكورس','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','شهادة حضور'],
+  pen:['Live interactive sessions, not recordings','Modeling, documentation and presentation in one cohort','D5 rendering basics — the pro level is in the rendering course','You leave with a complete presentation board','The full recorded course included free','Lifetime access to the recordings','Attendance certificate']},
  {id:'d5-pro',img:'img/h/081.webp',
   ar:'كورس الرندر الاحترافي — من الصفر إلى الاحتراف',en:'Professional Rendering — Zero to Pro',
-  sub:'إخراج ورندر المشاريع المعمارية بـD5 Render وأدوات الذكاء الاصطناعي — إعداد المشهد والخامات والإضاءة، وصولًا لصور وفيديوهات واقعية جاهزة لبورتفوليوك',
+  sub:'المستوى الاحترافي في D5 Render وأدوات الذكاء الاصطناعي — إعداد المشهد والخامات والإضاءة والكاميرات، وصولًا لصور وفيديوهات واقعية جاهزة لبورتفوليوك. يكمل من حيث انتهى كورس الريفيت والإظهار',
   sen:'Render and present architectural projects with D5 Render and AI tools — scene setup, materials and lighting, through to photorealistic images and videos ready for your portfolio',
   start:'2027-01-08',days:6,h:'18:30',h2:'20:00',
   price:129,lv:'من الصفر',lven:'Beginner to pro',soft:['D5 Render','Higgsfield'],lg:['d5','higgsfield'],reg:'https://tally.so/r/Pdev1Q',
-  pts:['رندر تقليدي وذكاء اصطناعي في كورس واحد','يبدأ بعد كورس الريفيت مباشرة','رندرات خارجية وداخلية، صور وفيديو','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','المقاعد محدودة'],
+  pts:['رندر تقليدي وذكاء اصطناعي في كورس واحد','يبدأ بعد كورس الريفيت والإظهار مباشرة','رندرات خارجية وداخلية، صور وفيديو','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','المقاعد محدودة'],
   pen:['Classic rendering and AI in one course','Starts right after the Revit course','Exterior and interior renders, stills and video','The full recorded course included free','Lifetime access to the recordings','Limited seats']},
  {id:'ai-arch',img:'img/h/132.webp',
   ar:'كورس الذكاء الاصطناعي للمعماريين',en:'AI for Architects',
@@ -2028,7 +2028,7 @@ function cImg(c){
    ${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy" decoding="async">`:''}
    <span class="cbg s-${s2}">${CICO[s2]||''}${T(CSL[s2])}</span>
    ${s2==='tba'?`<span class="clk">${CLOCK}<b>${T('سيتم إطلاق الكورس قريبًا')}</b><small>${esc(cSub(c))}</small></span>`:''}
-   ${(c.lg||[]).length?`<span class="clg">${c.lg.slice(0,2).map((g,i)=>`<img src="img/apps/${esc(g)}.webp" alt="${esc(c.soft[i]||'')}" loading="lazy" decoding="async">`).join('')}</span>`:''}
+   ${(c.lg||[]).length?`<span class="clg">${c.lg.slice(0,3).map((g,i)=>`<img src="img/apps/${esc(g)}.webp" alt="${esc(c.soft[i]||'')}" loading="lazy" decoding="async">`).join('')}</span>`:''}
   </div>`;}
 function crsCard(c){
   const s2=cStat(c),live=['open','soon','last'].includes(s2);
