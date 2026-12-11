@@ -1940,6 +1940,8 @@ const CORD=['open','last','soon','run','tba','done'];
 function cD(str,add){const p=str.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+(add||0)))}
 const cMin=t=>{const x=String(t).split(':');return (+x[0])*60+(+(x[1]||0))};
 const cDur=c=>cMin(c.h2)-cMin(c.h);
+function hw(n){if(LANG==='en')return n+' hours';const x=Math.floor(+n);
+  return x===1?'ساعة':x===2?'ساعتان':(x>=3&&x<=10)?cNum(n)+' ساعات':cNum(n)+' ساعة';}
 const cHrs=c=>{const m=cDur(c)*c.days;return m%60?(m/60).toFixed(1).replace(/\.0$/,''):String(m/60)};
 function cStart(c){return c.start?new Date(c.start+'T'+c.h+':00+03:00'):null}
 const COFF=5; /* الجمعة راحة */
@@ -1969,10 +1971,16 @@ function cRange(c){
   const yr=b.getUTCFullYear()!==a.getUTCFullYear()?' '+cNum(b.getUTCFullYear()):'';
   return cFD(a,true)+' – '+cFD(b,false)+yr;}
 function cTime(c){
-  const f=t=>{const[H,M]=t.split(':').map(Number);
-    if(LANG==='en')return((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' AM':' PM');
-    return ar((H%12)||12)+(M?':'+ar(String(M).padStart(2,'0')):'')+(H<12?' صباحًا':' مساءً')};
-  return f(c.h)+' – '+f(c.h2);}
+  const P=t=>{const x=t.split(':').map(Number);return{H:x[0],M:x[1]||0}};
+  const a=P(c.h),b=P(c.h2);
+  const hm=o=>((o.H%12)||12)+':'+String(o.M).padStart(2,'0');
+  const am=o=>o.H<12;
+  if(LANG==='en'){
+    const sfx=o=>am(o)?' AM':' PM';
+    return am(a)===am(b)?hm(a)+' – '+hm(b)+sfx(b):hm(a)+sfx(a)+' – '+hm(b)+sfx(b);}
+  const sfx=o=>am(o)?' صباحًا':' مساءً';
+  const A=ar(hm(a)),B=ar(hm(b));
+  return am(a)===am(b)?A+' – '+B+sfx(b):A+sfx(a)+' – '+B+sfx(b);}
 function cTitle(c){return LANG==='en'?c.en:c.ar}
 function cSub(c){return LANG==='en'?c.sen:c.sub}
 function cPts(c){return(LANG==='en'?c.pen:c.pts)||[]}
@@ -2015,9 +2023,10 @@ function cRow(c){
   const tot=c.start?cHrs(c):0;
   const lv=LANG==='en'?c.lven:c.lv;
   return `<div class="crw">
-   ${tot?`<span>${IC2.clock}${esc(cNum(tot)+' '+T('ساعة'))}</span>`:''}
+   ${tot?`<span>${IC2.clock}${esc(hw(tot))}</span>`:''}
    ${lv?`<span>${IC2.lvl}${esc(lv)}</span>`:''}
    ${c.start?`<span>${IC2.cal}${esc(cFD(cD(c.start,0),false))}</span>`:''}
+   ${c.start?`<span>${IC2.clock}${esc(cTime(c))}</span>`:''}
    ${c.start?`<span>${IC2.cal}${T('يوميًا عدا الجمعة')}</span>`:''}
   </div>`;}
 const IC2={clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>',
