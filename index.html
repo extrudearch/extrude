@@ -1915,7 +1915,7 @@ const CRS=[
   ar:'كورس الرندر الاحترافي — من الصفر إلى الاحتراف',en:'Professional Rendering — Zero to Pro',
   sub:'المستوى الاحترافي في D5 Render وأدوات الذكاء الاصطناعي — إعداد المشهد والخامات والإضاءة والكاميرات، وصولًا لصور وفيديوهات واقعية جاهزة لبورتفوليوك. يكمل من حيث انتهى كورس الريفيت والإظهار',
   sen:'Render and present architectural projects with D5 Render and AI tools — scene setup, materials and lighting, through to photorealistic images and videos ready for your portfolio',
-  start:'2027-01-12',days:6,h:'18:30',h2:'20:00',
+  start:'2027-01-14',days:6,h:'18:30',h2:'20:00',
   price:129,lv:'من الصفر',lven:'Beginner to pro',soft:['D5 Render','Higgsfield'],lg:['d5','higgsfield'],reg:'https://tally.so/r/Pdev1Q',
   pts:['رندر تقليدي وذكاء اصطناعي في كورس واحد','يبدأ بعد أربعة أيام من نهاية كورس الريفيت والإظهار','رندرات خارجية وداخلية، صور وفيديو','الكورس المسجل كاملًا مجانًا مع الدفعة','وصول للتسجيلات مدى الحياة','المقاعد محدودة'],
   pen:['Classic rendering and AI in one course','Starts four days after the Revit & Presentation course ends','Exterior and interior renders, stills and video','The full recorded course included free','Lifetime access to the recordings','Limited seats']},
@@ -1942,8 +1942,13 @@ const cMin=t=>{const x=String(t).split(':');return (+x[0])*60+(+(x[1]||0))};
 const cDur=c=>cMin(c.h2)-cMin(c.h);
 const cHrs=c=>{const m=cDur(c)*c.days;return m%60?(m/60).toFixed(1).replace(/\.0$/,''):String(m/60)};
 function cStart(c){return c.start?new Date(c.start+'T'+c.h+':00+03:00'):null}
-function cEnd(c){const a=cStart(c);if(!a)return null;
-  return new Date(a.getTime()+(c.days-1)*864e5+cDur(c)*6e4)}
+const COFF=5; /* الجمعة راحة */
+function cLast(c){/* تاريخ آخر جلسة، مع تخطي الجمع */
+  const a=cStart(c);if(!a)return null;
+  let d=new Date(a.getTime()),n=1;
+  while(n<c.days){d=new Date(d.getTime()+864e5);if(d.getUTCDay()!==COFF)n++}
+  return d}
+function cEnd(c){const d=cLast(c);return d?new Date(d.getTime()+cDur(c)*6e4):null}
 function cStat(c){
   const a=cStart(c);if(!a)return'tba';
   const now=Date.now();
@@ -1959,7 +1964,8 @@ function cFD(d,wd){
   return (wd?dy+(LANG==='en'?', ':'، '):'')+n+' '+mo;}
 function cRange(c){
   if(!c.start)return T('التاريخ يُعلن قريبًا');
-  const a=cD(c.start,0),b=cD(c.start,c.days-1);
+  const a=cD(c.start,0),L=cLast(c),
+        b=L?new Date(Date.UTC(L.getUTCFullYear(),L.getUTCMonth(),L.getUTCDate())):cD(c.start,c.days-1);
   const yr=b.getUTCFullYear()!==a.getUTCFullYear()?' '+cNum(b.getUTCFullYear()):'';
   return cFD(a,true)+' – '+cFD(b,false)+yr;}
 function cTime(c){
@@ -2012,6 +2018,7 @@ function cRow(c){
    ${tot?`<span>${IC2.clock}${esc(cNum(tot)+' '+T('ساعة'))}</span>`:''}
    ${lv?`<span>${IC2.lvl}${esc(lv)}</span>`:''}
    ${c.start?`<span>${IC2.cal}${esc(cFD(cD(c.start,0),false))}</span>`:''}
+   ${c.start?`<span>${IC2.cal}${T('يوميًا عدا الجمعة')}</span>`:''}
   </div>`;}
 const IC2={clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>',
  lvl:'<svg viewBox="0 0 24 24"><path d="M6 19v-5M12 19V8M18 19v-9"/></svg>',
