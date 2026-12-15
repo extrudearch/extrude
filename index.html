@@ -2378,15 +2378,13 @@ function bItem(it){
 function buyBundle(code,btn){
   const b=BNDL.find(x=>x.code===code);if(!b)return;
   const items=b.items.map(bItem).filter(Boolean),fixed=items.filter(x=>!x.alt).filter(x=>x.u),hasAlt=items.some(x=>x.alt);
-  let opened=0,blocked=false;
-  fixed.forEach(x=>{const w=window.open(x.u,'_blank');if(w){opened++}else{blocked=true}});
+  if(!fixed.length)return;
+  const sorted=[...fixed].sort((a,b2)=>(b2.price||0)-(a.price||0)),main=sorted[0],rest=fixed.filter(x=>x!==main);
+  rest.forEach(x=>{try{window.open(x.u,'_blank')}catch(e){}});
   (async()=>{try{await navigator.clipboard.writeText(code)}catch(e){}})();
-  if(btn){const o=btn.innerHTML;btn.classList.add('ok');btn.textContent=T('فتحنا المنتجات لك');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('ok')},2200)}
-  if(blocked&&opened<fixed.length){
-   toast(T('المتصفح منع فتح بعض التبويبات — اسمح بالنوافذ المنبثقة لهذا الموقع وجرّب مرة ثانية، أو اضغط على كل منتج بالأسفل. نسخنا لك كود الخصم.'));
-  }else{
-   toast(hasAlt?T('فتحنا منتجات الباقة في تبويبات ونسخنا كود الخصم — أضفها للسلة، واخترِ ملف المشروع اللي يناسبك من القائمة فوق، وطبّق الكود عند الدفع.'):T('فتحنا منتجات الباقة في تبويبات ونسخنا كود الخصم — أضفها للسلة وطبّق الكود عند الدفع.'));
-  }
+  if(btn){const o=btn.innerHTML;btn.classList.add('ok');btn.textContent=T('كود الخصم انتسخ — جاري تحويلك');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('ok')},2400)}
+  toast(hasAlt?T('ناخذك لأول منتج بالباقة — نسخنا كود الخصم لك. بعد ما تضيفه للسلة، ارجع هنا وضيف باقي منتجات الباقة (وملف المشروع اللي يناسبك) من القائمة فوق قبل لا تدفع، وطبّق الكود عند الدفع.'):T('ناخذك لأول منتج بالباقة — نسخنا كود الخصم لك. بعد ما تضيفه للسلة، ارجع هنا وضيف باقي منتجات الباقة من القائمة فوق قبل لا تدفع، وطبّق الكود عند الدفع.'));
+  setTimeout(()=>{window.location.href=main.u},1500);
 }
 function bPrice(b){
   const items=b.items.map(bItem).filter(Boolean),fixed=items.filter(x=>!x.alt),alts=items.filter(x=>x.alt),
