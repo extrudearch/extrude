@@ -1134,13 +1134,21 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
 .bqs a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,11,13,.96) 2%,rgba(10,11,13,.6) 42%,rgba(10,11,13,.08) 78%)}
 .bqs a:hover>img{transform:scale(1.06)}
 .bqpct{position:absolute;z-index:2;top:14px;inset-inline-start:14px;display:inline-flex;align-items:center;font-weight:800;font-size:13px;letter-spacing:.01em;color:var(--obt);background:var(--ob);border-radius:999px;padding:6px 14px;box-shadow:0 4px 14px -4px rgba(0,0,0,.4)}
-.bqt{position:absolute;z-index:2;inset-inline:16px;bottom:16px;display:flex;flex-direction:column;gap:7px}
+.bqap{position:absolute;z-index:2;top:14px;inset-inline-end:14px;display:flex;align-items:center}
+.bqap img{width:28px;height:28px;border-radius:9px;background:#fff;padding:4px;box-shadow:0 3px 10px -3px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.6)}
+.bqap img:not(:first-child){margin-inline-start:-10px}
+.bqt{position:absolute;z-index:2;inset-inline:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.bqt i{font-style:normal;font-size:12px;font-weight:700;color:var(--hl);text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .bqt b{font-size:19px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .bqprice{font-size:13px;font-weight:600;color:rgba(244,242,238,.82)}
 .bqprice bdi{font-size:16px;font-weight:800;color:#fff}
-.bqcode{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:2px;background:rgba(255,255,255,.13);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px 6px 10px}
+.bqcta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px}
+.bqcode{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px 6px 10px}
 .bqcode svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bqcode code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;font-weight:800;letter-spacing:.03em;color:#fff;direction:ltr}
+.bqarrow{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--obt);background:var(--ob);border-radius:999px;padding:6px 11px 6px 8px;white-space:nowrap}
+.bqarrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bqs a:hover .bqarrow{background:var(--ink);color:var(--bg)}
 @media (max-width:860px){.bqs{grid-template-columns:repeat(2,minmax(0,1fr))}.bqs a{aspect-ratio:3/4}}
 @media (max-width:560px){.bqs{grid-template-columns:minmax(0,1fr)}.bqs a{aspect-ratio:16/10}}
 @media (prefers-reduced-motion:reduce){.bqs a>img{transition:none}.bqs a:hover>img{transform:none}}
@@ -2342,16 +2350,19 @@ function filesHome(){
    items: {k:'file',t:'اسم المنتج كما في FL'} أو {k:'course',id:'معرف الكورس في CRS'}.
    alt:true يعني "اختر واحد من هذي" (مثل مشاريع المدرسة/المتحف/المستشفى/الفندق). */
 const BNDL=[
- {code:'RENDER25',pct:25,min:150,img:'img/h/081.webp',
+ {code:'RENDER25',pct:25,min:150,img:'img/h/081.webp',ap:['d5','sketchup','photoshop'],
   t:'باقة الإظهار',
+  tag:'احترف الإظهار المعماري',
   d:'خامات جاهزة، براشات لإخراج اللوحات، والتسجيل الكامل لكورس الرندر في D5 والذكاء الاصطناعي.',
   items:[{t:'براشات فوتوشوب'},{t:'مكتبة خامات سكتش اب'},{t:'كورس الرندر الاحترافي المسجل'}]},
- {code:'REVIT25',pct:25,min:350,img:'img/h/105.webp',
+ {code:'REVIT25',pct:25,min:350,img:'img/h/105.webp',ap:['revit','d5','sketchup','photoshop'],
   t:'باقة الريفيت الشاملة',
+  tag:'من الصفر حتى الاحتراف',
   d:'كل شي تحتاجه عشان تحترف ريفيت من الصفر: مكتبة بلوكات ضخمة، تسجيل كورس النمذجة والإخراج، تسجيل كورس الرندر، وخامات وبراشات.',
   items:[{t:'مكتبة بلوكات ريفيت'},{t:'كورس الريفيت المعماري المسجل'},{t:'كورس الرندر الاحترافي المسجل'},{t:'مكتبة خامات سكتش اب'},{t:'براشات فوتوشوب'}]},
- {code:'PROJECT20',pct:20,min:120,img:'img/h/248.webp',
+ {code:'PROJECT20',pct:20,min:120,img:'img/h/248.webp',ap:['autocad','revit','photoshop'],
   t:'باقة ملف المشروع',
+  tag:'جاهز لمشروعك الدراسي',
   d:'اختر ملف المشروع اللي يناسب مشروعك الدراسي، وضيف له الخامات والبراشات بخصم.',
   note:'اختر مشروع واحد بس من الأربعة (مدرسة أو متحف أو مستشفى أو فندق) — مو لازم تشتريهم كلهم.',
   items:[{t:'ملف المدارس',alt:1},{t:'ملف المتاحف',alt:1},{t:'ملف المستشفيات والمباني الصحية',alt:1},{t:'ملف الفنادق',alt:1},{t:'مكتبة خامات سكتش اب'},{t:'براشات فوتوشوب'}]}
@@ -2389,7 +2400,13 @@ function bqTile(b){
   return `<a href="#bundles">
    <img src="${b.img}" alt="" loading="lazy" decoding="async">
    <span class="bqpct">${T('خصم')} ${ar(b.pct)}%</span>
-   <span class="bqt"><b>${T(b.t)}</b><span class="bqprice">${T('يبدأ من')} <bdi>${after}</bdi> ${T('ر.س')}</span><span class="bqcode">${FIC.cart}<code>${b.code}</code></span></span>
+   ${b.ap?`<span class="bqap">${b.ap.map(x=>`<img src="img/apps/${x}.webp" alt="${esc(APPN[x]||x)}" title="${esc(APPN[x]||x)}" loading="lazy" decoding="async">`).join('')}</span>`:''}
+   <span class="bqt">
+    ${b.tag?`<i>${T(b.tag)}</i>`:''}
+    <b>${T(b.t)}</b>
+    <span class="bqprice">${T('يبدأ من')} <bdi>${after}</bdi> ${T('ر.س')}</span>
+    <span class="bqcta"><span class="bqcode">${FIC.cart}<code>${b.code}</code></span><span class="bqarrow">${T('شوف الباقة')}<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></span>
+   </span>
   </a>`;
 }
 function bundlesHome(){
