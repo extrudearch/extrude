@@ -1096,6 +1096,45 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
 @media (max-width:860px){.fqs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.fcd .fim>img,.fqs a>img{transition:none}.fcd:hover .fim>img,.fqs a:hover>img{transform:none}}
 
+/* ===== باقات وعروض ===== */
+.bhero .lbg img{object-position:50% 40%}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:clamp(20px,2.6vw,30px)}
+@media (max-width:980px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bcd{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.bim{position:relative;aspect-ratio:16/9;background:var(--hl);overflow:hidden}
+.bim img{width:100%;height:100%;object-fit:cover}
+.bim::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,13,.5),rgba(10,11,13,0) 55%)}
+.bpct{position:absolute;z-index:2;top:10px;inset-inline-start:10px;font-weight:800;font-size:13px;color:var(--obt);background:var(--ob);border-radius:999px;padding:4px 11px}
+.bbd{display:flex;flex-direction:column;gap:11px;padding:15px 17px 17px}
+.bbd h3{margin:0;font-size:17px;line-height:1.4}
+.bbd>p{margin:0;font-size:13.5px;color:var(--soft);line-height:1.65}
+.bitems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.bitems li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:var(--r1);background:var(--ground)}
+.bitems li svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bitems li i{font-style:normal;margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--mute);background:var(--hl);border-radius:999px;padding:2px 8px}
+.bnoteline{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:12.5px;color:var(--soft);line-height:1.6}
+.bnoteline svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.bft{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.bft .blbl{display:block;margin-bottom:2px}
+.bft b{display:block;font-size:14.5px;color:var(--ink);font-weight:800}
+.bft b .cmp{text-decoration:line-through;opacity:.5;font-weight:600;margin-inline-end:5px;font-size:13px}
+.bmin{text-align:end}
+.bmin b{font-size:13px}
+.bcode{display:flex;align-items:center;gap:8px;background:var(--ground);border:1px dashed var(--line);border-radius:var(--r1);padding:8px 10px}
+.bcl{font-size:11.5px;color:var(--mute);font-weight:700}
+.bcode code{flex:1;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--ink);direction:ltr;text-align:center}
+.bcode button{flex:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg);border:0}
+.bcode button.ok{background:#1f8a4c;color:#fff}
+.bgo{text-align:center}
+/* home band */
+.bqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bqs a{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--r3);border:1px solid var(--line);background:var(--card);text-decoration:none}
+.bqpct{align-self:flex-start;font-weight:800;font-size:12px;color:var(--obt);background:var(--ob);border-radius:999px;padding:3px 10px}
+.bqs b{font-size:14.5px;color:var(--ink);line-height:1.4}
+.bqcode{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:var(--mute);direction:ltr}
+@media (max-width:860px){.bqs{grid-template-columns:minmax(0,1fr)}}
+
 /* ===== عدّة المعماري: تجميع وهوية بصرية ===== */
 .kcrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 14px}
 .kcount{margin:0}
@@ -1131,6 +1170,7 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
    <a href="#kit" data-v="kit">الأدوات</a>
    <a href="#learn" data-v="learn">الكورسات</a>
    <a href="#files" data-v="files">الملفات</a>
+   <a href="#bundles" data-v="bundles">العروض</a>
    <a href="#sections" data-v="sections">الأقسام</a>
    <div class="more"><button id="moreB" aria-expanded="false" aria-controls="moreP">المزيد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="pop" id="moreP" hidden><a href="#res">الموارد والتحميلات<small>113 مورد في 25 قسمًا</small></a><a href="#make">تنفيذ المجسمات<small>محلات ومطابع ثلاثية الأبعاد</small></a><a href="#start">ابدأ هنا<small>طريقة الاستخدام</small></a><a href="#workflow">خريطة المراحل<small>برومت لكل مرحلة</small></a><a href="#connect">ربط كلود ببرامجك<small>8 برامج</small></a><a href="#about">عن المكتبة<small>وش داخلها</small></a></div></div>
@@ -1143,7 +1183,7 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
  </div>
 </header>
 <div class="drawer" id="drawer" hidden><div class="dpan" role="dialog" aria-label="القائمة"><div class="dh"><span class="wm"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></span><button class="ib" id="drawerX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <nav><a href="#home">الرئيسية</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#library">البرومتات</a><a href="#flows">مسارات العمل</a><a href="#kit">الأدوات والإضافات</a><a href="#sections">الأقسام</a><a href="#favorites">المفضلة</a></nav>
+ <nav><a href="#home">الرئيسية</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#bundles">العروض والباقات</a><a href="#library">البرومتات</a><a href="#flows">مسارات العمل</a><a href="#kit">الأدوات والإضافات</a><a href="#sections">الأقسام</a><a href="#favorites">المفضلة</a></nav>
  <h4>المزيد</h4><nav><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a><a href="#" id="thD" data-th="1">الوضع الداكن</a><a href="#latest">آخر الإضافات</a><a href="#res">الموارد والتحميلات</a><a href="#make">تنفيذ المجسمات</a><a href="#start">ابدأ هنا</a><a href="#workflow">خريطة المراحل</a><a href="#connect">ربط كلود ببرامجك</a><a href="#about">عن المكتبة</a></nav></div></div>
 
 <main id="app"><div class="load" id="load">جاري تحميل المكتبة…</div></main>
@@ -1155,7 +1195,7 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
  <a href="#kit" data-m="kit"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L5 16v3h3l4.3-4.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg>الأدوات</a>
  <a href="#favorites" data-m="favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</a>
 </nav>
-<footer class="ft2"><div class="wrap"><div class="fbrand"><a class="wm" href="#home" aria-label="EXTRUDE"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></a><p class="fsig">اكسترود يحلّك الموضوع</p><p id="closing">EXTRUDE — مكتبة برومتات وموارد للمعماريين. البرومتات مكتوبة بالإنجليزية للصق مباشرة، والشرح بالعربي.</p></div><nav><a href="#library">المكتبة</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#flows">مسارات العمل</a><a href="#start">ابدأ هنا</a><a href="#about">عن المكتبة</a><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a><a href="/library/">فهرس البرومتات</a><a href="/flows/">فهرس المسارات</a></nav></div></footer>
+<footer class="ft2"><div class="wrap"><div class="fbrand"><a class="wm" href="#home" aria-label="EXTRUDE"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></a><p class="fsig">اكسترود يحلّك الموضوع</p><p id="closing">EXTRUDE — مكتبة برومتات وموارد للمعماريين. البرومتات مكتوبة بالإنجليزية للصق مباشرة، والشرح بالعربي.</p></div><nav><a href="#library">المكتبة</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#bundles">العروض والباقات</a><a href="#flows">مسارات العمل</a><a href="#start">ابدأ هنا</a><a href="#about">عن المكتبة</a><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a><a href="/library/">فهرس البرومتات</a><a href="/flows/">فهرس المسارات</a></nav></div></footer>
 <div class="rbar" id="rbar" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2176,7 +2216,8 @@ const QICON={
  cat:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
  start:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/></svg>',
  home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>',
- file:'<svg viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
+ file:'<svg viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+ offer:'<svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></svg>'
 };
 /* البرامج: الاسم كما هو في البيانات + الشعار إن وُجد. ما نضيف برنامجًا ما له برومتات. */
 const SOFT=[["Revit","ريفيت"],["AutoCAD","أوتوكاد"],["Rhino / Grasshopper","راينو وجراسهوبر"],["3ds Max","٣دي ماكس"],
@@ -2208,9 +2249,10 @@ const FIC={
  mus:'<svg viewBox="0 0 24 24"><path d="M3 8.5L12 4l9 4.5M4 8.5h16M6 8.5V17M10 8.5V17M14 8.5V17M18 8.5V17M4 17h16M3 20.5h18"/></svg>',
  sch:'<svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4 9-4z"/><path d="M5 10.5V17c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6.5"/><path d="M21 7v5"/></svg>',
  cloud:'<svg viewBox="0 0 24 24"><path d="M17.5 19H8.5a6 6 0 1 1 5.8-7.5h1.2a3.75 3.75 0 0 1 2 7.5z"/></svg>',
- cart:'<svg viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/><path d="M3 4h2.2l1.9 11.2a1.8 1.8 0 0 0 1.8 1.5h8.2a1.8 1.8 0 0 0 1.8-1.5L20.5 8H6.1"/></svg>'
+ cart:'<svg viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/><path d="M3 4h2.2l1.9 11.2a1.8 1.8 0 0 0 1.8 1.5h8.2a1.8 1.8 0 0 0 1.8-1.5L20.5 8H6.1"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.7l6 3.3-6 3.3z"/></svg>'
 };
-const FLG=[['viz','الإظهار','Visualization'],['proj','المشاريع والدراسة','Projects & study'],['exe','التنفيذ','Construction'],['more','وغيرها','And more']];
+const FLG=[['viz','الإظهار','Visualization'],['proj','المشاريع والدراسة','Projects & study'],['exe','التنفيذ','Construction'],['crs','الكورسات المسجلة','Recorded courses'],['more','وغيرها','And more']];
 const FL=[
  {g:'viz',ic:'brush',t:'براشات فوتوشوب',d:'مجموعة براشات لفوتوشوب تساعدك في إخراج المخططات والواجهات والقطاعات. الملف مضغوط وحجمه كبير، فتحتاج برنامج فك ضغط بعد التنزيل.',u:'https://salla.sa/HabeebStudio/p1176090760',sale:1,pr:35,cpr:49,ft:['RAR'],img:'img/h/156.webp',ap:['photoshop']},
  {g:'viz',ic:'mat',t:'مكتبة خامات سكتش اب',d:'ملف سكتش اب واحد فيه قائمة خامات كاملة — افتحه واسحب الخامة لمشروعك بدل ما تدوّر على خامة خامة.',u:'https://salla.sa/HabeebStudio/p826805938',sale:1,pr:45,cpr:69,ft:['SKP'],img:'img/h/088.webp',ap:['sketchup']},
@@ -2221,6 +2263,8 @@ const FL=[
  {g:'proj',ic:'mus',t:'ملف المتاحف',d:'أسس تصميم المتاحف، ودراسات موقع وتقارير أولية، وعروض ومشاريع متاحف، مع مخططات أوتوكاد وصور مرجعية.',u:'https://salla.sa/HabeebStudio/p224762088',sale:1,pr:55,cpr:79,ft:['PDF','PPTX','DWG'],img:'img/h/157.webp',ap:['autocad']},
  {g:'proj',ic:'sch',t:'ملف المدارس',d:'دراسات مدارس ومخططات أوتوكاد وعروض وملفات وورد وصور مرجعية تنفعك في مشروع المدرسة.',u:'https://salla.sa/HabeebStudio/p2029819897',sale:1,pr:49,cpr:69,ft:['DWG','PDF','PPTX','DOCX'],img:'img/h/031.webp',ap:['autocad']},
  {g:'exe',ic:'dwg',t:'الرسومات التنفيذية',d:'ملف أوتوكاد واحد فيه الرسومات التنفيذية كاملة — مساقط وقطاعات وواجهات وتفاصيل، مرجع يوريك طريقة إخراج اللوحات والأبعاد.',u:'https://drive.google.com/file/d/17gH0szQz4jlFCSMezyF9nGJfmUc9tQgd/view?usp=sharing',src:'file',ft:['DWG'],img:'img/h/097.webp',ap:['autocad']},
+ {g:'crs',ic:'play',t:'كورس الريفيت المعماري المسجل',d:'التسجيل الكامل لكورس الريفيت: نمذجة المشروع في Revit، واستخراج المساقط والواجهات والقطاعات، ورندر أساسي في D5، ومعالجة اللوحات في Photoshop — تتفرج عليه بوقتك ومعاك مدى الحياة.',u:'https://salla.sa/HabeebStudio/p99730747',sale:1,pr:149,ft:['فيديو'],img:'img/h/105.webp',ap:['revit']},
+ {g:'crs',ic:'play',t:'كورس الرندر الاحترافي المسجل',d:'التسجيل الكامل لكورس الرندر: إعداد المشهد والخامات والإضاءة والكاميرات في D5 Render، وأدوات الذكاء الاصطناعي، وصولًا لصور وفيديوهات واقعية جاهزة لبورتفوليوك.',u:'https://salla.sa/HabeebStudio/p105642181',sale:1,pr:79,ft:['فيديو'],img:'img/h/081.webp',ap:['d5']},
  {g:'more',ic:'dir',t:'ملفات ومشاريع ثانية',d:'وفي القناة غيرها: مشاريع ومعلومات وملفات تنفعك في الدراسة والشغل.',u:'',img:'img/h/099.webp'}
 ];
 const APPN={autocad:'AutoCAD',revit:'Revit',photoshop:'Photoshop',d5:'D5 Render','3dsmax':'3ds Max',sketchup:'SketchUp'};
@@ -2283,6 +2327,77 @@ function filesHome(){
   return `<section class="blk"><div class="bh"><div><h2>${T('ملفات المعماري')}</h2><p>${T('براشات وماتريال وملفات مشاريع ورسومات تنفيذية — بعضها مجاني وبعضها جاهز للشراء من متجر HabeebStudio.')}</p></div><a class="all" href="#files">${T('كل الملفات')}</a></div>
    <div class="fqs">${FL.slice(0,6).map(f=>`<a href="#files"><img src="${f.img}" alt="" loading="lazy" decoding="async"><span class="fqt"><span class="fic">${FIC[f.ic]}</span><b>${T(f.t)}</b></span></a>`).join('')}</div></section>`;
 }
+/* ---------- باقات وعروض (كوبونات خصم في متجر سلة) ----------
+   كل باقة = كود خصم نسبة % مربوط بمنتجات محددة في سلة + حد أدنى للمشتريات.
+   items: {k:'file',t:'اسم المنتج كما في FL'} أو {k:'course',id:'معرف الكورس في CRS'}.
+   alt:true يعني "اختر واحد من هذي" (مثل مشاريع المدرسة/المتحف/المستشفى/الفندق). */
+const BNDL=[
+ {code:'RENDER25',pct:25,min:150,img:'img/h/081.webp',
+  t:'باقة الإظهار',
+  d:'خامات جاهزة، براشات لإخراج اللوحات، والتسجيل الكامل لكورس الرندر في D5 والذكاء الاصطناعي.',
+  items:[{t:'براشات فوتوشوب'},{t:'مكتبة خامات سكتش اب'},{t:'كورس الرندر الاحترافي المسجل'}]},
+ {code:'REVIT25',pct:25,min:350,img:'img/h/105.webp',
+  t:'باقة الريفيت الشاملة',
+  d:'كل شي تحتاجه عشان تحترف ريفيت من الصفر: مكتبة بلوكات ضخمة، تسجيل كورس النمذجة والإخراج، تسجيل كورس الرندر، وخامات وبراشات.',
+  items:[{t:'مكتبة بلوكات ريفيت'},{t:'كورس الريفيت المعماري المسجل'},{t:'كورس الرندر الاحترافي المسجل'},{t:'مكتبة خامات سكتش اب'},{t:'براشات فوتوشوب'}]},
+ {code:'PROJECT20',pct:20,min:120,img:'img/h/248.webp',
+  t:'باقة ملف المشروع',
+  d:'اختر ملف المشروع اللي يناسب مشروعك الدراسي، وضيف له الخامات والبراشات بخصم.',
+  note:'اختر مشروع واحد بس من الأربعة (مدرسة أو متحف أو مستشفى أو فندق) — مو لازم تشتريهم كلهم.',
+  items:[{t:'ملف المدارس',alt:1},{t:'ملف المتاحف',alt:1},{t:'ملف المستشفيات والمباني الصحية',alt:1},{t:'ملف الفنادق',alt:1},{t:'مكتبة خامات سكتش اب'},{t:'براشات فوتوشوب'}]}
+];
+function bItem(it){
+  const f=FL.find(x=>x.t===it.t);return f?{t:f.t,price:f.pr,ic:FIC[f.ic],alt:it.alt}:null;
+}
+function bPrice(b){
+  const items=b.items.map(bItem).filter(Boolean),fixed=items.filter(x=>!x.alt),alts=items.filter(x=>x.alt),
+        base=fixed.reduce((s,x)=>s+(x.price||0),0);
+  if(alts.length){const lo=base+Math.min(...alts.map(x=>x.price||0)),hi=base+Math.max(...alts.map(x=>x.price||0));return{lo,hi}}
+  return{lo:base,hi:base};
+}
+function bndlCard(b){
+  const items=b.items.map(bItem).filter(Boolean),{lo,hi}=bPrice(b),
+        sumLabel=lo===hi?`${ar(lo)} ${T('ر.س')}`:`${ar(lo)}–${ar(hi)} ${T('ر.س')}`,
+        afterLabel=lo===hi?`${ar(Math.round(lo*(1-b.pct/100)))} ${T('ر.س')}`:`${ar(Math.round(lo*(1-b.pct/100)))}–${ar(Math.round(hi*(1-b.pct/100)))} ${T('ر.س')}`;
+  return `<article class="bcd">
+   <div class="bim"><img src="${b.img}" alt="" loading="lazy" decoding="async"><span class="bpct">-${ar(b.pct)}%</span></div>
+   <div class="bbd">
+    <h3>${T(b.t)}</h3><p>${T(b.d)}</p>
+    <ul class="bitems">${items.map(x=>`<li>${x.ic}<span>${esc(T(x.t))}</span>${x.alt?`<i>${T('اختر واحد')}</i>`:''}</li>`).join('')}</ul>
+    ${b.note?`<p class="bnoteline">${FIC.info}<span>${T(b.note)}</span></p>`:''}
+    <div class="bft">
+     <div><span class="blbl">${T('السعر قبل / بعد الكود')}</span><b><span class="cmp">${sumLabel}</span> ${afterLabel}</b></div>
+     <div class="bmin">${T('حد أدنى للطلب')} <b>${ar(b.min)} ${T('ر.س')}</b></div>
+    </div>
+    <div class="bcode"><span class="bcl">${T('كود الخصم')}</span><code>${b.code}</code><button type="button" data-bcp="${b.code}">${T('انسخ الكود')}</button></div>
+    <a class="cgo bgo" href="#files">${T('شوف منتجات الباقة')}</a>
+   </div>
+  </article>`;
+}
+function bundlesHome(){
+  return `<section class="blk"><div class="bh"><div><h2>${T('باقات وعروض')}</h2><p>${T('اجمع المنتجات اللي تحتاجها بخصم يوصل 25%، وطبّق الكود عند الدفع في سلة.')}</p></div><a class="all" href="#bundles">${T('كل الباقات')}</a></div>
+   <div class="bqs">${BNDL.map(b=>`<a href="#bundles"><span class="bqpct">-${ar(b.pct)}%</span><b>${T(b.t)}</b><span class="bqcode">${b.code}</span></a>`).join('')}</div></section>`;
+}
+function showBundles(){
+  setNav('bundles');
+  app.innerHTML=`<section class="lhero bhero">
+    <div class="lbg"><img src="img/h/105.webp" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="wrap"><div class="lin">
+     <span class="lpill">${FIC.cart}${T('متجر سلة · HabeebStudio')}</span>
+     <h1>${T('باقات وعروض')}</h1>
+     <p>${T('ضيف المنتجات المذكورة في كل باقة لسلتك على متجر سلة، وألصق كود الباقة في خانة الكوبون عند الدفع — الخصم ينطبق تلقائي على منتجات الباقة بس، وبشرط الوصول للحد الأدنى المذكور.')}</p>
+    </div></div></section>
+   <div class="wrap">
+    <div class="bgrid">${BNDL.map(bndlCard).join('')}</div>
+    <section class="lnot">
+     <div class="lni"><span class="lpill">${TGIC}${T('قناة تيليقرام')}</span>
+      <h2>${T('تبي تعرف عن أي باقة أو كود جديد أول بأول؟')}</h2>
+      <p>${T('اشترك في القناة ويوصلك كل عرض جديد.')}</p></div>
+     <a class="cgo" href="${TG}" target="_blank" rel="noopener">${TGIC}${T('ادخل القناة')}</a>
+    </section>
+   </div>`;
+  scrollTo(0,0);
+}
 function showHome(){
   setNav('home');
   const nPrev=L.filter(own).length,nKit=G.kit?G.kit.reduce((n,p)=>n+p.g.reduce((m,g)=>m+g.x.length,0),0):0,
@@ -2300,6 +2415,7 @@ function showHome(){
       <a href="#flows">${QICON.flow}مسارات العمل</a>
       <a href="#learn">${QICON.cap}الكورسات</a>
       <a href="#files">${QICON.file}ملفات المعماري</a>
+      <a href="#bundles">${QICON.offer}العروض والباقات</a>
       <a href="#kit">${QICON.kit}الأدوات والإضافات</a>
       <a href="#res">${QICON.res}الموارد والتحميلات</a>
       <a href="#make">${QICON.cat}المجسمات والطباعة</a>
@@ -2315,6 +2431,7 @@ function showHome(){
     </div>
    </section>
    ${crsHome()}
+   ${bundlesHome()}
    ${filesHome()}
    ${hasUse()?`<section class="blk"><div class="bh"><div><h2>تكمل من وين وقفت</h2><p>آخر برومتات فتحتها في هذا المتصفح.</p></div><a class="all" href="#favorites">سجل استخدامك</a></div>
     <div class="grid">${US.last.filter(n=>BYN[n]).slice(0,4).map(n=>card(BYN[n])).join('')}</div></section>`:''}
@@ -2749,6 +2866,7 @@ function routeRender(){
   if((m=h.match(/^fm-(\d+)$/))&&G.families[+m[1]]){st.fm=G.families[+m[1]];st.sec='';st.task='';st.page=24;return showLib()}
   if(h==='learn')return showLearn();
   if(h==='files')return showFiles();
+  if(h==='bundles')return showBundles();
   if(h==='kit')return showKit();
   if(h==='make')return showMake();
   if(h==='res')return showRes();
@@ -2772,6 +2890,8 @@ document.addEventListener('click',e=>{
   if(mks){e.preventDefault();mst.s=!mst.s;mks.setAttribute('aria-pressed',mst.s);mks.classList.toggle('on',mst.s);mkUpdate();return}
   const cp=e.target.closest('[data-cp]');
   if(cp){e.preventDefault();const r=BYN[cp.dataset.cp];if(r){copy(r.p,cp);bump(r.n,'c');cp.classList.add('ok');setTimeout(()=>cp.classList.remove('ok'),1600)}return}
+  const bcp=e.target.closest('[data-bcp]');
+  if(bcp){e.preventDefault();copy(bcp.dataset.bcp,bcp);return}
   const fb=e.target.closest('[data-f]');if(fb){e.preventDefault();e.stopPropagation();toggleFav(fb.dataset.f,fb);return}
   const cb=e.target.closest('.code button');if(cb){copy(CODES[+cb.dataset.c],cb);return}
   const rdd=e.target.closest('[data-rdd]');
