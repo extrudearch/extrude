@@ -2359,7 +2359,9 @@ const BNDL=[
   t:'باقة الإظهار',
   tag:'احترف الإظهار المعماري',
   d:'خامات جاهزة، براشات لإخراج اللوحات، والتسجيل الكامل لكورس الرندر في D5 والذكاء الاصطناعي.',
-  items:[{t:'براشات فوتوشوب'},{t:'مكتبة خامات سكتش اب'},{t:'كورس الرندر الاحترافي المسجل'}]},
+  items:[{t:'براشات فوتوشوب'},{t:'مكتبة خامات سكتش اب'},{t:'كورس الرندر الاحترافي المسجل'}],
+  prodUrl:'https://salla.sa/HabeebStudio/%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B8%D9%87%D8%A7%D8%B1/p1145794137',
+  price:119},
  {code:'REVIT25',pct:25,min:350,img:'img/h/105.webp',ap:['revit','d5','sketchup','photoshop'],
   t:'باقة الريفيت الشاملة',
   tag:'من الصفر حتى الاحتراف',
@@ -2377,6 +2379,7 @@ function bItem(it){
 }
 function buyBundle(code,btn){
   const b=BNDL.find(x=>x.code===code);if(!b)return;
+  if(b.prodUrl){window.location.href=b.prodUrl;return}
   const items=b.items.map(bItem).filter(Boolean),fixed=items.filter(x=>!x.alt).filter(x=>x.u),hasAlt=items.some(x=>x.alt);
   if(!fixed.length)return;
   const sorted=[...fixed].sort((a,b2)=>(b2.price||0)-(a.price||0)),main=sorted[0],rest=fixed.filter(x=>x!==main);
@@ -2395,7 +2398,7 @@ function bPrice(b){
 function bndlCard(b){
   const items=b.items.map(bItem).filter(Boolean),{lo,hi}=bPrice(b),
         sumLabel=lo===hi?`${ar(lo)} ${T('ر.س')}`:`${ar(lo)}–${ar(hi)} ${T('ر.س')}`,
-        afterLabel=lo===hi?`${ar(Math.round(lo*(1-b.pct/100)))} ${T('ر.س')}`:`${ar(Math.round(lo*(1-b.pct/100)))}–${ar(Math.round(hi*(1-b.pct/100)))} ${T('ر.س')}`;
+        afterLabel=b.prodUrl?`${ar(b.price)} ${T('ر.س')}`:(lo===hi?`${ar(Math.round(lo*(1-b.pct/100)))} ${T('ر.س')}`:`${ar(Math.round(lo*(1-b.pct/100)))}–${ar(Math.round(hi*(1-b.pct/100)))} ${T('ر.س')}`);
   return `<article class="bcd">
    <div class="bim"><img src="${b.img}" alt="" loading="lazy" decoding="async"><span class="bpct">-${ar(b.pct)}%</span></div>
    <div class="bbd">
@@ -2403,19 +2406,19 @@ function bndlCard(b){
     <ul class="bitems">${items.map(x=>`<li>${x.ic}${x.u?`<a href="${x.u}" target="_blank" rel="noopener">${esc(T(x.t))}</a>`:`<span>${esc(T(x.t))}</span>`}${x.alt?`<i>${T('اختر واحد')}</i>`:''}</li>`).join('')}</ul>
     ${b.note?`<p class="bnoteline">${FIC.info}<span>${T(b.note)}</span></p>`:''}
     <div class="bft">
-     <div><span class="blbl">${T('السعر قبل / بعد الكود')}</span><b><span class="cmp">${sumLabel}</span> ${afterLabel}</b></div>
-     <div class="bmin">${T('حد أدنى للطلب')} <b>${ar(b.min)} ${T('ر.س')}</b></div>
+     <div><span class="blbl">${T(b.prodUrl?'السعر قبل / بعد الخصم':'السعر قبل / بعد الكود')}</span><b><span class="cmp">${sumLabel}</span> ${afterLabel}</b></div>
+     ${b.prodUrl?'':`<div class="bmin">${T('حد أدنى للطلب')} <b>${ar(b.min)} ${T('ر.س')}</b></div>`}
     </div>
-    <div class="bcode"><span class="bcl">${T('كود الخصم')}</span><code>${b.code}</code><button type="button" data-bcp="${b.code}">${T('انسخ الكود')}</button></div>
+    ${b.prodUrl?'':`<div class="bcode"><span class="bcl">${T('كود الخصم')}</span><code>${b.code}</code><button type="button" data-bcp="${b.code}">${T('انسخ الكود')}</button></div>`}
     <div class="bbuy">
-     <button type="button" class="cgo bbuybtn" data-bndl="${b.code}">${FIC.cart}${T('اطلب الباقة الآن')}</button>
+     <button type="button" class="cgo bbuybtn" data-bndl="${b.code}">${FIC.cart}${T(b.prodUrl?'اشترِ الباقة الآن':'اطلب الباقة الآن')}</button>
      <a class="bgo2" href="#files">${T('شوف كل المنتجات')}</a>
     </div>
    </div>
   </article>`;
 }
 function bqTile(b){
-  const{lo,hi}=bPrice(b),after=lo===hi?ar(Math.round(lo*(1-b.pct/100))):`${ar(Math.round(lo*(1-b.pct/100)))}–${ar(Math.round(hi*(1-b.pct/100)))}`;
+  const{lo,hi}=bPrice(b),after=b.prodUrl?ar(b.price):(lo===hi?ar(Math.round(lo*(1-b.pct/100))):`${ar(Math.round(lo*(1-b.pct/100)))}–${ar(Math.round(hi*(1-b.pct/100)))}`);
   return `<a href="#bundles">
    <img src="${b.img}" alt="" loading="lazy" decoding="async">
    <span class="bqpct">${T('خصم')} ${ar(b.pct)}%</span>
@@ -2424,7 +2427,7 @@ function bqTile(b){
     ${b.tag?`<i>${T(b.tag)}</i>`:''}
     <b>${T(b.t)}</b>
     <span class="bqprice">${T('يبدأ من')} <bdi>${after}</bdi> ${T('ر.س')}</span>
-    <span class="bqcta"><span class="bqcode">${FIC.cart}<code>${b.code}</code></span><span class="bqarrow">${T('شوف الباقة')}<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></span>
+    <span class="bqcta">${b.prodUrl?`<span class="bqcode">${FIC.cart}${T('اشترِ الآن')}</span>`:`<span class="bqcode">${FIC.cart}<code>${b.code}</code></span>`}<span class="bqarrow">${T('شوف الباقة')}<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span></span>
    </span>
   </a>`;
 }
