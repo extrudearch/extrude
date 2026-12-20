@@ -3081,7 +3081,9 @@ async function getJSON(url,label){
     for(const f of G.flows||[])FBI[f.id]=f;
     for(const r of L){BYN[r.n]=r;r._t=nz(r.t);r._d=nz(r.d);r._i=nz([r.t,r.d,r.pr,r.tl.join(' '),SECM[r.s].ar,SECM[r.s].en,r.p||'',r.inp].join(' '))}
     $('#q').placeholder='ابحث في المكتبة كاملة…';
-    try{const sk=localStorage.getItem(KEYLS);if(sk)await tryKey(sk)}catch(e){}
+    const kh=location.hash.match(/^#k=(.+)$/);
+    if(kh){await tryKey(decodeURIComponent(kh[1]));history.replaceState(null,'','#unlock')}
+    else{try{const sk=localStorage.getItem(KEYLS);if(sk)await tryKey(sk)}catch(e){}}
     if(LANG==='en'){await loadEN();reindex()}
     syncLangUI();
     MO.observe(document.body,{childList:true,subtree:true});
