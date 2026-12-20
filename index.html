@@ -329,9 +329,14 @@ html[dir=ltr] .lh .en{letter-spacing:.06em}
 .pc .fre{position:absolute;top:10px;inset-inline-start:10px;z-index:3;font-size:11.5px;font-weight:700;letter-spacing:.01em;
  color:#dff5e7;background:rgba(18,84,52,.82);border:1px solid rgba(120,220,170,.35);border-radius:999px;padding:4px 11px;backdrop-filter:blur(6px)}
 .pc .fre.pq{color:#ffe9c7;background:rgba(94,64,10,.82);border-color:rgba(230,180,100,.35)}
-.lockbox{border:1px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;background:var(--ground)}
+.lockbox{border:1px dashed var(--line);border-radius:var(--r);padding:26px 22px;text-align:center;background:var(--ground)}
 .lockbox h2{margin-top:0}
-.lockbox p{color:var(--soft);margin:8px 0 16px}
+.lockbox p{color:var(--soft);margin:8px auto 16px;max-width:52ch}
+.lockbox .btn{display:inline-flex}
+.keyf{display:flex;gap:8px;justify-content:center;margin:18px auto 0;max-width:420px}
+.keyf input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.keyf input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.keym{color:#b3261e;font-size:13.5px;margin:10px 0 0}
 .fv{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0f1012;display:grid;place-items:center;transition:transform .15s}
 .fv:hover{transform:scale(1.08)}
 .fv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
@@ -1222,7 +1227,7 @@ details[open]>summary .ar2{transform:rotate(225deg) translateY(1px)}
  <a href="#kit" data-m="kit"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L5 16v3h3l4.3-4.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg>الأدوات</a>
  <a href="#favorites" data-m="favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</a>
 </nav>
-<footer class="ft2"><div class="wrap"><div class="fbrand"><a class="wm" href="#home" aria-label="EXTRUDE"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></a><p class="fsig">اكسترود يحلّك الموضوع</p><p id="closing">EXTRUDE — مكتبة برومتات وموارد للمعماريين. البرومتات مكتوبة بالإنجليزية للصق مباشرة، والشرح بالعربي.</p></div><nav><a href="#library">المكتبة</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#bundles">العروض والباقات</a><a href="#flows">مسارات العمل</a><a href="#start">ابدأ هنا</a><a href="#about">عن المكتبة</a><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a><a href="/library/">فهرس البرومتات</a><a href="/flows/">فهرس المسارات</a></nav></div></footer>
+<footer class="ft2"><div class="wrap"><div class="fbrand"><a class="wm" href="#home" aria-label="EXTRUDE"><img class="lgk" src="img/logo-k.png" alt="EXTRUDE" width="389" height="96"><img class="lgw" src="img/logo-w.png" alt="EXTRUDE" width="389" height="96"></a><p class="fsig">اكسترود يحلّك الموضوع</p><p id="closing">EXTRUDE — مكتبة برومتات وموارد للمعماريين. البرومتات مكتوبة بالإنجليزية للصق مباشرة، والشرح بالعربي.</p></div><nav><a href="#library">المكتبة</a><a href="#learn">الكورسات</a><a href="#files">ملفات المعماري</a><a href="#bundles">العروض والباقات</a><a href="#flows">مسارات العمل</a><a href="#start">ابدأ هنا</a><a href="#unlock">الدليل المتقدم</a><a href="#about">عن المكتبة</a><a href="https://t.me/habeeb_studio" target="_blank" rel="noopener">قناة تيليقرام</a><a href="/library/">فهرس البرومتات</a><a href="/flows/">فهرس المسارات</a></nav></div></footer>
 <div class="rbar" id="rbar" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="أعلى الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1348,10 +1353,31 @@ function pvHTML(r,sz){
     +'<div class="pvh">'+(PVIC[p.k]||'')+'<span class="pvl">'+esc(p.lab)+'</span></div><div class="pvb">'+b+'</div></div>';
 }
 
+/* ---------- الدليل المدفوع: فتح بالمفتاح ---------- */
+const GUIDE_URL='https://salla.sa/HabeebStudio'; /* TODO: ضع رابط منتج سلة لدليل البرومتات المتقدم */
+const GUIDE_PRICE='39';
+const KEYLS='extrude-key';
+let UNL=false;
+const b64b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function vaultOpen(pass){
+  const v=await (await fetch('data/vault.json',{cache:'no-store'})).json();
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64b(v.salt),iterations:v.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64b(v.iv)},k,b64b(v.ct));
+  const data=JSON.parse(new TextDecoder().decode(pt));
+  for(const n in data){const r=BYN[n];if(r)Object.assign(r,data[n])}
+  UNL=true;
+  for(const r of L)r._i=nz([r.t,r.d,r.pr,r.tl.join(' '),SECM[r.s].ar,SECM[r.s].en,r.p||'',r.inp].join(' '));
+  return true;
+}
+async function tryKey(pass){
+  try{await vaultOpen(pass.trim());try{localStorage.setItem(KEYLS,pass.trim())}catch(e){}return true}catch(e){return false}
+}
+const openable=r=>r.free||UNL;
+
 /* ---------- card ---------- */
-const GUIDE_URL='https://salla.sa/HabeebStudio'; /* TODO: replace with the Salla product link for the advanced prompts guide once created */
 function badge(r){
-  const free=r.free?'<span class="fre">'+T('مجاني')+'</span>':'<span class="fre pq">🔒 '+T('مدفوع')+'</span>';
+  const free=r.free?'<span class="fre">'+T('مجاني')+'</span>':(UNL?'<span class="fre">'+T('مفتوح')+'</span>':'<span class="fre pq">🔒 '+T('مدفوع')+'</span>');
   if(r.cb==='sec')return free+(r.pv?'':'<div class="bd"><span class="l">صورة القسم</span></div>');
   if(r.cb==='ba')return free+'<div class="ba"><span>قبل</span><span>بعد</span></div>';
   return free;
@@ -1359,7 +1385,7 @@ function badge(r){
 function tkLab(r){const t=TK[SEC2T[r.s]];if(!t)return '';const v=LANG==='en'?(t.es||''):(t.ar||'');return v===SSHORT(r.s)?'':v}
 const card=r=>{const f=FAV.has(r.n),h='#p-'+id3(r.n);return `<article class="pc"><div class="im">${r.pv?pvHTML(r,'s'):r.cvb?`<div class="sp"><img src="${esc(r.cvb)}" alt="" loading="lazy" decoding="async"><img src="${esc(r.cv)}" alt="" loading="lazy" decoding="async"></div>`:`<img src="${esc(r.cv)}" alt="" loading="lazy" decoding="async" width="720" height="405">`}${badge(r)}<button class="fv${f?' on':''}" data-f="${r.n}" aria-pressed="${f}" aria-label="${T('المفضلة')}: ${esc(TT(r))}">${IC.heart}</button></div>
 <div class="ctl"><b>${r.tl.slice(0,2).map(appChip).join('')}${esc(tools(r))}</b><span>${esc(SSHORT(r.s))}</span></div><h3><a href="${h}">${esc(TT(r))}</a></h3><p>${esc(LANG==='en'?TD(r):plain(r.out))}</p>
-<div class="ft">${lvl(r.df)}<span>${esc(tkLab(r))}</span></div><div class="pcf"><a class="go2" href="${h}">${r.free?'افتح البرومت':'افتح الدليل'}</a>${r.free?`<button class="cpb" data-cp="${r.n}" aria-label="${T('نسخ البرومت')}: ${esc(TT(r))}">${IC.copy}نسخ</button>`:''}</div></article>`};
+<div class="ft">${lvl(r.df)}<span>${esc(tkLab(r))}</span></div><div class="pcf"><a class="go2" href="${h}">${openable(r)?'افتح البرومت':'افتح الدليل'}</a>${openable(r)?`<button class="cpb" data-cp="${r.n}" aria-label="${T('نسخ البرومت')}: ${esc(TT(r))}">${IC.copy}نسخ</button>`:''}</div></article>`};
 
 /* ---------- home ---------- */
 function catTile(s){return `<a class="cat" href="#s-${s[0]}"><div class="ci"><img src="${cover(s[0])}" alt="" loading="lazy" decoding="async" width="960" height="540"></div><h3>${esc(LANG==='en'?s[1]:s[2])}</h3><p><span>${esc(LANG==='en'?TSD(s[0]).slice(0,60):s[1])}</span><span>${ar(s[4])} برومت</span></p></a>`}
@@ -1495,15 +1521,19 @@ function showP(n){
   if(st.view==='library')st.listY=scrollY;
   setNav('detail');
   const s=SECM[r.s];
-  const locked=!r.free;
+  const locked=!openable(r);
   const ph=locked?[]:[...new Set(r.p.match(RX1)||[])];
   const fills=st.fills[n]||(st.fills[n]={});
   const ord=st.order.length&&st.order.includes(n)?st.order:L.map(x=>x.n);
   const i=ord.indexOf(n),pv=ord[i-1],nx=ord[i+1];
   const f=FAV.has(n);
   const inF=G.flows.filter(fl=>fl.steps.some(x=>x.p.includes(n)));
-  const buyBtn=cls=>`<a class="btn ${cls}" href="${GUIDE_URL}" target="_blank" rel="noopener">${IC.copy}افتح الدليل الكامل</a>`;
-  const lockBox=`<section class="lockbox" aria-label="البرومت"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>${buyBtn('pri')}</section>`;
+  const buyBtn=cls=>`<a class="btn ${cls}" href="${GUIDE_URL}" target="_blank" rel="noopener">افتح الدليل الكامل — ${GUIDE_PRICE} ر.س</a>`;
+  const lockBox=`<section class="lockbox" aria-label="البرومت"><h2>🔒 ضمن الدليل المتقدم</h2>
+   <p>النص الكامل وخطوات الاستخدام والنتيجة المتوقعة لهذا البرومت (و${ar(258)} برومت غيره) تنفتح لك في نفس المكتبة بمفتاح واحد — دفعة واحدة ووصول فوري بعد الدفع.</p>
+   ${buyBtn('pri')}
+   <form class="keyf" id="keyf"><input id="keyi" dir="ltr" autocomplete="off" spellcheck="false" placeholder="عندك مفتاح؟ الصقه هنا"><button class="btn lt" type="submit">فتح المكتبة</button></form>
+   <p class="keym" id="keym" hidden></p></section>`;
   app.innerHTML=`<div class="wrap"><nav class="crumb" aria-label="المسار"><a href="#library">المكتبة</a><span>/</span><a href="#s-${r.s}">${esc(SNAME(r.s))}</a><span>/</span><span>${T('برومت')} ${pad(n)}</span></nav>
   <div class="pd"><div class="pm">${heroMedia(r)}
    <h1>${esc(TT(r))}</h1><p class="lede">${esc(TD(r))}</p>
@@ -1527,6 +1557,16 @@ function showP(n){
   <section class="blk" style="padding-top:20px"><div class="bh"><div><h2>برومتات مشابهة</h2></div><a class="all" href="#s-${r.s}">${T('كل')} ${esc(SNAME(r.s))}</a></div><div class="grid">${similar(r).map(card).join('')}</div></section>
   <nav class="pn" aria-label="التنقل بين البرومتات">${pv?`<a href="#p-${id3(pv)}">السابق<b>${esc(BYN[pv].t)}</b></a>`:'<span></span>'}${nx?`<a class="nx" href="#p-${id3(nx)}">التالي<b>${esc(BYN[nx].t)}</b></a>`:''}</nav></div>
   <div class="mcopy">${locked?buyBtn('pri'):`<button class="btn pri" id="cpM">${IC.copy}نسخ البرومت</button>${ph.length?`<button class="btn" id="fillM">املأ القيم</button>`:''}`}<button class="btn sq fvb${f?' on':''}" data-f="${n}" aria-pressed="${f}" aria-label="المفضلة">${IC.heart.replace('<svg','<svg style="width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none"')}</button></div>`;
+  if(locked){
+    const kf=$('#keyf'),km=$('#keym');
+    if(kf)kf.onsubmit=async ev=>{ev.preventDefault();
+      const b=kf.querySelector('button'),val=$('#keyi').value;
+      if(!val.trim())return;
+      b.disabled=true;b.textContent='جاري الفتح…';km.hidden=true;
+      const ok=await tryKey(val);
+      if(ok){showP(n)}else{b.disabled=false;b.textContent='فتح المكتبة';km.hidden=false;km.textContent='المفتاح غير صحيح. تأكد من نسخه كامل من رسالة الشراء.'}
+    };
+  }
   if(!locked){
     const pre=$('#pre');
     const filled=()=>r.p.replace(RX1,m=>fills[m]&&fills[m].trim()?fills[m].trim():m);
@@ -1545,6 +1585,29 @@ function showP(n){
   }
   const cmp=$('#cmp');if(cmp){const inp=cmp.querySelector('input');inp.oninput=()=>cmp.style.setProperty('--x',inp.value+'%')}
   const th=$('#thumbs');if(th)th.onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hv img').src=b.dataset.src;$('#hv img').alt=b.dataset.cap;th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  scrollTo(0,0);
+}
+
+/* ---------- فتح الدليل بالمفتاح ---------- */
+function showUnlock(){
+  setNav('unlock');
+  const nL=L.filter(r=>!r.free).length;
+  app.innerHTML=`<div class="wrap"><section class="blk" style="max-width:720px;margin-inline:auto">
+   ${UNL?`<div class="lockbox"><h2>المكتبة مفتوحة عندك ✓</h2><p>كل البرومتات (${ar(L.length)}) مفتوحة في هذا المتصفح. المفتاح محفوظ محليًا، وإذا فتحت المكتبة من جهاز ثاني الصق نفس المفتاح فيه.</p><a class="btn pri" href="#library">افتح المكتبة</a></div>`
+   :`<div class="lockbox"><h2>🔒 افتح الدليل الكامل</h2>
+    <p>المكتبة فيها ${ar(L.length)} برومت: ${ar(L.length-nL)} مجانية مفتوحة للجميع، و${ar(nL)} برومت متقدم تنفتح بمفتاح واحد تحصل عليه فور الشراء — وتشتغل داخل نفس المكتبة بالبحث والفلاتر ونسخ البرومت.</p>
+    <a class="btn pri" href="${GUIDE_URL}" target="_blank" rel="noopener">اشترِ الدليل — ${GUIDE_PRICE} ر.س</a>
+    <form class="keyf" id="keyf"><input id="keyi" dir="ltr" autocomplete="off" spellcheck="false" placeholder="عندك مفتاح؟ الصقه هنا"><button class="btn lt" type="submit">فتح المكتبة</button></form>
+    <p class="keym" id="keym" hidden></p></div>`}
+  </section></div>`;
+  const kf=$('#keyf'),km=$('#keym');
+  if(kf)kf.onsubmit=async ev=>{ev.preventDefault();
+    const b=kf.querySelector('button'),val=$('#keyi').value;
+    if(!val.trim())return;
+    b.disabled=true;b.textContent='جاري الفتح…';km.hidden=true;
+    const ok=await tryKey(val);
+    if(ok){showUnlock()}else{b.disabled=false;b.textContent='فتح المكتبة';km.hidden=false;km.textContent='المفتاح غير صحيح. تأكد من نسخه كامل من رسالة الشراء.'}
+  };
   scrollTo(0,0);
 }
 
@@ -2924,6 +2987,7 @@ function routeRender(){
   if((m=h.match(/^s-(\d\d)$/))&&SECM[m[1]]){if(st.sec!==m[1]){st.page=24}st.sec=m[1];st.task='';return showLib()}
   if((m=h.match(/^t-([a-z]+)$/))&&TK[m[1]]){if(st.task!==m[1])st.page=24;st.task=m[1];st.sec='';return showLib()}
   if(h==='library'){if(st.view!=='detail'){st.sec='';st.task=''}return showLib()}
+  if(h==='unlock')return showUnlock();
   if(h==='sections')return showSections();
   if(h==='about')return showAbout();
   if(h==='latest'){st.sec='';st.task='';st.fm='';st.df='';st.q='';st.terms=[];st.sort='new';st.page=24;return showLib()}
@@ -2953,7 +3017,7 @@ document.addEventListener('click',e=>{
   const mks=e.target.closest('#mksort');
   if(mks){e.preventDefault();mst.s=!mst.s;mks.setAttribute('aria-pressed',mst.s);mks.classList.toggle('on',mst.s);mkUpdate();return}
   const cp=e.target.closest('[data-cp]');
-  if(cp){e.preventDefault();const r=BYN[cp.dataset.cp];if(r&&r.free){copy(r.p,cp);bump(r.n,'c');cp.classList.add('ok');setTimeout(()=>cp.classList.remove('ok'),1600)}return}
+  if(cp){e.preventDefault();const r=BYN[cp.dataset.cp];if(r&&openable(r)){copy(r.p,cp);bump(r.n,'c');cp.classList.add('ok');setTimeout(()=>cp.classList.remove('ok'),1600)}return}
   const bcp=e.target.closest('[data-bcp]');
   if(bcp){e.preventDefault();copy(bcp.dataset.bcp,bcp);return}
   const bbtn=e.target.closest('[data-bndl]');
@@ -3015,8 +3079,9 @@ async function getJSON(url,label){
     for(const [k,v] of gd){if(k==='app')APPS.push(v);else G[k]=v}
     for(const s of G.sections)SECM[s[0]]={en:s[1],ar:s[2],bl:s[3],n:s[4]};
     for(const f of G.flows||[])FBI[f.id]=f;
-    for(const r of L){BYN[r.n]=r;r._t=nz(r.t);r._d=nz(r.d);r._i=nz([r.t,r.d,r.pr,r.tl.join(' '),SECM[r.s].ar,SECM[r.s].en,r.p,r.inp].join(' '))}
+    for(const r of L){BYN[r.n]=r;r._t=nz(r.t);r._d=nz(r.d);r._i=nz([r.t,r.d,r.pr,r.tl.join(' '),SECM[r.s].ar,SECM[r.s].en,r.p||'',r.inp].join(' '))}
     $('#q').placeholder='ابحث في المكتبة كاملة…';
+    try{const sk=localStorage.getItem(KEYLS);if(sk)await tryKey(sk)}catch(e){}
     if(LANG==='en'){await loadEN();reindex()}
     syncLangUI();
     MO.observe(document.body,{childList:true,subtree:true});
