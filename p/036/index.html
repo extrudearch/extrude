@@ -39,37 +39,21 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>رسم Figure-Ground يدويًا من صورة جوية يأخذ يوم، وغالبًا يطلع ناقص أو غير دقيق.</p>
 <h2>المدخلات المطلوبة</h2><p>إحداثيات الموقع ونصف قطر الدراسة.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Site: [LAT, LON], study radius [500–1000 m].
-
-Write a Python script (osmnx + geopandas) that:
-1. Downloads building footprints and street network.
-2. Draws a classic figure-ground: buildings solid black, everything else white; my site outlined in [ACCENT COLOUR] with a thin dashed line. No basemap, no labels except a small scale bar and north arrow.
-3. Exports SVG (layers: buildings, site, streets-optional) and PNG at 3000 px.
-4. Calculates: building coverage % within the radius, average footprint size, number of buildings, dominant street orientations (polar histogram PNG).
-5. Writes a short urban reading: grain (fine/coarse), density, street hierarchy, open-space gaps, and 3 implications for my massing (e.g. align with the dominant grid, continue the street edge).
-Mention if building footprints look incomplete in the area.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>حدد نصف قطر مناسب لحجم المشروع.</li><li>شغّل السكربت وافتح الـ SVG في إليستريتور.</li><li>راجع النواقص في البيانات وكمّلها من صورة جوية.</li><li>استخدم رسم اتجاهات الشوارع في دايقرام الموقع.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>خريطة Figure-Ground بطبقات SVG، مؤشرات كثافة، رسم اتجاهات الشوارع، وقراءة عمرانية.</p>
-
-<h2>نصيحة محترف</h2><p>اطلب نسخة ثانية تعكس الألوان (الفراغ أسود والمباني بيضاء). تكشف الفراغات العامة الحقيقية أوضح من النسخة العادية.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/01/">من تحليل الموقع إلى تطوير الفكرة المعمارية</a></li><li><a href="/f/08/">من نموذج ثلاثي الأبعاد إلى Architectural Diagrams</a></li></ul>
 <a class="open" href="/#p-036">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في تحليل الموقع</h2><ul class="grid"><li><a href="/p/032/">
 <span class="n">032 · تحليل الموقع</span>
 <span class="t">تحليل الموقع والمحيط</span>
 <span class="d">طرق، خدمات، إطلالات، ضوضاء، فرص وقيود.</span></a></li><li><a href="/p/033/">
-<span class="n">033 · تحليل الموقع</span>
+<span class="n">033 · تحليل الموقع · 🔒</span>
 <span class="t">دراسة الشمس والظلال</span>
 <span class="d">مسار الشمس وساعات التعرّض والظلال على الواجهات.</span></a></li><li><a href="/p/034/">
-<span class="n">034 · تحليل الموقع</span>
+<span class="n">034 · تحليل الموقع · 🔒</span>
 <span class="t">تقرير مناخ الموقع من ملف EPW</span>
 <span class="d">من ملف الطقس (EPW) للمدينة، يكتب سكربت يطلّع الرسوم المناخية الأساسية ويحوّلها لتوصيات تصميم واضحة.</span></a></li><li><a href="/p/035/">
-<span class="n">035 · تحليل الموقع</span>
+<span class="n">035 · تحليل الموقع · 🔒</span>
 <span class="t">تحليل المشي والخدمات حول الموقع</span>
 <span class="d">خريطة بمسافات المشي 5 و10 و15 دقيقة، والخدمات القريبة (مدارس، مساجد، بقالات، حدائق، عيادات، مواقف نقل)، مع…</span></a></li><li><a href="/p/037/">
 <span class="n">037 · تحليل الموقع</span>
@@ -80,7 +64,7 @@ Mention if building footprints look incomplete in the area.</pre></div>
 <span class="d">ترفع صورة الكروكي أو المخطط التنظيمي، ويستخرج: الأبعاد، المساحة، أطوال الحدود، عرض الشوارع، رقم القطعة،…</span></a></li></ul>
 <p class="crumb"><a href="/p/035/">السابق: تحليل المشي والخدمات حول الموقع</a> · <a href="/p/037/">التالي: تحليل الإطلالات والضوضاء والخصوصية لكل حد</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

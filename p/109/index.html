@@ -39,49 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>التوثيق من سكتش اب يصير متقطع: كل مشروع قالب جديد، والمشاهد تتخرب لما تعدل الموديل.</p>
 <h2>المدخلات المطلوبة</h2><p>أنواع اللوحات المطلوبة، مقاس الورق، الهوية والختم.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Set up a SketchUp + LayOut documentation system for [PROJECT TYPE] drawings: [LIST, e.g. site plan 1:200, floor plans 1:100, sections 1:100, elevations 1:100, details 1:20, 3D views].
-Paper: [A1/A3], title block content: [FIELDS], office identity: [COLOURS/FONTS].
-
-1. Scene strategy in SketchUp: naming (DOC-PLAN-L0…), which tags visible per scene, section planes, camera (parallel, standard views), and a rule &quot;never edit DOC scenes manually&quot;.
-2. Styles: 3 documentation styles (plan, elevation, 3D) with exact settings.
-3. LayOut template: page sizes, layers (title block on shared layer), title block fields with auto-text (page name, number, date, scale), grid and margins.
-4. Viewport rules: scale per drawing, render mode (vector/hybrid), line weights per scale.
-5. Sheet list/drawing register auto-generated with LayOut auto-text or a table.
-6. Update workflow when the model changes (Update Model Reference) and how to avoid broken viewports.
-7. A Ruby snippet that creates/updates the DOC scenes from a CSV list.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>حدد قائمة اللوحات ومقاييسها.</li><li>ابنِ المشاهد والأنماط في سكتش اب.</li><li>أنشئ قالب LayOut حسب الوصف.</li><li>احفظه كقالب للمكتب واستخدمه لكل مشروع.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>منظومة توثيق كاملة: مشاهد، أنماط، قالب LayOut بختم وجدول رسومات، وطريقة تحديث آمنة.</p>
-
-<h2>نصيحة محترف</h2><p>القاعدة الذهبية: مشاهد التوثيق لا تُعدّل يدويًا أبدًا، وتُحدّث فقط بالسكربت. هذا يمنع 90٪ من مشاكل LayOut.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 
 <a class="open" href="/#p-109">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في سكتش اب</h2><ul class="grid"><li><a href="/p/100/">
-<span class="n">100 · سكتش اب</span>
+<span class="n">100 · سكتش اب · 🔒</span>
 <span class="t">SketchUp: موديل من وصف</span>
 <span class="d">توصف البيت و Claude يبنيه داخل SketchUp.</span></a></li><li><a href="/p/101/">
-<span class="n">101 · سكتش اب</span>
+<span class="n">101 · سكتش اب · 🔒</span>
 <span class="t">SketchUp: سكربت Ruby من وصف</span>
 <span class="d">توصف الأداة اللي تبيها (مثلاً توزيع كواسر بمسافات متغيرة أو ترقيم الغرف) و Claude يكتبها Ruby تشغّلها من…</span></a></li><li><a href="/p/102/">
-<span class="n">102 · سكتش اب</span>
+<span class="n">102 · سكتش اب · 🔒</span>
 <span class="t">SketchUp: تنظيف الموديل وتنظيمه</span>
 <span class="d">سكربت يرتب الموديل: يحوّل المجموعات المكررة لـ Components، يوزّع على Tags، ويحذف الغير مستخدم، ويطلع تقرير.</span></a></li><li><a href="/p/103/">
-<span class="n">103 · سكتش اب</span>
+<span class="n">103 · سكتش اب · 🔒</span>
 <span class="t">سكتش اب ← ريفيت</span>
 <span class="d">كتلة أو موديل مبدئي من SketchUp ينتقل لـ Revit كمرجع أو Mass، وتكمّل عليه جدران وأرضيات حقيقية.</span></a></li><li><a href="/p/104/">
 <span class="n">104 · سكتش اب</span>
 <span class="t">SketchUp: رندر بالذكاء الاصطناعي من داخل البرنامج</span>
 <span class="d">أداة AI Render (اسمها القديم Diffusion) داخل SketchUp تحوّل لقطة الموديل لصورة مفاهيمية بثواني، بستايلات…</span></a></li><li><a href="/p/105/">
-<span class="n">105 · سكتش اب</span>
+<span class="n">105 · سكتش اب · 🔒</span>
 <span class="t">من مخطط كاد مستورد إلى موديل سكتش اب بالجدران</span>
 <span class="d">سكربت Ruby يقرأ خطوط المخطط المستورد (طبقات الجدران والفتحات)، ويرفع جدران بسماكة وارتفاع، ويفتح الأبواب…</span></a></li></ul>
 <p class="crumb"><a href="/p/108/">السابق: مكوّن ديناميكي بارامتري (Dynamic Component)</a> · <a href="/p/110/">التالي: دراسة الظلال في سكتش اب بالساعات والفصول</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

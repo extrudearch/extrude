@@ -39,49 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>تعبئة تشطيبات 300 غرفة يدويًا تاخذ يوم، وأي تغيير في قرار مادة يعني المرور على كل الغرف مرة ثانية.</p>
 <h2>المدخلات المطلوبة</h2><p>جدول قواعد التشطيب حسب نوع الغرفة (إكسل)، وأسماء باراميترات الغرف.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">I have an Excel rules table: Room type keyword | Floor finish | Base | Wall finish | Ceiling type | Ceiling height | Notes.
-Revit rooms use parameters: Name, Number, Department, and finish parameters: Floor Finish, Base Finish, Wall Finish, Ceiling Finish, plus a shared parameter [CEILING HEIGHT PARAM].
-
-Write a [pyRevit / Dynamo Python] script that:
-1. Reads the Excel rules.
-2. Matches each room by keyword in Name (or Department if no match), with priority order and case-insensitive Arabic/English keywords.
-3. Writes finishes to the room parameters (only empty ones, unless &quot;overwrite&quot; is ticked).
-4. Reports: matched rooms, unmatched rooms (to fix manually), conflicts (matched more than one rule).
-5. Exports a finish schedule Excel grouped by level and room type.
-Also tell me how to set up the Revit Room Schedule (fields, sorting, grouping) to show these parameters on a sheet.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>جهّز جدول القواعد بكلمات مفتاحية واضحة.</li><li>شغّل السكربت على نسخة وراجع الغرف غير المطابقة.</li><li>صحّح أسماء الغرف أو أضف قواعد.</li><li>أنشئ جدول التشطيبات في ريفيت حسب التعليمات.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>سكربت يعبّي التشطيبات من قواعد، تقرير بالمطابق وغير المطابق، وجدول تشطيبات جاهز.</p>
-
-<h2>نصيحة محترف</h2><p>غيّر قرار المادة في جدول الإكسل فقط وأعد التشغيل مع «overwrite». هكذا الإكسل يصير مصدر الحقيقة الوحيد.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/04/">من نموذج Revit إلى المخططات التنفيذية</a></li></ul>
 <a class="open" href="/#p-075">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في الريفيت و BIM</h2><ul class="grid"><li><a href="/p/064/">
-<span class="n">064 · الريفيت و BIM</span>
+<span class="n">064 · الريفيت و BIM · 🔒</span>
 <span class="t">اسأل موديل الريفيت</span>
 <span class="d">تسأل عن الموديل المفتوح بكلام عادي: الغرف، المساحات، البارامترات الناقصة.</span></a></li><li><a href="/p/065/">
-<span class="n">065 · الريفيت و BIM</span>
+<span class="n">065 · الريفيت و BIM · 🔒</span>
 <span class="t">إعادة تسمية جماعية للفيوز والشيتات</span>
 <span class="d">مئات الفيوز بتسمية موحّدة في دقيقة.</span></a></li><li><a href="/p/066/">
-<span class="n">066 · الريفيت و BIM</span>
+<span class="n">066 · الريفيت و BIM · 🔒</span>
 <span class="t">إنشاء الشيتات ووضع الفيوز</span>
 <span class="d">شيتات كاملة بالختم والفيوز والفهرس.</span></a></li><li><a href="/p/067/">
 <span class="n">067 · الريفيت و BIM</span>
 <span class="t">تدقيق جودة الموديل</span>
 <span class="d">تقرير بمشاكل الموديل: تحذيرات، غرف غير موضوعة، ملفات CAD مستوردة.</span></a></li><li><a href="/p/068/">
-<span class="n">068 · الريفيت و BIM</span>
+<span class="n">068 · الريفيت و BIM · 🔒</span>
 <span class="t">تصدير الجداول لإكسل</span>
 <span class="d">جداول الأبواب والشبابيك والغرف لإكسل منظّم.</span></a></li><li><a href="/p/069/">
-<span class="n">069 · الريفيت و BIM</span>
+<span class="n">069 · الريفيت و BIM · 🔒</span>
 <span class="t">كتابة سكربت pyRevit أو Dynamo</span>
 <span class="d">توصف المهمة بكلامك و Claude يكتب السكربت كامل.</span></a></li></ul>
 <p class="crumb"><a href="/p/074/">السابق: أبعاد تلقائية للمحاور والجدران في المساقط</a> · <a href="/p/076/">التالي: من البرنامج المساحي إلى غرف في ريفيت</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

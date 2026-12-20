@@ -18,9 +18,11 @@ const TASKS=eval(src.match(/const TASKS=(\[[\s\S]*?\n\]);/)[1]);
 let n=0; const urls=[];
 const U=(p,pri,freq)=>{urls.push([p,pri,freq||'monthly']);};
 
+const GUIDE_URL='https://salla.sa/HabeebStudio'; /* TODO: replace with the Salla product link for the advanced prompts guide once created */
+
 /* ================= بطاقة برومت ================= */
 const pcard=r=>`<li><a href="/p/${pad3(r.n)}/">
-<span class="n">${pad3(r.n)} · ${esc(SNAME[r.s]||'')}</span>
+<span class="n">${pad3(r.n)} · ${esc(SNAME[r.s]||'')}${r.free?'':' · 🔒'}</span>
 <span class="t">${esc(r.t)}</span>
 <span class="d">${esc(clean(r.d,110))}</span></a></li>`;
 
@@ -32,6 +34,18 @@ LIB.forEach((r,i)=>{
   const sim=LIB.filter(x=>x.s===r.s&&x.n!==r.n).slice(0,6);
   const title=`${r.t} — برومت معماري | اكسترود`;
   const desc=clean(`${r.d} — ${r.tl.join('، ')} · ${r.df} · ${SNAME[r.s]||''}`);
+  const payload=r.free?`<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">${esc(r.p)}</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps">${r.how.map(h=>`<li>${fmt(h)}</li>`).join('')}</ol>
+<h2>النتيجة المتوقعة</h2><p>${fmt(r.out)}</p>
+${r.w?`<div class="note"><b>انتبه</b><br>${fmt(r.w)}</div>`:''}
+${r.tip?`<h2>نصيحة محترف</h2><p>${fmt(r.tip)}</p>`:''}
+${r.ex?`<h2>${esc(r.exl||'مثال')}</h2><div class="pbox"><pre>${esc(r.ex)}</pre></div>`:''}
+${(r.im&&r.cmp)?`<h2>الصور</h2><div class="shots">${r.im.map(([s,c])=>`<figure><img src="/${esc(s)}" alt="${attr(c)}" loading="lazy" width="720" height="405"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:''}`
+   :`<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="${esc(GUIDE_URL)}" rel="noopener">افتح الدليل الكامل</a></p></div>`;
   const body=`<main class="wrap">
 ${crumb([{t:'اكسترود',h:'/'},{t:'المكتبة',h:'/library/'},{t:SNAME[r.s]||'',h:`/s/${r.s}/`},{t:'برومت '+pad3(r.n)}])}
 <h1>${esc(r.t)}</h1>
@@ -44,22 +58,13 @@ ${crumb([{t:'اكسترود',h:'/'},{t:'المكتبة',h:'/library/'},{t:SNAME[
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>${fmt(r.pr)}</p>
 <h2>المدخلات المطلوبة</h2><p>${fmt(r.inp)}</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">${esc(r.p)}</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps">${r.how.map(h=>`<li>${fmt(h)}</li>`).join('')}</ol>
-<h2>النتيجة المتوقعة</h2><p>${fmt(r.out)}</p>
-${r.w?`<div class="note"><b>انتبه</b><br>${fmt(r.w)}</div>`:''}
-${r.tip?`<h2>نصيحة محترف</h2><p>${fmt(r.tip)}</p>`:''}
-${r.ex?`<h2>${esc(r.exl||'مثال')}</h2><div class="pbox"><pre>${esc(r.ex)}</pre></div>`:''}
-${(r.im&&r.cmp)?`<h2>الصور</h2><div class="shots">${r.im.map(([s,c])=>`<figure><img src="/${esc(s)}" alt="${attr(c)}" loading="lazy" width="720" height="405"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:''}
+${payload}
 ${inF.length?`<h2>مستخدم في مسارات العمل</h2><ul class="plain">${inF.map(fl=>`<li><a href="/f/${esc(fl.id)}/">${esc(fl.ar)}</a></li>`).join('')}</ul>`:''}
 <a class="open" href="/#p-${pad3(r.n)}">افتح البرومت في المكتبة التفاعلية</a>
 ${sim.length?`<h2>برومتات مشابهة في ${esc(SNAME[r.s]||'')}</h2><ul class="grid">${sim.map(pcard).join('')}</ul>`:''}
 <p class="crumb">${pv?`<a href="/p/${pad3(pv)}/">السابق: ${esc(BYN[pv].t)}</a>`:''}${pv&&nx?' · ':''}${nx?`<a href="/p/${pad3(nx)}/">التالي: ${esc(BYN[nx].t)}</a>`:''}</p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script>`;
+${r.free?`<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script>`:''}`;
   write(`/p/${pad3(r.n)}/`,page({title,desc,path:`/p/${pad3(r.n)}/`,img:r.cv},body));
   U(`/p/${pad3(r.n)}/`,'0.7'); n++;
 });

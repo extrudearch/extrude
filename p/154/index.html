@@ -39,16 +39,8 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>في كل لقطة خارجية فيها ناس، وبالذات لما تقص أشخاص من مكتبة صور.</p>
 <h2>المدخلات المطلوبة</h2><p>ناس بأحجام غلط.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Camera height in this render is 1.60 m, so the horizon passes through every standing adult's eye level. Write a Photoshop script that, for each person cut-out I pick, asks for the ground point, scales the figure so its eyes sit on the horizon line, adds a contact shadow and a cast shadow at 35° matching the sun direction, and puts each person on a layer named 'PPL_##'.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>تأكد إن ارتفاع الكاميرا بمستوى العين.</li><li>حدّد خط الأفق على الصورة.</li><li>شغّل السكربت واختر نقطة وقوف كل شخص.</li><li>راجع الظلال باتجاه الشمس.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>ناس بمقياس وظل صحيح.</p>
-<div class="note"><b>انتبه</b><br>قاعدة خط الأفق مضمونة لما تكون الكاميرا بمستوى العين. للقطات الدرون ما تنفع.</div>
-<h2>نصيحة محترف</h2><p>عين كل شخص واقف تقع على خط الأفق مهما كان بعده — هذي قاعدة هندسية مو تقدير. اتبعها وبيختفي إحساس «الناس ملصوقين».</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
 <a class="open" href="/#p-154">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في فوتوشوب للمعماريين</h2><ul class="grid"><li><a href="/p/145/">
@@ -58,21 +50,21 @@
 <span class="n">146 · فوتوشوب للمعماريين</span>
 <span class="t">فوتوشوب: دمج الرندر في صورة الموقع</span>
 <span class="d">تصوّر المبنى الجديد داخل صورة حقيقية للأرض: قص الخلفية، مطابقة الإضاءة والظل والمنظور.</span></a></li><li><a href="/p/147/">
-<span class="n">147 · فوتوشوب للمعماريين</span>
+<span class="n">147 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">فوتوشوب: تركيب ممرات الرندر تلقائيًا (Render Passes)</span>
 <span class="d">سكربت فوتوشوب يحمّل ممرات الرندر (Beauty و AO و Reflection و Z-Depth و Material ID) ويركبها PSD بطبقات مسماة…</span></a></li><li><a href="/p/148/">
-<span class="n">148 · فوتوشوب للمعماريين</span>
+<span class="n">148 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">تحديدات تلقائية من ممر Material ID</span>
 <span class="d">سكربت يقرأ ألوان ممر Material ID ويحوّل كل لون لماسك مسمّى (زجاج، حجر، خشب، نباتات، سما) عشان تعدّل كل مادة…</span></a></li><li><a href="/p/149/">
-<span class="n">149 · فوتوشوب للمعماريين</span>
+<span class="n">149 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">عمق وضباب جوي من ممر Z-Depth</span>
 <span class="d">تستخدم ممر العمق عشان تضيف ضباب خفيف وتنعيم للخلفية (Depth of Field) بدرجات منطقية بدل الفرشاة.</span></a></li><li><a href="/p/150/">
-<span class="n">150 · فوتوشوب للمعماريين</span>
+<span class="n">150 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">توحيد ألوان كل الرندرات بملف LUT</span>
 <span class="d">تختار رندر واحد كمرجع، و Claude يطلع ملف LUT (.cube) يوحّد ألوان باقي الرندرات عليه، ويطبقه دفعة وحدة.</span></a></li></ul>
 <p class="crumb"><a href="/p/153/">السابق: تحويل الرندر لليل بطبقات فوتوشوب (بدون توليد)</a> · <a href="/p/155/">التالي: معالجة صور الموقع دفعة وحدة</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

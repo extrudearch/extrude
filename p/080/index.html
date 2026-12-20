@@ -39,49 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>توزيع النخيل والناس والسيارات يدويًا على مشهد خارجي يأخذ ساعات، ويطلع منتظم بشكل غير طبيعي.</p>
 <h2>المدخلات المطلوبة</h2><p>إصدار 3دي ماكس، نوع العناصر (Proxies أو Meshes)، والمسافات المطلوبة.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Write a MAXScript tool with a rollout UI for 3ds Max [VERSION]:
-- Pick a spline (or several), pick one or more source objects (e.g. palm proxies; choose randomly between them).
-- Spacing: min/max [6–9 m] along the path; option to offset left/right of the spline by [m] with random jitter [m].
-- Random rotation Z 0–360°, scale [90–110%], optional random mirror.
-- Drop each copy onto a ground object (ray intersect from above) so it sits on terrain.
-- Instance vs. reference vs. copy option (default instance; proxies stay proxies).
-- Avoid overlaps: minimum distance between placed items [m].
-- Put results in layer [L-PLANTS] (create if missing) and group by spline.
-- One Undo step; progress bar for large counts; a &quot;Clear last run&quot; button.
-Comment the code and explain where to save it to appear as a toolbar button.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>جهّز عناصر المصدر كـ Proxy لتخفيف المشهد.</li><li>شغّل السكربت من Scripting &gt; Run Script.</li><li>جرّب على مسار قصير وعدّل المسافات.</li><li>اربطه بزر في شريط الأدوات.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>أداة توزيع بنافذة، تسقط العناصر على الأرض بعشوائية مدروسة وبدون تداخل.</p>
-<div class="note"><b>انتبه</b><br>للمشاهد الضخمة (آلاف الأشجار) أدوات مثل Forest Pack أقوى؛ السكربت ممتاز للشغل اليومي المتوسط.</div>
-<h2>نصيحة محترف</h2><p>استخدم ‎3‎–‎5‎ عناصر مصدر مختلفة بدل واحد. التنوع في الشكل أهم من العشوائية في الدوران لإقناع العين.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
 <a class="open" href="/#p-080">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في 3دي ماكس</h2><ul class="grid"><li><a href="/p/081/">
-<span class="n">081 · 3دي ماكس</span>
+<span class="n">081 · 3دي ماكس · 🔒</span>
 <span class="t">تحويل مواد ريفيت المستوردة إلى مواد الرندر تلقائيًا</span>
 <span class="d">بعد استيراد FBX أو Revit، سكربت يحوّل المواد الافتراضية (Autodesk/Physical) إلى مواد V-Ray أو Corona حسب…</span></a></li><li><a href="/p/082/">
-<span class="n">082 · 3دي ماكس</span>
+<span class="n">082 · 3دي ماكس · 🔒</span>
 <span class="t">تجهيز الموديل المستورد للرندر: تنظيف المشهد</span>
 <span class="d">سكربت يجهز المشهد: دمج الكائنات حسب المادة، حذف الصغيرة جدًا والمخفية، إصلاح الاتجاهات، توحيد الوحدات،…</span></a></li><li><a href="/p/083/">
-<span class="n">083 · 3دي ماكس</span>
+<span class="n">083 · 3دي ماكس · 🔒</span>
 <span class="t">إعداد الكاميرات المعمارية وقائمة اللقطات</span>
 <span class="d">يكتب قائمة لقطات احترافية (Shot list) للمشروع، ويولّد كاميرات فيزيائية بإعدادات معمارية: منظور نقطتين، تصحيح…</span></a></li><li><a href="/p/084/">
-<span class="n">084 · 3دي ماكس</span>
+<span class="n">084 · 3دي ماكس · 🔒</span>
 <span class="t">تنظيم المشهد بالطبقات والبروكسي لتخفيف الملف</span>
 <span class="d">سكربت يحوّل الأثاث والنباتات المكررة إلى Proxies، ينظّم الطبقات بمعيار، ويحسب الحجم قبل/بعد — للمشاهد الثقيلة.</span></a></li><li><a href="/p/085/">
-<span class="n">085 · 3دي ماكس</span>
+<span class="n">085 · 3دي ماكس · 🔒</span>
 <span class="t">إضاءة داخلية من جدول الإنارة (IES) تلقائيًا</span>
 <span class="d">من جدول الإنارة أو مخطط السقف، يوزع وحدات إنارة فوتومترية (IES) على شبكة السقف أو مواقع محددة بالقيم الصحيحة.</span></a></li><li><a href="/p/086/">
-<span class="n">086 · 3دي ماكس</span>
+<span class="n">086 · 3دي ماكس · 🔒</span>
 <span class="t">رندر دفعي لكل الكاميرات مع الممرات والتسمية</span>
 <span class="d">سكربت يجهز رندر كل الكاميرات بدفعة وحدة، مع Render Elements موحدة، تسمية ملفات منظمة، وحالات مشهد (نهار/ليل).</span></a></li></ul>
 <p class="crumb"><a href="/p/079/">السابق: عائلة ريفيت بارامترية من وصف</a> · <a href="/p/081/">التالي: تحويل مواد ريفيت المستوردة إلى مواد الرندر تلقائيًا</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

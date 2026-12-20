@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("extrude-theme");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("extrude-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 <title>اكسترود EXTRUDE — كل ما يحتاجه المعماري</title>
-<meta name="description" content="أكثر من 300 برومت معماري، أدوات وإضافات مجرّبة، ملفات ومشاريع جاهزة، وكورسات — في مكان واحد ومجاناً. اكسترود يحلّك الموضوع.">
+<meta name="description" content="أكثر من 300 برومت معماري، أدوات وإضافات مجرّبة، ملفات ومشاريع جاهزة، وكورسات — في مكان واحد، جزء كبير منها مجاني. اكسترود يحلّك الموضوع.">
 <link rel="canonical" href="https://extrudearch.com/">
 <meta name="theme-color" content="#0f1012">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -19,7 +19,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://extrudearch.com/">
 <meta property="og:title" content="اكسترود EXTRUDE — كل ما يحتاجه المعماري">
-<meta property="og:description" content="أكثر من 300 برومت معماري، أدوات وإضافات مجرّبة، ملفات ومشاريع جاهزة، وكورسات — في مكان واحد ومجاناً. اكسترود يحلّك الموضوع.">
+<meta property="og:description" content="أكثر من 300 برومت معماري، أدوات وإضافات مجرّبة، ملفات ومشاريع جاهزة، وكورسات — في مكان واحد، جزء كبير منها مجاني. اكسترود يحلّك الموضوع.">
 <meta property="og:image" content="https://extrudearch.com/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="اكسترود EXTRUDE — كل ما يحتاجه المعماري">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="اكسترود EXTRUDE — كل ما يحتاجه المعماري">
-<meta name="twitter:description" content="أكثر من 300 برومت معماري، أدوات وإضافات مجرّبة، ملفات ومشاريع جاهزة، وكورسات — مجاناً.">
+<meta name="twitter:description" content="أكثر من 300 برومت معماري، أدوات وإضافات مجرّبة، ملفات ومشاريع جاهزة، وكورسات — جزء كبير منها مجاني.">
 <meta name="twitter:image" content="https://extrudearch.com/share.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"اكسترود","alternateName":["EXTRUDE","اكسترود EXTRUDE","Extrude Arch"],"url":"https://extrudearch.com/","inLanguage":"ar","description":"منصة المعماري: برومتات وأدوات وملفات وكورسات.","author":{"@type":"Person","name":"حبيب الأحمر","alternateName":"Habeeb Alahmar","url":"https://www.instagram.com/habeeb_fa/"}}</script>
 <script>var DOCT={ar:"اكسترود EXTRUDE — كل ما يحتاجه المعماري",en:"EXTRUDE — Everything an architect needs"};try{if(localStorage.getItem("extrude-lang")==="en")document.title=DOCT.en}catch(e){}</script>
@@ -328,6 +328,10 @@ html[dir=ltr] .lh .en{letter-spacing:.06em}
 .ba span{background:rgba(15,16,18,.78);color:#fff;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px}
 .pc .fre{position:absolute;top:10px;inset-inline-start:10px;z-index:3;font-size:11.5px;font-weight:700;letter-spacing:.01em;
  color:#dff5e7;background:rgba(18,84,52,.82);border:1px solid rgba(120,220,170,.35);border-radius:999px;padding:4px 11px;backdrop-filter:blur(6px)}
+.pc .fre.pq{color:#ffe9c7;background:rgba(94,64,10,.82);border-color:rgba(230,180,100,.35)}
+.lockbox{border:1px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;background:var(--ground)}
+.lockbox h2{margin-top:0}
+.lockbox p{color:var(--soft);margin:8px 0 16px}
 .fv{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0f1012;display:grid;place-items:center;transition:transform .15s}
 .fv:hover{transform:scale(1.08)}
 .fv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
@@ -1345,8 +1349,9 @@ function pvHTML(r,sz){
 }
 
 /* ---------- card ---------- */
+const GUIDE_URL='https://salla.sa/HabeebStudio'; /* TODO: replace with the Salla product link for the advanced prompts guide once created */
 function badge(r){
-  const free='<span class="fre">'+T('مجاني')+'</span>';
+  const free=r.free?'<span class="fre">'+T('مجاني')+'</span>':'<span class="fre pq">🔒 '+T('مدفوع')+'</span>';
   if(r.cb==='sec')return free+(r.pv?'':'<div class="bd"><span class="l">صورة القسم</span></div>');
   if(r.cb==='ba')return free+'<div class="ba"><span>قبل</span><span>بعد</span></div>';
   return free;
@@ -1354,7 +1359,7 @@ function badge(r){
 function tkLab(r){const t=TK[SEC2T[r.s]];if(!t)return '';const v=LANG==='en'?(t.es||''):(t.ar||'');return v===SSHORT(r.s)?'':v}
 const card=r=>{const f=FAV.has(r.n),h='#p-'+id3(r.n);return `<article class="pc"><div class="im">${r.pv?pvHTML(r,'s'):r.cvb?`<div class="sp"><img src="${esc(r.cvb)}" alt="" loading="lazy" decoding="async"><img src="${esc(r.cv)}" alt="" loading="lazy" decoding="async"></div>`:`<img src="${esc(r.cv)}" alt="" loading="lazy" decoding="async" width="720" height="405">`}${badge(r)}<button class="fv${f?' on':''}" data-f="${r.n}" aria-pressed="${f}" aria-label="${T('المفضلة')}: ${esc(TT(r))}">${IC.heart}</button></div>
 <div class="ctl"><b>${r.tl.slice(0,2).map(appChip).join('')}${esc(tools(r))}</b><span>${esc(SSHORT(r.s))}</span></div><h3><a href="${h}">${esc(TT(r))}</a></h3><p>${esc(LANG==='en'?TD(r):plain(r.out))}</p>
-<div class="ft">${lvl(r.df)}<span>${esc(tkLab(r))}</span></div><div class="pcf"><a class="go2" href="${h}">افتح البرومت</a><button class="cpb" data-cp="${r.n}" aria-label="${T('نسخ البرومت')}: ${esc(TT(r))}">${IC.copy}نسخ</button></div></article>`};
+<div class="ft">${lvl(r.df)}<span>${esc(tkLab(r))}</span></div><div class="pcf"><a class="go2" href="${h}">${r.free?'افتح البرومت':'افتح الدليل'}</a>${r.free?`<button class="cpb" data-cp="${r.n}" aria-label="${T('نسخ البرومت')}: ${esc(TT(r))}">${IC.copy}نسخ</button>`:''}</div></article>`};
 
 /* ---------- home ---------- */
 function catTile(s){return `<a class="cat" href="#s-${s[0]}"><div class="ci"><img src="${cover(s[0])}" alt="" loading="lazy" decoding="async" width="960" height="540"></div><h3>${esc(LANG==='en'?s[1]:s[2])}</h3><p><span>${esc(LANG==='en'?TSD(s[0]).slice(0,60):s[1])}</span><span>${ar(s[4])} برومت</span></p></a>`}
@@ -1490,17 +1495,21 @@ function showP(n){
   if(st.view==='library')st.listY=scrollY;
   setNav('detail');
   const s=SECM[r.s];
-  const ph=[...new Set(r.p.match(RX1)||[])];
+  const locked=!r.free;
+  const ph=locked?[]:[...new Set(r.p.match(RX1)||[])];
   const fills=st.fills[n]||(st.fills[n]={});
   const ord=st.order.length&&st.order.includes(n)?st.order:L.map(x=>x.n);
   const i=ord.indexOf(n),pv=ord[i-1],nx=ord[i+1];
   const f=FAV.has(n);
   const inF=G.flows.filter(fl=>fl.steps.some(x=>x.p.includes(n)));
+  const buyBtn=cls=>`<a class="btn ${cls}" href="${GUIDE_URL}" target="_blank" rel="noopener">${IC.copy}افتح الدليل الكامل</a>`;
+  const lockBox=`<section class="lockbox" aria-label="البرومت"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>${buyBtn('pri')}</section>`;
   app.innerHTML=`<div class="wrap"><nav class="crumb" aria-label="المسار"><a href="#library">المكتبة</a><span>/</span><a href="#s-${r.s}">${esc(SNAME(r.s))}</a><span>/</span><span>${T('برومت')} ${pad(n)}</span></nav>
   <div class="pd"><div class="pm">${heroMedia(r)}
    <h1>${esc(TT(r))}</h1><p class="lede">${esc(TD(r))}</p>
    <div class="meta">${r.tl.map(t=>`<span class="chip">${appChip(t)}${esc(TTL(t))}</span>`).join('')}<span class="chip">${lvl(r.df)}</span><span class="chip">${T('الوقت:')} ${esc(TTM(r.tm))}</span><a class="chip" href="#s-${r.s}">${esc(SNAME(r.s))}</a></div>
    <div class="two"><div><h2>المشكلة اللي يحلها</h2><p>${fmt(r.pr)}</p></div><div><h2>المدخلات المطلوبة</h2><p>${fmt(r.inp)}</p></div></div>
+   ${locked?lockBox:`
    <section class="pb" aria-label="البرومت" id="pbox"><div class="pbh"><h2>البرومت كامل</h2><div class="pbt">${ph.length?`<button class="btn gh" id="fillT" aria-expanded="false" aria-controls="fill">املأ القيم<b>${ar(ph.length)}</b></button>`:''}<button class="btn lt" id="cpP">${IC.copy}نسخ البرومت</button></div></div>
    ${ph.length?`<div class="fill" id="fill" hidden>${ph.map((p,k)=>`<label for="f${k}"><span title="${esc(p)}">${esc(p.slice(1,-1))}</span><input id="f${k}" data-k="${k}" dir="auto" value="${esc(fills[p]||'')}" autocomplete="off"></label>`).join('')}<div class="fa"><button class="btn gh" id="fillR" style="height:36px">مسح القيم</button><span>اللي تكتبه يظهر داخل البرومت، وزر النسخ ينسخ النسخة المعبّاة. الخانات الفاضية تبقى بين [ ].</span></div></div>`:''}
    <pre class="pt" id="pre"></pre></section>
@@ -1508,29 +1517,31 @@ function showP(n){
    <section><h2>النتيجة المتوقعة</h2><p>${fmt(r.out)}</p></section>
    ${r.w?`<aside class="warn"><b>انتبه</b><p>${fmt(r.w)}</p></aside>`:''}
    ${r.ex?`<section class="ex"><div class="pbh"><h2>${esc(r.exl)}</h2><button class="btn" id="cpE">نسخ المثال</button></div><pre>${esc(r.ex)}</pre></section>`:''}
-   ${r.im&&r.cmp?`<section><h2>الصور</h2><div class="figs">${r.im.map(([src,cap])=>`<figure><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>`:''}
+   ${r.im&&r.cmp?`<section><h2>الصور</h2><div class="figs">${r.im.map(([src,cap])=>`<figure><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div></section>`:''}`}
   </div><aside class="ds">
-   <div class="cpc"><button class="btn pri" id="cpS">${IC.copy}نسخ البرومت</button><div class="row">${ph.length?`<button class="btn" id="fillS">املأ القيم (${ar(ph.length)})</button>`:''}<button class="btn fvb${f?' on':''}" data-f="${n}" data-lbl="1" aria-pressed="${f}">${IC.heart.replace('<svg','<svg style="width:17px;height:17px;stroke:currentColor;stroke-width:1.9" fill="'+(f?'currentColor':'none')+'"')}<span>${f?' في المفضلة':' أضف للمفضلة'}</span></button></div>
+   <div class="cpc">${locked?buyBtn('pri'):`<button class="btn pri" id="cpS">${IC.copy}نسخ البرومت</button>`}<div class="row">${(!locked&&ph.length)?`<button class="btn" id="fillS">املأ القيم (${ar(ph.length)})</button>`:''}<button class="btn fvb${f?' on':''}" data-f="${n}" data-lbl="1" aria-pressed="${f}">${IC.heart.replace('<svg','<svg style="width:17px;height:17px;stroke:currentColor;stroke-width:1.9" fill="'+(f?'currentColor':'none')+'"')}<span>${f?' في المفضلة':' أضف للمفضلة'}</span></button></div>
     <dl class="kv"><dt>الأداة</dt><dd>${esc(r.tl.map(TTL).join(LANG==='en'?', ':'، '))}</dd><dt>المستوى</dt><dd>${esc(r.df)}</dd><dt>الوقت</dt><dd>${esc(TTM(r.tm))}</dd><dt>القسم</dt><dd><a href="#s-${r.s}">${esc(SNAME(r.s))}</a></dd></dl></div>
-   <div class="tip"><h2>نصيحة محترف</h2><p>${fmt(r.tip)}</p></div>
+   ${locked?'':`<div class="tip"><h2>نصيحة محترف</h2><p>${fmt(r.tip)}</p></div>`}
    ${inF.length?`<div class="inflow"><h2>مستخدم في مسارات العمل</h2>${inF.map(fl=>`<a href="#f-${fl.id}">${esc(fl.ar)}<span>مسار ${ar(+fl.id)}، ${ar(fl.steps.length)} خطوات</span></a>`).join('')}</div>`:''}
   </aside></div>
   <section class="blk" style="padding-top:20px"><div class="bh"><div><h2>برومتات مشابهة</h2></div><a class="all" href="#s-${r.s}">${T('كل')} ${esc(SNAME(r.s))}</a></div><div class="grid">${similar(r).map(card).join('')}</div></section>
   <nav class="pn" aria-label="التنقل بين البرومتات">${pv?`<a href="#p-${id3(pv)}">السابق<b>${esc(BYN[pv].t)}</b></a>`:'<span></span>'}${nx?`<a class="nx" href="#p-${id3(nx)}">التالي<b>${esc(BYN[nx].t)}</b></a>`:''}</nav></div>
-  <div class="mcopy"><button class="btn pri" id="cpM">${IC.copy}نسخ البرومت</button>${ph.length?`<button class="btn" id="fillM">املأ القيم</button>`:''}<button class="btn sq fvb${f?' on':''}" data-f="${n}" aria-pressed="${f}" aria-label="المفضلة">${IC.heart.replace('<svg','<svg style="width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none"')}</button></div>`;
-  const pre=$('#pre');
-  const filled=()=>r.p.replace(RX1,m=>fills[m]&&fills[m].trim()?fills[m].trim():m);
-  const draw=()=>{pre.innerHTML=r.p.split(RX).map((part,k)=>k%2?(fills[part]&&fills[part].trim()?`<mark class="f" title="${esc(part)}">${esc(fills[part].trim())}</mark>`:`<mark>${esc(part)}</mark>`):esc(part)).join('')};
-  draw();
-  for(const id of ['cpP','cpS','cpM'])$('#'+id).onclick=e=>{bump(n,'c');copy(filled(),e.currentTarget)};
-  if(r.ex)$('#cpE').onclick=e=>copy(r.ex,e.currentTarget);
-  if(ph.length){
-    const openFill=()=>{const fl=$('#fill');fl.hidden=false;$('#fillT').setAttribute('aria-expanded','true');$('#pbox').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#f0').focus({preventScroll:true}),350)};
-    $('#fillT').onclick=e=>{const fl=$('#fill'),o=fl.hidden;fl.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);if(o)$('#f0').focus()};
-    $('#fillS').onclick=openFill;$('#fillM').onclick=openFill;
-    $('#fill').oninput=e=>{const k=e.target.dataset.k;if(k==null)return;fills[ph[k]]=e.target.value;draw()};
-    $('#fillR').onclick=()=>{for(const p of ph)delete fills[p];document.querySelectorAll('#fill input').forEach(x=>x.value='');draw()};
-    if(Object.keys(fills).length){$('#fill').hidden=false;$('#fillT').setAttribute('aria-expanded','true')}
+  <div class="mcopy">${locked?buyBtn('pri'):`<button class="btn pri" id="cpM">${IC.copy}نسخ البرومت</button>${ph.length?`<button class="btn" id="fillM">املأ القيم</button>`:''}`}<button class="btn sq fvb${f?' on':''}" data-f="${n}" aria-pressed="${f}" aria-label="المفضلة">${IC.heart.replace('<svg','<svg style="width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none"')}</button></div>`;
+  if(!locked){
+    const pre=$('#pre');
+    const filled=()=>r.p.replace(RX1,m=>fills[m]&&fills[m].trim()?fills[m].trim():m);
+    const draw=()=>{pre.innerHTML=r.p.split(RX).map((part,k)=>k%2?(fills[part]&&fills[part].trim()?`<mark class="f" title="${esc(part)}">${esc(fills[part].trim())}</mark>`:`<mark>${esc(part)}</mark>`):esc(part)).join('')};
+    draw();
+    for(const id of ['cpP','cpS','cpM']){const b=$('#'+id);if(b)b.onclick=e=>{bump(n,'c');copy(filled(),e.currentTarget)}}
+    if(r.ex)$('#cpE').onclick=e=>copy(r.ex,e.currentTarget);
+    if(ph.length){
+      const openFill=()=>{const fl=$('#fill');fl.hidden=false;$('#fillT').setAttribute('aria-expanded','true');$('#pbox').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#f0').focus({preventScroll:true}),350)};
+      $('#fillT').onclick=e=>{const fl=$('#fill'),o=fl.hidden;fl.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);if(o)$('#f0').focus()};
+      $('#fillS').onclick=openFill;$('#fillM').onclick=openFill;
+      $('#fill').oninput=e=>{const k=e.target.dataset.k;if(k==null)return;fills[ph[k]]=e.target.value;draw()};
+      $('#fillR').onclick=()=>{for(const p of ph)delete fills[p];document.querySelectorAll('#fill input').forEach(x=>x.value='');draw()};
+      if(Object.keys(fills).length){$('#fill').hidden=false;$('#fillT').setAttribute('aria-expanded','true')}
+    }
   }
   const cmp=$('#cmp');if(cmp){const inp=cmp.querySelector('input');inp.oninput=()=>cmp.style.setProperty('--x',inp.value+'%')}
   const th=$('#thumbs');if(th)th.onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hv img').src=b.dataset.src;$('#hv img').alt=b.dataset.cap;th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
@@ -2942,7 +2953,7 @@ document.addEventListener('click',e=>{
   const mks=e.target.closest('#mksort');
   if(mks){e.preventDefault();mst.s=!mst.s;mks.setAttribute('aria-pressed',mst.s);mks.classList.toggle('on',mst.s);mkUpdate();return}
   const cp=e.target.closest('[data-cp]');
-  if(cp){e.preventDefault();const r=BYN[cp.dataset.cp];if(r){copy(r.p,cp);bump(r.n,'c');cp.classList.add('ok');setTimeout(()=>cp.classList.remove('ok'),1600)}return}
+  if(cp){e.preventDefault();const r=BYN[cp.dataset.cp];if(r&&r.free){copy(r.p,cp);bump(r.n,'c');cp.classList.add('ok');setTimeout(()=>cp.classList.remove('ok'),1600)}return}
   const bcp=e.target.closest('[data-bcp]');
   if(bcp){e.preventDefault();copy(bcp.dataset.bcp,bcp);return}
   const bbtn=e.target.closest('[data-bndl]');

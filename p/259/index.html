@@ -39,48 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>الجداول الزمنية تتعمل بتواريخ ثابتة بدون اعتماديات، فأي تأخير يتطلب تعديل كل شي يدويًا ولا يبان أثره.</p>
 <h2>المدخلات المطلوبة</h2><p>نطاق المشروع، المراحل، تاريخ البداية، والقيود (اعتمادات، مواعيد ثابتة).</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Build a schedule for [PROJECT], scope [DESIGN PHASES / CONSTRUCTION], start [DATE], constraints: [e.g. municipality approval ~ [N] weeks, client review 2 weeks per stage, Ramadan/Eid working patterns, fixed handover date].
-
-1. WBS (3 levels) appropriate for [PROJECT TYPE].
-2. Activity list: ID | Activity | Duration (working days) with assumption | Predecessors (FS/SS with lag) | Resource/discipline | Milestone?
-3. Calculate early start/finish (forward pass) and identify the critical path; show float for non-critical activities.
-4. Output a CSV importable to MS Project (fields mapping explained) and a simple Gantt as SVG/PNG via Python (matplotlib).
-5. Top 5 schedule risks and buffer recommendations.
-6. A one-page milestone summary for the client.
-Use a [5/6]-day working week as I specify.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>حدد النطاق والقيود الحقيقية.</li><li>راجع المدد والافتراضات.</li><li>استورد الـ CSV في MS Project.</li><li>حدّث الجدول أسبوعيًا مع التقدم الفعلي.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>هيكل تجزئة، قائمة أنشطة بالاعتماديات، مسار حرج، ملف استيراد، جانت، مخاطر زمنية، وملخص معالم.</p>
-
-<h2>نصيحة محترف</h2><p>ضع مدة مراجعة العميل والجهات كأنشطة صريحة في الجدول. أغلب التأخير يجي من الانتظار، مو من الشغل.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 
 <a class="open" href="/#p-259">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في إدارة المشاريع</h2><ul class="grid"><li><a href="/p/254/">
-<span class="n">254 · إدارة المشاريع</span>
+<span class="n">254 · إدارة المشاريع · 🔒</span>
 <span class="t">خطة تنفيذ BIM (BEP)</span>
 <span class="d">مسودة خطة BIM كاملة: الأدوار، مستويات التفصيل، التسمية، جدول التسليمات، وبروتوكول التنسيق.</span></a></li><li><a href="/p/255/">
 <span class="n">255 · إدارة المشاريع</span>
 <span class="t">محضر اجتماع من تسجيل</span>
 <span class="d">تفريغ وتلخيص: قرارات ومهام بمسؤول وتاريخ.</span></a></li><li><a href="/p/256/">
-<span class="n">256 · إدارة المشاريع</span>
+<span class="n">256 · إدارة المشاريع · 🔒</span>
 <span class="t">تقرير شهري بمنحنى S</span>
 <span class="d">من نسب الإنجاز المخططة والفعلية، Claude يرسم منحنى S ويحسب الانحراف ويكتب الملخص.</span></a></li><li><a href="/p/257/">
-<span class="n">257 · إدارة المشاريع</span>
+<span class="n">257 · إدارة المشاريع · 🔒</span>
 <span class="t">تلخيص العقد والالتزامات</span>
 <span class="d">Claude يلخّص العقد في جدول: المدد، الدفعات، الغرامات، الإشعارات، والتواريخ المهمة.</span></a></li><li><a href="/p/258/">
-<span class="n">258 · إدارة المشاريع</span>
+<span class="n">258 · إدارة المشاريع · 🔒</span>
 <span class="t">خطاب رسمي للمقاول أو المالك</span>
 <span class="d">Claude يكتب خطاب رسمي بالعربي أو الإنجليزي: تأخير، طلب اعتماد، إشعار، مطالبة.</span></a></li><li><a href="/p/260/">
-<span class="n">260 · إدارة المشاريع</span>
+<span class="n">260 · إدارة المشاريع · 🔒</span>
 <span class="t">سجل المخاطر وخطط الاستجابة</span>
 <span class="d">سجل مخاطر للمشروع: المخاطر المتوقعة لكل مرحلة، الاحتمال والأثر، الدرجة، الاستجابة، المالك، والمؤشرات المبكرة.</span></a></li></ul>
 <p class="crumb"><a href="/p/258/">السابق: خطاب رسمي للمقاول أو المالك</a> · <a href="/p/260/">التالي: سجل المخاطر وخطط الاستجابة</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

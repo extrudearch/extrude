@@ -39,48 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>كل مشروع BOQ بشكل مختلف، المعادلات تنكسر عند إضافة صفوف، والملخص يتحدث يدويًا.</p>
 <h2>المدخلات المطلوبة</h2><p>أقسام المشروع المعتادة، العملة، ومتطلبات الشكل (شعار، تذييل).</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Design a reusable BOQ Excel template for [PROJECT TYPES], currency [SAR], and write a Python (openpyxl) script that generates it.
-
-Sheets:
-1. COVER: project info fields, revision table.
-2. SUMMARY: one row per section with linked subtotal, % of total, contingency [%], VAT [%] as an input cell, grand total.
-3. One sheet per section (e.g. 01 Preliminaries, 02 Concrete, 03 Masonry, 04 Waterproofing, 05 Finishes, 06 Doors &amp; Windows, 07 MEP builders' works, 08 External works): columns Item code | Description | Unit | Qty | Rate | Amount | Spec ref | Drawing ref | Notes.
-4. RATES (optional): rate library with lookups.
-Rules: amounts = Qty × Rate, subtotals robust to inserted rows (use structured tables), data validation for units (m, m², m³, nr, kg, item, LS), conditional formatting for empty rates, frozen header, print setup A4 landscape with header/footer, cell protection except input cells.
-Also generate a &quot;tender copy&quot; version with rates/amounts blank.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>عدّل أسماء الأقسام حسب مشاريعك.</li><li>شغّل السكربت لتوليد القالب.</li><li>اختبر إضافة صفوف والتأكد من الملخص.</li><li>احفظه كقالب المكتب.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>قالب BOQ بأوراق أقسام وملخص مربوط ومكتبة أسعار، وسكربت توليد، ونسخة مناقصة فاضية.</p>
-
-<h2>نصيحة محترف</h2><p>استخدم «الجداول المنسقة» في إكسل (Tables) بدل النطاقات العادية. الملخص ما ينكسر لو أضفت أو حذفت صفوف.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/11/">من المخططات المعمارية إلى إعداد BOQ</a></li></ul>
 <a class="open" href="/#p-216">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في جداول الكميات والحصر</h2><ul class="grid"><li><a href="/p/213/">
-<span class="n">213 · جداول الكميات والحصر</span>
+<span class="n">213 · جداول الكميات والحصر · 🔒</span>
 <span class="t">كميات من موديل الريفيت</span>
 <span class="d">خرسانة وحديد ومساحات بلوك من الموديل مباشرة.</span></a></li><li><a href="/p/214/">
-<span class="n">214 · جداول الكميات والحصر</span>
+<span class="n">214 · جداول الكميات والحصر · 🔒</span>
 <span class="t">حصر كميات من المخطط</span>
 <span class="d">أطوال ومساحات الجدران والأرضيات وعدد الأبواب والشبابيك.</span></a></li><li><a href="/p/215/">
-<span class="n">215 · جداول الكميات والحصر</span>
+<span class="n">215 · جداول الكميات والحصر · 🔒</span>
 <span class="t">مراجعة جدول الكميات مقابل المخططات</span>
 <span class="d">يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود…</span></a></li><li><a href="/p/217/">
-<span class="n">217 · جداول الكميات والحصر</span>
+<span class="n">217 · جداول الكميات والحصر · 🔒</span>
 <span class="t">تقدير تكلفة مبدئي بالمتر المربع</span>
 <span class="d">تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح.</span></a></li><li><a href="/p/218/">
-<span class="n">218 · جداول الكميات والحصر</span>
+<span class="n">218 · جداول الكميات والحصر · 🔒</span>
 <span class="t">هندسة القيمة: بدائل توفير بدون خسارة الفكرة</span>
 <span class="d">يقترح بدائل هندسة قيمة لبنود المشروع الأعلى تكلفة: التوفير المتوقع، الأثر على التصميم والأداء والصيانة،…</span></a></li><li><a href="/p/219/">
-<span class="n">219 · جداول الكميات والحصر</span>
+<span class="n">219 · جداول الكميات والحصر · 🔒</span>
 <span class="t">مقارنة عروض المقاولين وتسويتها (Bid Levelling)</span>
 <span class="d">يقارن عروض ‎3‎–‎6‎ مقاولين بندًا بندًا: الأسعار الشاذة، البنود الناقصة، الاستثناءات والتحفظات — ويطلّع…</span></a></li></ul>
 <p class="crumb"><a href="/p/215/">السابق: مراجعة جدول الكميات مقابل المخططات</a> · <a href="/p/217/">التالي: تقدير تكلفة مبدئي بالمتر المربع</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

@@ -39,48 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>بين إصدار المناقصة والتنفيذ تتغير المخططات، ومعرفة أثر التغيير على الكميات والتكلفة تحتاج مقارنة دقيقة تأخذ أيام.</p>
 <h2>المدخلات المطلوبة</h2><p>BOQ المناقصة، الكميات المحدثة من إصدار التنفيذ، وقائمة اللوحات المعدلة.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Compare two quantity sets for [PROJECT]: Issued For Tender (IFT) BOQ [FILE A] vs quantities re-measured from Issued For Construction (IFC) drawings [FILE B]. Rates from the contract BOQ [in FILE A].
-
-Write a Python (pandas) script and a method that:
-1. Matches items by item code; when codes differ, by description similarity (show the match confidence and let me confirm low-confidence matches).
-2. Classifies: unchanged, quantity increased, quantity decreased, new item (IFC only), omitted item (IFT only), description changed.
-3. Calculates quantity delta, % change, and cost impact = delta × contract rate (new items: [RATE] placeholder or star rate to agree).
-4. Outputs Excel: summary by section (IFT total, IFC total, variance), detailed comparison, new items list, omitted items list, items with &gt; [10%] change.
-5. Links changes to drawing revisions if I provide the revision list [PASTE].
-6. Writes a short variance report for the client/PM.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>وحّد أكواد البنود قدر الإمكان قبل المقارنة.</li><li>شغّل السكربت وراجع المطابقات منخفضة الثقة.</li><li>سعّر البنود الجديدة بالاتفاق.</li><li>أرسل تقرير الانحراف لمدير المشروع.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>مقارنة بندية بين الإصدارين بالتصنيف والفرق والأثر المالي، قوائم البنود الجديدة والمحذوفة، وتقرير انحراف.</p>
-<div class="note"><b>انتبه</b><br>تسعير البنود الجديدة (Star rates) يخضع لشروط العقد والاتفاق بين الأطراف.</div>
-<h2>نصيحة محترف</h2><p>المطابقة بالوصف عند اختلاف الأكواد هي أكثر مكان يخطئ. راجع كل مطابقة ثقتها أقل من 80٪ بنفسك.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/11/">من المخططات المعمارية إلى إعداد BOQ</a></li></ul>
 <a class="open" href="/#p-223">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في جداول الكميات والحصر</h2><ul class="grid"><li><a href="/p/213/">
-<span class="n">213 · جداول الكميات والحصر</span>
+<span class="n">213 · جداول الكميات والحصر · 🔒</span>
 <span class="t">كميات من موديل الريفيت</span>
 <span class="d">خرسانة وحديد ومساحات بلوك من الموديل مباشرة.</span></a></li><li><a href="/p/214/">
-<span class="n">214 · جداول الكميات والحصر</span>
+<span class="n">214 · جداول الكميات والحصر · 🔒</span>
 <span class="t">حصر كميات من المخطط</span>
 <span class="d">أطوال ومساحات الجدران والأرضيات وعدد الأبواب والشبابيك.</span></a></li><li><a href="/p/215/">
-<span class="n">215 · جداول الكميات والحصر</span>
+<span class="n">215 · جداول الكميات والحصر · 🔒</span>
 <span class="t">مراجعة جدول الكميات مقابل المخططات</span>
 <span class="d">يفحص الـ BOQ بندًا بندًا مقابل المخططات والمواصفات: بنود ناقصة، كميات مختلفة، أوصاف مبهمة، وحدات غلط، وبنود…</span></a></li><li><a href="/p/216/">
-<span class="n">216 · جداول الكميات والحصر</span>
+<span class="n">216 · جداول الكميات والحصر · 🔒</span>
 <span class="t">قالب BOQ في إكسل بالمعادلات والملخصات</span>
 <span class="d">يصمم قالب BOQ احترافي: أقسام، أكواد، وصف، وحدة، كمية، سعر، مجموع، ملخص حسب القسم، ونسخة تسعير للمقاولين — مع…</span></a></li><li><a href="/p/217/">
-<span class="n">217 · جداول الكميات والحصر</span>
+<span class="n">217 · جداول الكميات والحصر · 🔒</span>
 <span class="t">تقدير تكلفة مبدئي بالمتر المربع</span>
 <span class="d">تقدير تكلفة مبدئي لمرحلة الدراسات: تكلفة المتر حسب نوع المبنى والمواصفات، توزيعها على العناصر، ونطاق دقة واضح.</span></a></li><li><a href="/p/218/">
-<span class="n">218 · جداول الكميات والحصر</span>
+<span class="n">218 · جداول الكميات والحصر · 🔒</span>
 <span class="t">هندسة القيمة: بدائل توفير بدون خسارة الفكرة</span>
 <span class="d">يقترح بدائل هندسة قيمة لبنود المشروع الأعلى تكلفة: التوفير المتوقع، الأثر على التصميم والأداء والصيانة،…</span></a></li></ul>
 <p class="crumb"><a href="/p/222/">السابق: كميات التشطيبات غرفة غرفة من جدول الغرف</a> · <a href="/p/224/">التالي: تحويل المخطط المعماري إلى لوحة عرض متكاملة</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

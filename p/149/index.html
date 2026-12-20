@@ -39,16 +39,8 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>لما يطلع الرندر «مسطّح» وما فيه إحساس بالمسافة، وبالذات في اللقطات الجوية والمدنية.</p>
 <h2>المدخلات المطلوبة</h2><p>رندر مسطّح بدون عمق.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Using the Z-Depth pass as a mask (white = near), add atmospheric perspective to this exterior render: a soft warm haze that increases with distance (0% for the first 20%, up to 35% at the horizon), a subtle lens blur on the farthest 15%, and slightly lower contrast and saturation in the background. Give me the Photoshop layer stack, and a Python version that outputs the graded image so I can compare.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>صدّر ممر Z-Depth مع الرندر.</li><li>استخدمه كماسك للضباب والتنعيم.</li><li>ابدأ بنسب خفيفة وكبّر تدريجيًا.</li><li>قارن قبل/بعد قبل الاعتماد.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>صورة فيها عمق جوي طبيعي.</p>
-<div class="note"><b>انتبه</b><br>يعطي إحساس مسافة حقيقي. لا تبالغ في الضباب بالنهار.</div>
-<h2>نصيحة محترف</h2><p>خفّض التباين والتشبّع في الخلفية مع الضباب. الضباب بدون تقليل التشبّع يطلع كأنه طبقة رمادية ملصوقة، مو عمق جوي.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/06/">من رندر أولي إلى رندر واقعي</a></li></ul>
 <a class="open" href="/#p-149">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في فوتوشوب للمعماريين</h2><ul class="grid"><li><a href="/p/145/">
@@ -58,21 +50,21 @@
 <span class="n">146 · فوتوشوب للمعماريين</span>
 <span class="t">فوتوشوب: دمج الرندر في صورة الموقع</span>
 <span class="d">تصوّر المبنى الجديد داخل صورة حقيقية للأرض: قص الخلفية، مطابقة الإضاءة والظل والمنظور.</span></a></li><li><a href="/p/147/">
-<span class="n">147 · فوتوشوب للمعماريين</span>
+<span class="n">147 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">فوتوشوب: تركيب ممرات الرندر تلقائيًا (Render Passes)</span>
 <span class="d">سكربت فوتوشوب يحمّل ممرات الرندر (Beauty و AO و Reflection و Z-Depth و Material ID) ويركبها PSD بطبقات مسماة…</span></a></li><li><a href="/p/148/">
-<span class="n">148 · فوتوشوب للمعماريين</span>
+<span class="n">148 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">تحديدات تلقائية من ممر Material ID</span>
 <span class="d">سكربت يقرأ ألوان ممر Material ID ويحوّل كل لون لماسك مسمّى (زجاج، حجر، خشب، نباتات، سما) عشان تعدّل كل مادة…</span></a></li><li><a href="/p/150/">
-<span class="n">150 · فوتوشوب للمعماريين</span>
+<span class="n">150 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">توحيد ألوان كل الرندرات بملف LUT</span>
 <span class="d">تختار رندر واحد كمرجع، و Claude يطلع ملف LUT (.cube) يوحّد ألوان باقي الرندرات عليه، ويطبقه دفعة وحدة.</span></a></li><li><a href="/p/151/">
-<span class="n">151 · فوتوشوب للمعماريين</span>
+<span class="n">151 · فوتوشوب للمعماريين · 🔒</span>
 <span class="t">تصدير دفعة لكل المقاسات مع علامة مائية</span>
 <span class="d">كل رندر يطلع منه 5 نسخ: إنستقرام 4:5، ريلز 9:16، A3 للطباعة، ويب خفيف، وواتساب، مع علامة مائية وأسماء مرتبة.</span></a></li></ul>
 <p class="crumb"><a href="/p/148/">السابق: تحديدات تلقائية من ممر Material ID</a> · <a href="/p/150/">التالي: توحيد ألوان كل الرندرات بملف LUT</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>

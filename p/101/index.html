@@ -39,40 +39,32 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>لما تسوي نفس الشغلة على كل واجهة في كل مشروع — توزيع كواسر، ترقيم، أو تكرار عنصر.</p>
 <h2>المدخلات المطلوبة</h2><p>شغل يدوي تكرره على كل واجهة.</p>
-<h2>البرومت كامل</h2>
-<div class="pbox"><pre id="pt">Write a SketchUp Ruby script: for the selected face, create vertical fins 5 cm thick and 40 cm deep, spacing varying from 20 cm at the centre to 60 cm at the edges, each fin as a component on tag 'A-FINS'. Wrap it in one undo operation and add a menu item under Extensions.</pre></div>
-<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
-<h2>خطوات الاستخدام</h2>
-<ol class="steps"><li>اوصف الأداة بالمقاسات والتباعد والتاق.</li><li>الصق الكود في Ruby Console وجرّبه على وجه واحد.</li><li>اطلب إضافته كعنصر في قائمة Extensions.</li><li>احفظه في مجلد Plugins ليشتغل كل مرة.</li></ol>
-<h2>النتيجة المتوقعة</h2><p>سكربت Ruby شغّال بزر في قائمة Extensions.</p>
-<div class="note"><b>انتبه</b><br>Ruby API موثّق ومستقر، و Claude يكتبه بدقة. جرّبه على نسخة من الملف أول.</div>
-<h2>نصيحة محترف</h2><p>اشترط عليه يلف العملية في undo واحد (start_operation / commit_operation). بدونها تضغط Ctrl+Z خمسين مرة عشان ترجع خطوة وحدة.</p>
-
-
+<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل، خطوات الاستخدام، والمعاينات لهذا البرومت ضمن «دليل البرومتات المتقدم» — دفعة واحدة ووصول فوري بعد الدفع.</p>
+<p><a class="open" href="https://salla.sa/HabeebStudio" rel="noopener">افتح الدليل الكامل</a></p></div>
 <h2>مستخدم في مسارات العمل</h2><ul class="plain"><li><a href="/f/02/">من Sketch إلى تصميم معماري</a></li></ul>
 <a class="open" href="/#p-101">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في سكتش اب</h2><ul class="grid"><li><a href="/p/100/">
-<span class="n">100 · سكتش اب</span>
+<span class="n">100 · سكتش اب · 🔒</span>
 <span class="t">SketchUp: موديل من وصف</span>
 <span class="d">توصف البيت و Claude يبنيه داخل SketchUp.</span></a></li><li><a href="/p/102/">
-<span class="n">102 · سكتش اب</span>
+<span class="n">102 · سكتش اب · 🔒</span>
 <span class="t">SketchUp: تنظيف الموديل وتنظيمه</span>
 <span class="d">سكربت يرتب الموديل: يحوّل المجموعات المكررة لـ Components، يوزّع على Tags، ويحذف الغير مستخدم، ويطلع تقرير.</span></a></li><li><a href="/p/103/">
-<span class="n">103 · سكتش اب</span>
+<span class="n">103 · سكتش اب · 🔒</span>
 <span class="t">سكتش اب ← ريفيت</span>
 <span class="d">كتلة أو موديل مبدئي من SketchUp ينتقل لـ Revit كمرجع أو Mass، وتكمّل عليه جدران وأرضيات حقيقية.</span></a></li><li><a href="/p/104/">
 <span class="n">104 · سكتش اب</span>
 <span class="t">SketchUp: رندر بالذكاء الاصطناعي من داخل البرنامج</span>
 <span class="d">أداة AI Render (اسمها القديم Diffusion) داخل SketchUp تحوّل لقطة الموديل لصورة مفاهيمية بثواني، بستايلات…</span></a></li><li><a href="/p/105/">
-<span class="n">105 · سكتش اب</span>
+<span class="n">105 · سكتش اب · 🔒</span>
 <span class="t">من مخطط كاد مستورد إلى موديل سكتش اب بالجدران</span>
 <span class="d">سكربت Ruby يقرأ خطوط المخطط المستورد (طبقات الجدران والفتحات)، ويرفع جدران بسماكة وارتفاع، ويفتح الأبواب…</span></a></li><li><a href="/p/106/">
-<span class="n">106 · سكتش اب</span>
+<span class="n">106 · سكتش اب · 🔒</span>
 <span class="t">تقرير كميات من سكتش اب حسب الوسوم والمواد</span>
 <span class="d">سكربت يحسب مساحات الأسطح وأحجام المجموعات وأطوال الحواف حسب الوسم (Tag) والمادة، ويصدّر جدول إكسل للحصر…</span></a></li></ul>
 <p class="crumb"><a href="/p/100/">السابق: SketchUp: موديل من وصف</a> · <a href="/p/102/">التالي: SketchUp: تنظيف الموديل وتنظيمه</a></p>
 </main>
-<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
+<footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
