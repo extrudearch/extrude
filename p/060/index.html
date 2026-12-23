@@ -39,8 +39,25 @@
 </ul>
 <h2>المشكلة اللي يحلّها</h2><p>عد العناصر في المخطط يدويًا أو بـ Data Extraction معقد ويطلع ناقص لو البلوكات متداخلة أو ديناميكية.</p>
 <h2>المدخلات المطلوبة</h2><p>ملف DXF، وأسماء البلوكات أو البادئات المهمة.</p>
-<div class="pbox lock"><h2>🔒 ضمن الدليل المتقدم</h2><p>النص الكامل وخطوات الاستخدام والنتيجة المتوقعة لهذا البرومت تنفتح داخل المكتبة التفاعلية بمفتاح واحد — دفعة واحدة (39 ر.س) ووصول فوري بعد الدفع.</p>
-<p><a class="open" href="https://salla.sa/HabeebStudio/p333108999" rel="noopener">احصل على الدليل</a> <a class="open" href="/#unlock" style="background:transparent;color:var(--ink);border:1px solid var(--line)">عندي مفتاح</a></p></div>
+<h2>البرومت كامل</h2>
+<div class="pbox"><pre id="pt">Write a Python script (ezdxf + openpyxl) that reads [FILE.dxf] and extracts block references:
+1. Count blocks by name, including blocks nested inside other blocks (explode logic, count each instance once with its parent).
+2. For dynamic blocks, use the effective name (not the anonymous *U name).
+3. Read all attributes (tag → value) and visibility/parameters if available.
+4. Filter: only names matching [PATTERNS, e.g. DOOR*, WIN*, FUR-*] and layers [..].
+5. Output Excel with:
+   - Sheet &quot;Summary&quot;: Block name | Count | Layer(s)
+   - Sheet &quot;Instances&quot;: Block | Handle | X | Y | Rotation | Layer | each attribute as a column
+   - Sheet &quot;By space&quot; (optional): if closed polylines on layer [A-AREA] exist, assign each block to the room it falls inside and count per room.
+Print totals to the console as well.</pre></div>
+<p><button class="open" id="cp" type="button" style="border:0;font:inherit;font-weight:700">نسخ البرومت</button></p>
+<h2>خطوات الاستخدام</h2>
+<ol class="steps"><li>احفظ المخطط بصيغة DXF.</li><li>حدد أنماط أسماء البلوكات المهمة.</li><li>شغّل السكربت وافتح الإكسل.</li><li>استخدم ورقة «By space» لجداول الأثاث حسب الغرفة.</li></ol>
+<h2>النتيجة المتوقعة</h2><p>ملف إكسل بملخص الأعداد، كل بلوك بإحداثياته وبياناته، وتوزيع حسب الغرفة.</p>
+
+<h2>نصيحة محترف</h2><p>ورقة «حسب الغرفة» مفيدة جدًا لجداول FF&amp;E والكميات. ارسم بولي لاين مغلق لكل غرفة على طبقة خاصة وخلّ السكربت يوزّع.</p>
+
+
 
 <a class="open" href="/#p-060">افتح البرومت في المكتبة التفاعلية</a>
 <h2>برومتات مشابهة في الأوتوكاد</h2><ul class="grid"><li><a href="/p/052/">
@@ -64,7 +81,7 @@
 <span class="d">قبل ما تربط ملف كاد في Revit: تنظيف الطبقات والبلوكات والإحداثيات عشان الموديل ما يثقل ولا ينزاح.</span></a></li></ul>
 <p class="crumb"><a href="/p/059/">السابق: ترقيم تلقائي متسلسل للغرف والأبواب والشبابيك</a> · <a href="/p/061/">التالي: حساب المساحات من البولي لاين المغلقة وكتابتها داخل الغرف</a></p>
 </main>
-<footer class="pfoot"><div class="in">
+<script>document.getElementById('cp').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('pt').innerText).then(function(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ البرومت'},1600)})});</script><footer class="pfoot"><div class="in">
 <p class="sig">اكسترود يحلّك الموضوع</p>
 <p>مكتبة ومرجع للمعماريين وطلاب العمارة — برومتات وأدوات وملفات وكورسات. إعداد <a href="https://www.instagram.com/habeeb_fa/" rel="me">حبيب الأحمر</a>.</p>
 <p><a href="/">الصفحة الرئيسية</a> · <a href="/library/">المكتبة كاملة</a> · <a href="https://t.me/habeeb_studio">قناة التليقرام</a></p>
