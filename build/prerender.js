@@ -18,7 +18,7 @@ const TASKS=eval(src.match(/const TASKS=(\[[\s\S]*?\n\]);/)[1]);
 let n=0; const urls=[];
 const U=(p,pri,freq)=>{urls.push([p,pri,freq||'monthly']);};
 
-const GUIDE_URL='https://salla.sa/HabeebStudio';
+const GUIDE_URL='https://salla.sa/HabeebStudio/p333108999';
 const GUIDE_PRICE='39'; /* TODO: replace with the Salla product link for the advanced prompts guide once created */
 
 /* ================= بطاقة برومت ================= */
