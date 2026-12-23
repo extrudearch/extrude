@@ -337,6 +337,16 @@ html[dir=ltr] .lh .en{letter-spacing:.06em}
 .keyf input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
 .keyf input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .keym{color:#b3261e;font-size:13.5px;margin:10px 0 0}
+.guideband{display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ background:var(--ink);color:var(--bg);border-radius:var(--r);padding:30px 34px}
+.guideband .gbk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;
+ border:1px solid rgba(241,239,234,.3);border-radius:999px;padding:5px 13px;margin-bottom:12px}
+.guideband h2{margin:0 0 8px;font-size:26px;color:var(--bg)}
+.guideband p{margin:0;color:rgba(241,239,234,.72);max-width:62ch;line-height:1.85}
+.guideband .gba{display:flex;gap:10px;flex-wrap:wrap}
+.guideband .btn.pri{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.guideband .btn.lt{background:transparent;color:var(--bg);border:1px solid rgba(241,239,234,.35)}
+@media(max-width:700px){.guideband{padding:24px 20px}.guideband h2{font-size:21px}}
 .fv{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0f1012;display:grid;place-items:center;transition:transform .15s}
 .fv:hover{transform:scale(1.08)}
 .fv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
@@ -1276,7 +1286,7 @@ const TASKS=[
 ];
 const TK={};TASKS.forEach(t=>{TK[t.id]=t});
 const SEC2T={};TASKS.forEach(t=>t.s.forEach(s=>{SEC2T[s]=t.id}));
-const FEAT=[288,168,178,153,170,179,92,146];
+const FEAT=[288,52,178,111,168,190,170,91];
 const HOMECATS=['17','02','04','18','07','22','05','19','14','24','23','12'];
 let L=[],G={},APPS=[],SECM={},BYN={},FBI={},CODES=[];
 const st={q:'',sec:'',fm:'',df:'',task:'',img:false,fav:false,sort:'prev',page:24,fills:{},listY:0,order:[],view:''};
@@ -2566,6 +2576,12 @@ function showHome(){
     <div class="sw">${SOFT.map(softCard).join('')}</div></section>
    <section class="blk"><div class="bh"><div><h2>برومتات مختارة</h2><p>نتائج تشوفها قبل ما تفتح البرومت.</p></div><div class="rnav"><button id="rp" aria-label="السابق">${IC.prev}</button><button id="rn" aria-label="التالي">${IC.next}</button></div></div>
     <div class="rail" id="rail">${FEAT.filter(n=>BYN[n]).map(n=>card(BYN[n])).join('')}</div></section>
+   ${UNL?'':`<section class="blk"><div class="guideband">
+    <div class="gbt"><span class="gbk">الدليل المتقدم</span>
+     <h2>${ar(L.filter(r=>!r.free).length)} برومت إضافي بمفتاح واحد</h2>
+     <p>${ar(L.filter(r=>r.free).length)} برومت مفتوحة للجميع، وباقي المكتبة تنفتح لك داخل نفس الصفحة: النص الكامل، خطوات الاستخدام، والنتيجة المتوقعة — دفعة واحدة ووصول فوري.</p></div>
+    <div class="gba"><a class="btn pri" href="${GUIDE_URL}" target="_blank" rel="noopener">افتح الدليل — ${GUIDE_PRICE} ر.س</a><a class="btn lt" href="#unlock">عندي مفتاح</a></div>
+   </div></section>`}
    <section class="blk"><div class="bh"><div><h2>استكشف حسب القسم</h2><p>${ar(G.sections.length)} قسمًا من الفكرة إلى التسليم.</p></div><a class="all" href="#sections">كل الأقسام</a></div>
     <div class="cats">${HOMECATS.slice(0,8).map(id=>catTile(G.sections.find(s=>s[0]===id))).join('')}</div></section>
    <section class="blk"><div class="bh"><div><h2>مسارات عمل كاملة</h2><p>المهمة من أولها لآخرها، وكل خطوة مربوطة ببرومت.</p></div><a class="all" href="#flows">كل المسارات</a></div>
